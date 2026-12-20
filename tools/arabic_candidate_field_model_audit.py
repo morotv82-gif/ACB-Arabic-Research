@@ -106,7 +106,7 @@ def main():
         for row, sid in zip(decoded, ids):
             key = (ti, sid)
             # Output tables 2 and 3 both originate from source CSV table 2.
-            source_key = (2, sid) if ti in (2, 3) else (ti, sid)
+            source_key = (3, sid) if ti == 4 else ((2, sid) if ti in (2, 3) else (ti, sid))
             need(source_key in arabic, f"decoded key absent from Arabic CSV: {source_key}")
             need(row["string_id"] == sid, f"decoded ID mismatch in output table {ti}")
             need(row["text"] == arabic[source_key], f"Arabic text mismatch at {source_key}")
