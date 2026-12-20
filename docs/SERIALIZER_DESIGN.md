@@ -1,0 +1,72 @@
+# No-op serializer design gate
+
+Status: design and inventory stage only; no serializer is implemented.
+
+## Objective
+
+Rebuild an unchanged copy of the French subtitle localization payload and prove that the result preserves all decoded strings, String IDs, table membership, and all raw bytes not intentionally regenerated. The original extracted payload remains immutable.
+
+## Current evidence
+
+- 4,925 French rows decode exactly to the French CSV.
+- Existing one-character fragments encode all 109 distinct characters in those rows; in-memory character encode/decode has zero mismatches.
+- A greedy partition estimate places the original four tables into seven UInt16-safe sub-tables while preserving row order and String IDs.
+- This partition estimate is not evidence that the game accepts a changed table count.
+
+## Inventory gate
+
+Run the read-only inventory:
+
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_package_layout_inventory.py"
+```
+
+The inventory identifies:
+- indexed-data header and fragment-table extent;
+- table-count and descriptor-array extent;
+- each understood entry-directory extent;
+- each encoded-text extent as consumed by the validated French decoder;
+- all unclassified gaps and any overlaps between understood regions;
+- SHA-256 hashes of the French payload and CSV for baseline identity.
+
+Every unclassified gap must be treated as unknown data. It must not be dropped, zero-filled, or called padding without independent evidence.
+
+## Serializer design constraints
+
+1. Preserve the original payload and CSV as immutable baselines.
+2. Work only on a separate copy under the local work directory.
+3. Preserve package prefix/header bytes and every unknown byte range.
+4. Preserve the original fragment table and fragment indexes for the first no-op test. Do not rebuild or reorder fragments.
+5. Preserve every original String ID and its original table membership for the first no-op test. Do not apply the proposed seven-subtable layout yet.
+6. Preserve raw encoded text bytes and directory values wherever no field must change.
+7. Do not infer that all bytes between recognized regions are disposable.
+8. Do not write a new package until the inventory has been reviewed and a complete byte-ownership map exists.
+
+## Required validation stages
+
+### Stage A — parse-only inventory
+The inventory must complete, all 4,925 strings must match the French CSV, and all understood regions must be in bounds. Any unexplained overlap is a stop condition. Gaps remain preserved unknowns.
+
+### Stage B — exact no-op copy
+Create a byte-for-byte copy of the original payload without changing it. Verify identical length and SHA-256. This validates the local copy/verification pipeline only; it does not validate a serializer.
+
+### Stage C — parse/serialize/parse
+Only after the byte-ownership map is reviewed, implement a serializer that writes to a new output path. Parse the output again and compare:
+- all header fields and unknown bytes;
+- fragment table entries and order;
+- table count/order and descriptors;
+- entry counts, String IDs, and table membership;
+- decoded French text for all 4,925 rows;
+- raw unknown/gap regions;
+- bounds, overlap, and offset validity.
+
+### Stage D — stability
+Run a second parse/serialize cycle. Require byte-identical output or document every noncanonical difference and prove that no semantic or unknown data was lost.
+
+## Deferred work
+
+- Do not split the four original tables during the first no-op round-trip.
+- Do not insert Arabic or change French text.
+- Do not modify APK, OBB, Forge resources, or installed game files.
+- Do not claim game compatibility until a separately controlled in-game test succeeds.
+- Arabic font coverage, shaping, RTL, and BiDi remain separate later gates.
