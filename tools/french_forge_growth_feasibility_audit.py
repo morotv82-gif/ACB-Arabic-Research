@@ -104,7 +104,7 @@ def main() -> int:
             for rel in next_filedatas:
                 absolute = old_end + rel
                 name_start = absolute + len(FILEDATA)
-                name_end = mm.find(b"\\x00", name_start, min(len(mm), name_start + 256))
+                name_end = mm.find(b"\x00", name_start, min(len(mm), name_start + 256))
                 raw_name = mm[name_start:name_end if name_end >= 0 else min(len(mm), name_start + 128)]
                 next_records.append({
                     "absolute_offset": absolute,
@@ -147,7 +147,7 @@ def main() -> int:
             }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("STATUS:", result["status"])
     print("Original French payload matches Forge:", result["original_payload_matches_forge"])
     print("Original resource end:", result["original_resource_end_offset"])
