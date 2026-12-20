@@ -86,7 +86,32 @@ def scan_file(path: Path) -> dict:
         if len(marker_positions) == 1:
             marker_rel = marker_positions[0]
             prefix = blob[payload_start:payload_start + marker_rel]
+            exact_name = resource_name.encode("ascii")
+            exact_name_positions = find_all(prefix, exact_name)
+            unknown_u32_raw = None
+            unknown_u32_value = None
+            unknown_u32_header_offsets = []
+            if len(exact_name_positions) == 1:
+                name_start = exact_name_positions[0]
+                if name_start >= 8:
+                    unknown_u32_raw = prefix[name_start - 8:name_start - 4]
+                    unknown_u32_value = int.from_bytes(unknown_u32_raw, "little")
+                    unknown_u32_header_offsets = find_all(header, unknown_u32_raw)
+            marker_absolute = payload_start + marker_rel
+            embedded_length_raw = blob[marker_absolute + 4:marker_absolute + 8]
+            embedded_length_le = int.from_bytes(embedded_length_raw, "little") if len(embedded_length_raw) == 4 else None
             item.update({
+                "candidate_unknown_u32_before_name_length_raw_hex": unknown_u32_raw.hex() if unknown_u32_raw else None,
+                "candidate_unknown_u32_before_name_length_le": unknown_u32_value,
+                "candidate_unknown_u32_exact_matches_in_forge_header_offsets": unknown_u32_header_offsets,
+                "marker_absolute_offset": marker_absolute,
+                "bytes_after_marker_candidate_length_raw_hex": embedded_length_raw.hex(),
+                "bytes_after_marker_candidate_length_u32_le": embedded_length_le,
+                "unknown_u32_minus_embedded_length": (
+                    unknown_u32_value - embedded_length_le
+                    if unknown_u32_value is not None and embedded_length_le is not None else None
+                ),
+
                 "status": "FRENCH_MARKER_FOUND",
                 "package_prefix_bytes": len(prefix),
                 "package_prefix_sha256": sha(prefix),
