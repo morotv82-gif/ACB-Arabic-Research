@@ -211,3 +211,26 @@ This is the first field-regenerated writer test, but it remains a no-op preserva
 ### Writer correction — opaque prefix ownership alias
 
 The first Termux run stopped before serialization because the 164-byte package prefix was emitted as one framing unit and then assigned a second time through the ownership map's opaque-prefix segment. This was a writer bookkeeping overlap, not a source-file overlap. The writer now verifies that the opaque-prefix ownership subrange is already present byte-for-byte and counts it as preserved without assigning it twice; the separate 16-byte opaque tail is still written as its own range. The writer must be pulled and rerun before any success claim.
+
+
+## Stage C3 execution result — field no-op writer passed
+
+The user's Termux run returned `FIELD_NOOP_WRITE_VERIFIED`:
+- source/output size: 140,554 / 140,554 bytes;
+- source and output SHA-256 both equal the immutable baseline;
+- `BYTE_IDENTICAL_TO_SOURCE: True`;
+- indexed header, fragment records, table count, descriptors, and four entry directories regenerated;
+- 180 opaque bytes across two ranges preserved;
+- all 4,925 French rows independently decoded and matched the French CSV.
+
+This validates the first field-regenerated no-op pass. It does not validate changed text, Forge replacement, or in-game compatibility.
+
+The writer now accepts `--input` and `--output` so a second serialization can consume the first output instead of always reading the baseline path. The input must still match the audited baseline SHA-256, and the output must be a distinct path. Stability command:
+
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_noop_field_writer.py" \
+  --input "$HOME/ACB_AR_WORK/roundtrip_tests/french_noop_field_writer.bin" \
+  --output "$HOME/ACB_AR_WORK/roundtrip_tests/french_noop_field_writer_cycle2.bin"
+```
+
+The second output must also be byte-identical to the first output and baseline. This is the next gate; do not claim Stage D complete until the second run succeeds.
