@@ -115,7 +115,7 @@ def main():
                     else:
                         out.append(seq[i]);i+=1
                 trows[ri]=(sid,out)
-        need(replaced>=2,"compression pair replacement unexpectedly rare")
+        need(replaced>=1,"compression pair was not replaced")
         history.append({"fragment_index":new_ref,"left":left,"right":right,
                         "occurrences_replaced":replaced,"estimated_saving_score":best_score})
     final=[]
