@@ -55,6 +55,11 @@ def main():
    print("EXACT_ARITHMETIC_MATCHES:",len(valid))
    for q,size,end,reserved in valid[:30]:
     print("MATCH offset=",q,"size=",size,"end=",end,"reserved=",reserved)
+   for q in hits:
+    if q+RECORD<=len(mm):
+     size,end,reserved=struct.unpack_from("<III",mm,q+4)
+     derived=end-(size+OVERHEAD)
+     print("OCCURRENCE",q,"RAW16",mm[q:q+16].hex(),"SIZE",size,"END",end,"RESERVED",reserved,"DERIVED_START",derived,"DELTA_FROM_HEADER",derived-start)
    print("FIRST_ID_OCCURRENCES:",hits[:20])
  print("\nREAD_ONLY: no archive bytes changed.")
 if __name__=="__main__": main()
