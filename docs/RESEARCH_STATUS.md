@@ -62,3 +62,16 @@ The game renderer's support for these requirements has not yet been established.
 ## Current status
 
 Research and extraction are exploratory. French subtitles are the only active language source. No Arabic translation package has been created, no game resource has been modified, and no successful in-game Arabic rendering has been demonstrated.
+
+
+## Encoder feasibility checkpoint — 2026-12-20
+
+The read-only French encoder feasibility test reported:
+- 4,925 French rows verified against the French CSV;
+- 109 distinct characters in the source text;
+- zero characters without an encodable existing one-character fragment;
+- zero in-memory encode/decode mismatches.
+
+The estimated encoded text totals are 671 bytes (Table 0), 9,221 bytes (Table 1), 177,856 bytes (Table 2), and 107,680 bytes (Table 3). Tables 2 and 3 exceed the 65,535-byte UInt16 end-offset limit if each is rebuilt as one table. This is a layout constraint, not evidence of corruption.
+
+A read-only greedy split planner, `tools/french_table_split_plan.py`, has been added. It estimates UInt16-safe sub-table partitions while retaining original row order and String IDs. It does not serialize or modify package data. Its output must be reviewed before designing a serializer.
