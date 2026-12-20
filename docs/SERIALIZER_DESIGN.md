@@ -398,3 +398,14 @@ Run:
 ```bash
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_name_length_validation.py"
 ```
+
+
+## Unknown u32 before the French resource-name length
+
+The French-only Forge survey now captures the four bytes immediately before the validated name-length field, searches for those exact bytes inside the corresponding 444-byte Forge resource header, and records the candidate little-endian value immediately after the package marker. Added `tools/french_prefix_unknown_u32_correlation.py` to report the correlations without assigning semantics.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_forge_resource_prefix_survey.py"
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_unknown_u32_correlation.py"
+```
