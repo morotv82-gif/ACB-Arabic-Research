@@ -44,7 +44,7 @@ def main():
         dis_lines = []
         for line in dis["out"].splitlines():
             m = re.match(r"\s*([0-9a-fA-F]+):", line)
-            if m and int(m.group(1),16) >= 0x1c5b0:
+            if m and int(m.group(1),16) >= 0x1c4c8:
                 dis_lines.append(line)
         str_lines = []
         for line in st["out"].splitlines():
