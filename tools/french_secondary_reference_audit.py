@@ -125,7 +125,7 @@ def main():
         ]
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print("STATUS:", result["status"])
     print("Directory entries:", len(entries), "| headers:", len(headers))
     for kind, s in summary.items():
