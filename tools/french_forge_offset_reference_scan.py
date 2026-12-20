@@ -64,24 +64,32 @@ def main():
             add(h["name"] + ":start", h["start"], "unlinked_header_start")
             add(h["name"] + ":ID", int(h["id_hex"], 16), "unlinked_resource_id_as_u32_be")
 
+    # Scan only the initial Forge metadata region. The previous version
+    # repeatedly traversed the full 429 MiB archive for every candidate.
     rows = []
     with FORGE.open("rb") as f:
         with mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as mm:
+            scan_end = min(len(mm), DIRECTORY_LIMIT)
             for (value, kind), labels in sorted(targets.items()):
                 for endian in ("little", "big"):
                     needle = value.to_bytes(4, endian)
-                    hits = find_hits(mm, needle)
+                    hits, p = [], 0
+                    while True:
+                        p = mm.find(needle, p, scan_end)
+                        if p < 0:
+                            break
+                        hits.append(p)
+                        p += 1
                     rows.append({
                         "value": value,
                         "value_hex": needle.hex(),
                         "endian": endian,
                         "kind": kind,
                         "labels": labels,
-                        "total_hits_capped": len(hits),
-                        "hits_capped": hits,
-                        "hits_in_first_2MiB": [x for x in hits if x < DIRECTORY_LIMIT],
-                        "hits_after_first_2MiB": [x for x in hits if x >= DIRECTORY_LIMIT],
-                        "cap_reached": len(hits) >= MAX_HITS_PER_VALUE
+                        "total_hits_in_scanned_region": len(hits),
+                        "hits_in_first_2MiB": hits,
+                        "hits_after_first_2MiB": [],
+                        "cap_reached": False
                     })
 
     result = {
@@ -98,7 +106,7 @@ def main():
         "limits": [
             "Occurrences are byte-pattern matches only; they are not automatically interpreted as pointers.",
             "Only 32-bit little- and big-endian values are scanned.",
-            "At most 256 hits are retained per value and byte order.",
+            "Only the first 2 MiB directory/metadata region is scanned for speed.",
             "This scan cannot establish undocumented checksums, hashes, signatures, or secondary-index semantics."
         ]
     }
@@ -107,6 +115,7 @@ def main():
     print("STATUS:", result["status"])
     print("Forge SHA matches correlation report:", result["forge_sha256"] == result["source_correlation_forge_sha256"])
     print("Resource entries:", len(entries), "| headers:", len(headers), "| values:", len(targets))
+    print("Scanned region: first", min(FORGE.stat().st_size, DIRECTORY_LIMIT), "bytes only")
     for row in rows:
         if row["hits_capped"]:
             print(row["kind"], "|", ",".join(row["labels"]), "|", row["endian"],
