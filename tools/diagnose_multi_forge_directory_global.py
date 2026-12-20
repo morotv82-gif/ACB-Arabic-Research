@@ -35,7 +35,7 @@ def main():
    p=mm.find(b"FILEDATA",p)
    if p<0: break
    if p+HEADER<=len(mm):
-    h=mm[p:p+HEADER]; nul=h.find(b"\\0",8)
+    h=mm[p:p+HEADER]; nul=h.find(b"\0",8)
     if nul>8:
      name=h[8:nul].decode("ascii","replace")
      if name in NAMES:
@@ -43,7 +43,7 @@ def main():
    p+=1
   print("TARGET_HEADERS:",len(resources))
   for name,start,rid in resources:
-   print("\\nRESOURCE:",name,"START:",start,"ID:",rid.hex())
+   print("\nRESOURCE:",name,"START:",start,"ID:",rid.hex())
    hits=all_hits(mm,rid)
    print("ID_OCCURRENCES_ENTIRE_ARCHIVE:",len(hits))
    valid=[]
@@ -56,5 +56,5 @@ def main():
    for q,size,end,reserved in valid[:30]:
     print("MATCH offset=",q,"size=",size,"end=",end,"reserved=",reserved)
    print("FIRST_ID_OCCURRENCES:",hits[:20])
- print("\\nREAD_ONLY: no archive bytes changed.")
+ print("\nREAD_ONLY: no archive bytes changed.")
 if __name__=="__main__": main()
