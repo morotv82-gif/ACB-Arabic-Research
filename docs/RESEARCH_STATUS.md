@@ -200,3 +200,8 @@ The +33 relation remains valid as arithmetic across the three French samples, bu
 ## Anchored prefix layout audit added
 
 A read-only tool now validates all repeatable byte anchors around the French resource names, including the resource ID against the matching Forge-header candidate. Unknown u32 and trailing bytes remain semantically unassigned/opaque.
+
+
+## Prefix-only no-op field writer added
+
+A read-only-source tool now field-regenerates the anchored prefix for each of the three French resources and requires exact byte identity. Unknown and opaque bytes remain preserved. This is not a full resource serializer or a changed-content test.
