@@ -170,7 +170,21 @@ def main() -> int:
             f"CSV={len(csv_rows)}, CSV-only={len(csv_only)}"
         )
 
-    missing = sorted(ch for ch in all_chars if ch not in char_to_indices)
+    encodable_indices: dict[str, list[int]] = {}
+    for ch, indexes in char_to_indices.items():
+        if ch not in all_chars:
+            continue
+        valid = []
+        for index in indexes:
+            try:
+                encode_fragment(index, max_index_size, index_mask)
+                valid.append(index)
+            except ValueError:
+                continue
+        if valid:
+            encodable_indices[ch] = valid
+
+    missing = sorted(ch for ch in all_chars if ch not in encodable_indices)
     ambiguous = {
         ch: indexes for ch, indexes in char_to_indices.items()
         if ch in all_chars and len(indexes) > 1
@@ -181,8 +195,7 @@ def main() -> int:
             indexes,
             key=lambda idx: (len(encode_fragment(idx, max_index_size, index_mask)), idx)
         )
-        for ch, indexes in char_to_indices.items()
-        if ch in all_chars
+        for ch, indexes in encodable_indices.items()
     }
 
     table_reports = []
@@ -193,6 +206,7 @@ def main() -> int:
         max_entry_bytes = 0
         max_id_delta = 0
         previous_encoded_ends = 0
+        table_mismatches = 0
 
         for row in rows:
             text = row["text"]
@@ -209,6 +223,7 @@ def main() -> int:
             )
             if rebuilt != text:
                 self_test_mismatches += 1
+                table_mismatches += 1
 
             current_end = previous_encoded_ends + len(encoded)
             if current_end > 0xFFFF:
@@ -224,7 +239,7 @@ def main() -> int:
             "maximum_single_entry_bytes": max_entry_bytes,
             "maximum_id_delta": max_id_delta,
             "cumulative_end_offset_fits_uint16": previous_encoded_ends <= 0xFFFF,
-            "self_test_mismatches": self_test_mismatches,
+            "self_test_mismatches": table_mismatches,
         })
 
     report = {
