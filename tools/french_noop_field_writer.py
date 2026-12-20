@@ -219,7 +219,14 @@ def main() -> int:
         raw = source[start:end]
         require(len(raw) == int(seg["length"]) and sha(raw) == seg["sha256"],
                 f"Opaque source segment verification failed: {seg['owner']}")
-        place(target, occupied, start, raw, str(seg["owner"]))
+        if end <= indexed_start:
+            # The complete package prefix was already emitted as one opaque
+            # framing unit. Verify this ownership subrange against those bytes
+            # instead of assigning the same output bytes a second time.
+            require(bytes(target[start:end]) == raw and all(occupied[start:end]),
+                    f"Opaque prefix is not already preserved: {seg['owner']}")
+        else:
+            place(target, occupied, start, raw, str(seg["owner"]))
         opaque_count += 1
         opaque_bytes += len(raw)
     require(opaque_count == 2 and opaque_bytes == 180,
