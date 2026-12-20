@@ -61,7 +61,13 @@ def main():
                 results.append(inspect(lib, z.read(member)))
         # Inventory any other APK library that imports or relocates init_hook_param.
         extra = []
+        skipped_large = []
         for member in sorted(n for n in names if n.startswith(APK_LIB) and n.endswith(".so") and n not in {APK_LIB+x for x in TARGETS}):
+            info = z.getinfo(member)
+            # Avoid loading the very large game library into Termux RAM.
+            if info.file_size > 16 * 1024 * 1024:
+                skipped_large.append({"name": member, "uncompressed_size": info.file_size})
+                continue
             raw = z.read(member)
             with tempfile.NamedTemporaryFile(prefix="acb_symscan_", suffix=".so", delete=False) as f:
                 f.write(raw); t = Path(f.name)
@@ -77,7 +83,7 @@ def main():
     obj = {
         "status": "ACB_REDIRECT_INIT_HANDOFF_AUDIT_COMPLETE",
         "read_only": True, "package": PACKAGE, "apk": str(apk),
-        "libraries": results, "other_libraries_referencing_init": extra,
+        "libraries": results, "other_libraries_referencing_init": extra, "skipped_large_libraries": skipped_large,
         "limitations": [
             "Static ELF references do not prove the hook successfully initializes at runtime.",
             "No runtime configuration values are read or changed.",
