@@ -175,3 +175,8 @@ Updated the French-only survey to capture a candidate ID from the corresponding 
 ## French resource-name length validation — added
 
 Added a read-only French-only check for the candidate 32-bit little-endian name-length field, with the preceding 32-bit value retained as unknown.
+
+
+## Unknown u32 correlation — added
+
+Extended the French-only survey to capture the unknown u32 preceding the validated name-length field, search for its exact bytes in the matching Forge resource header, and record the candidate embedded length after the marker. Added a read-only report tool; semantics remain unassigned.
