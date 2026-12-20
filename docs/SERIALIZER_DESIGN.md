@@ -206,3 +206,8 @@ Report:
 `$HOME/ACB_AR_WORK/roundtrip_tests/french_noop_field_writer.json`
 
 This is the first field-regenerated writer test, but it remains a no-op preservation test. It does not rewrite encoded text, create new fragments, alter table counts, modify Forge, or prove game compatibility. Do not proceed to text replacement until this stage passes and its output is independently audited.
+
+
+### Writer correction — opaque prefix ownership alias
+
+The first Termux run stopped before serialization because the 164-byte package prefix was emitted as one framing unit and then assigned a second time through the ownership map's opaque-prefix segment. This was a writer bookkeeping overlap, not a source-file overlap. The writer now verifies that the opaque-prefix ownership subrange is already present byte-for-byte and counts it as preserved without assigning it twice; the separate 16-byte opaque tail is still written as its own range. The writer must be pulled and rerun before any success claim.
