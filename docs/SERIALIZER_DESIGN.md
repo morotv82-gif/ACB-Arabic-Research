@@ -259,3 +259,25 @@ python "$HOME/ACB_AR_WORK/github/tools/french_package_framing_diagnostic.py"
 ```
 
 Expected checks include exact Forge-slice equality and preservation of the known 16-byte opaque tail. The JSON report is local under `extracted/`; do not upload raw resource/header bytes or game assets to GitHub.
+
+
+## Reference-reader comparison and candidate inner-header probe
+
+A source review of the public WildlandsToolkit `LocalizationPackage.cs` shows a related-game reader that:
+- expects a 33-byte pre-marker localization header;
+- reads the marker followed by a signed 32-bit little-endian indexed-data length;
+- reads exactly that many indexed bytes;
+- rejects any remaining bytes after the declared indexed data.
+
+This is useful comparative evidence, not proof that Assassin's Creed Brotherhood uses the identical outer framing or class layout. The extracted Brotherhood payload's marker is at offset 156, not 33, and its declared little-endian length leaves 16 physical bytes after the declared indexed region.
+
+Added `tools/french_inner_header_probe.py` as a read-only test. It examines a candidate 41-byte inner header beginning at `marker_offset - 33` (currently candidate offset 123), decodes candidate ID/class/flag/type/language/reserved/marker/length fields, compares the candidate class hash with the related-game reference hash, and reports both the leading 123-byte opaque prefix and trailing bytes. No unknown field is assigned semantics by this probe.
+
+Run:
+
+```bash
+bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
+python "$HOME/ACB_AR_WORK/github/tools/french_inner_header_probe.py"
+```
+
+Do not change the embedded length, remove the tail, or use the related-game writer until this candidate-header test and a Brotherhood-specific framing explanation are established.
