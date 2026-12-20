@@ -19,7 +19,7 @@ GAME = (Path.home() / "storage/shared/Download/1DMP/General/"
         "Assassins-Creed-Brotherhood-apkvision/Assassins Creed Brotherhood")
 FORGE = GAME / "DataPC.forge"
 FRENCH = ROOT / "source_corrected" / "LocalizationPackage_French_Subtitles.bin"
-CANDIDATE = ROOT / "roundtrip_tests" / "Arabic_Translation_Compressed_Candidate.bin"
+CANDIDATE = ROOT / "roundtrip_tests" / "Arabic_Translation_Five_Table_Candidate.bin"
 OUT = ROOT / "extracted" / "french_forge_growth_feasibility_audit.json"
 
 RESOURCE_OFFSET = 43381208
@@ -27,7 +27,7 @@ RESOURCE_HEADER_BYTES = 444
 ORIGINAL_FORGE_INDEX_LENGTH = 140558
 ORIGINAL_PAYLOAD_BYTES = 140554
 ORIGINAL_SHA256 = "fd2ac8e0bd756a9f37b5ab15d427cdaee8909da6d420bee75872f758ab84d3c0"
-CANDIDATE_SHA256 = "a5043442b31257449c192e122bc23d302ed729354ad4c2c5349d1d7765141563"
+CANDIDATE_SHA256 = "dd4f711d460fd24aa3de39448066baf3b27c8acd57506acc9129344c2f8cb9ea"
 FILEDATA = b"FILEDATA"
 RESOURCE_NAME = b"LocalizationPackage_French_Subtitles"
 
