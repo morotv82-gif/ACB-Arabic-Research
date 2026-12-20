@@ -205,3 +205,8 @@ A read-only tool now validates all repeatable byte anchors around the French res
 ## Prefix-only no-op field writer added
 
 A read-only-source tool now field-regenerates the anchored prefix for each of the three French resources and requires exact byte identity. Unknown and opaque bytes remain preserved. This is not a full resource serializer or a changed-content test.
+
+
+## Prefix-integrated full-package no-op test added
+
+A read-only-source integration test now regenerates the French Subtitles prefix and appends the untouched original suffix, requiring complete package byte identity. No text or game resource changes are made.
