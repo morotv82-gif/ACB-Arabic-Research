@@ -95,3 +95,17 @@ This proves byte-for-byte copying only. It is not a serializer test.
 Added `tools/french_byte_ownership_map.py`. It consumes the latest French layout inventory, verifies the source SHA-256, and creates a run-length interval map assigning every package byte exactly once. The package prefix and all unclassified indexed bytes are explicitly marked unknown/preserve and include their exact bytes and hashes. Decoder read overshoots are recorded as read aliases, not as ownership claims.
 
 Run the layout inventory first, then the ownership map. A complete map is a prerequisite for serializer design; it still does not prove a serializer or game compatibility.
+
+
+## Stage C prerequisite — byte ownership map
+
+Completed on 2026-12-20:
+- `BYTE_OWNERSHIP_MAP_COMPLETE`.
+- 12 contiguous segments: 10 understood and 2 unknown-preserve.
+- All 140,554 package bytes are assigned exactly once.
+- Unknown-preserve data totals 180 bytes: the 164-byte package prefix and 16-byte indexed-data tail.
+- Table 1's one-byte decoder overshoot remains a diagnostic read alias, not an ownership overlap.
+
+The formal layout and writer invariants are recorded in `docs/FRENCH_BYTE_OWNERSHIP_SPEC.md`.
+
+**Next:** implement only a no-op parse/serialize/parse prototype against the immutable French baseline. It must retain raw slices and metadata, preserve the four original tables and fragment order, and write to a new output path. No text replacement, table splitting, or Arabic insertion is allowed in this stage.
