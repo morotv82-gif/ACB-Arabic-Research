@@ -428,3 +428,8 @@ python "$HOME/ACB_AR_WORK/github/tools/french_prefix_length_scope_audit.py"
 ```
 
 This is an offset/accounting audit only. It does not establish that the unknown u32 is formally a length field or that the inferred 33-byte region is the true object boundary.
+
+
+### Clarification: +33 is arithmetic, not a proven 33-byte header
+
+The observed invariant `unknown_u32 = embedded_indexed_length + 33` is confirmed in the three sampled French resources. It must not be interpreted as evidence of a standalone 33-byte header. The unknown u32 is located before the resource name, whereas the positional interval `marker_offset - 33 .. marker_offset` can overlap the resource-name bytes. Added `tools/french_prefix_field_position_audit.py` to report the exact offsets and overlaps. Treat the earlier 33-byte "candidate header" wording as withdrawn; it was an arithmetic decomposition, not a demonstrated object boundary.
