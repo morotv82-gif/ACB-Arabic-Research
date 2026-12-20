@@ -131,3 +131,10 @@ This implementation is not yet considered validated until the user runs it
 locally and obtains `FIELD_NOOP_WRITE_VERIFIED`. No text replacement,
 fragment insertion, table splitting, Forge modification, or Arabic rendering
 test is included in this stage.
+
+
+## Stage C3 execution record
+
+The first field-regenerated no-op writer passed in Termux. It regenerated the indexed header, fragment records, table count, descriptors, and entry directories; preserved the raw text spans and all 180 opaque bytes; independently decoded all 4,925 French rows; and produced a 140,554-byte output with the exact baseline SHA-256. The immutable source and CSV were not modified.
+
+The writer supports a chained `--input` / `--output` pass. A second cycle remains pending and must consume the first writer output as its input, write to a separate path, and match the same baseline bytes and SHA-256.
