@@ -89,3 +89,14 @@ Added `docs/SERIALIZER_DESIGN.md` with staged gates for inventory review, exact-
 The first layout inventory completed with all 4,925 French rows matching the French CSV. It identified one one-byte overlap between the decoded Table 1 text span and the Table 2 text start, plus a 16-byte unclassified tail at the end of indexed data. These are unresolved observations, not confirmed corruption or disposable padding.
 
 Added `tools/french_boundary_overlap_diagnostic.py` to print the final Table 1 entry, first Table 2 entry, raw bytes around the shared boundary, and exact tail bytes. It is read-only. Serializer implementation remains blocked until these bytes and all unknown regions are understood/preserved.
+
+
+## Boundary interpretation correction — 2026-12-20
+
+The first layout inventory defined each text region using the decoder's physical read extent (`consumed_end`). This made a one-byte overlap appear at the Table 1/2 boundary because Table 1's final multi-byte fragment token crosses its final declared EndOffset by one byte. The table's declared span instead ends at `text_offset + final EndOffset`, exactly where Table 2's declared text span begins.
+
+Updated `tools/french_package_layout_inventory.py` to report two separate concepts:
+- declared text span, based on the table's final EndOffset;
+- decoder read extent, including any token-boundary overshoot.
+
+The previous overlap should therefore be treated as a measurement/interpretation artifact unless further evidence shows otherwise. The final 16-byte tail must be re-evaluated using declared spans; it remains unclassified and must be preserved byte-for-byte. No serializer has been implemented.
