@@ -234,3 +234,28 @@ python "$HOME/ACB_AR_WORK/github/tools/french_noop_field_writer.py" \
 ```
 
 The second output must also be byte-identical to the first output and baseline. This is the next gate; do not claim Stage D complete until the second run succeeds.
+
+
+## Stage D result — two-cycle no-op stability passed
+
+The user ran the field writer with the first output as its input and a separate cycle-2 output path. The run returned `FIELD_NOOP_WRITE_VERIFIED` with:
+- input and output both 140,554 bytes;
+- both SHA-256 values equal to the immutable French baseline;
+- `BYTE_IDENTICAL_TO_SOURCE: True`;
+- 4,925 French rows independently decoded;
+- 180 opaque bytes across two ranges preserved.
+
+This demonstrates that the current no-op field writer is stable across two consecutive executions on the unchanged French baseline. It is still not a changed-text serializer test.
+
+### Next framing investigation
+
+Added `tools/french_package_framing_diagnostic.py`, a read-only check that compares the extracted French payload against the known DataPC.forge resource slice at the recorded resource offset and 444-byte resource-header boundary. It reports the embedded marker/length bytes, both endian interpretations, and the 16-byte unknown tail. It deliberately does not infer undocumented length semantics or modify any input.
+
+Run:
+
+```bash
+bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
+python "$HOME/ACB_AR_WORK/github/tools/french_package_framing_diagnostic.py"
+```
+
+Expected checks include exact Forge-slice equality and preservation of the known 16-byte opaque tail. The JSON report is local under `extracted/`; do not upload raw resource/header bytes or game assets to GitHub.
