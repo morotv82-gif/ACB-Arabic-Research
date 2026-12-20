@@ -60,6 +60,20 @@ def main():
      size,end,reserved=struct.unpack_from("<III",mm,q+4)
      derived=end-(size+OVERHEAD)
      print("OCCURRENCE",q,"RAW16",mm[q:q+16].hex(),"SIZE",size,"END",end,"RESERVED",reserved,"DERIVED_START",derived,"DELTA_FROM_HEADER",derived-start)
+   if valid:
+    q,size,end,reserved=valid[0]
+    expected_end=start+size+OVERHEAD
+    payload_start=start+HEADER
+    payload_len=size-4
+    payload=mm[payload_start:payload_start+payload_len]
+    print("RECORD_OFFSET:",q,"RESOURCE_SPAN_TO_RECORDED_END:",end-start)
+    print("SIZE_PLUS_OVERHEAD:",size+OVERHEAD,"EXPECTED_PACKAGE_END:",expected_end)
+    print("TRAILING_GAP_BYTES:",end-expected_end)
+    print("PAYLOAD_SHA256:",hashlib.sha256(payload).hexdigest(),"PAYLOAD_BYTES:",len(payload))
+    print("HEADER_444_SHA256:",hashlib.sha256(mm[start:start+HEADER]).hexdigest())
+    print("HEADER_FIRST_64:",mm[start:start+64].hex())
+    print("EXPECTED_END_BYTES_32:",mm[expected_end:expected_end+32].hex())
+    print("RECORDED_END_BYTES_32:",mm[end:end+32].hex())
    print("FIRST_ID_OCCURRENCES:",hits[:20])
  print("\nREAD_ONLY: no archive bytes changed.")
 if __name__=="__main__": main()
