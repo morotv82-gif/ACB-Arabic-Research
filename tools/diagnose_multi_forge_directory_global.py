@@ -74,6 +74,20 @@ def main():
     print("GAP_TO_RECORDED_END:",end-expected_end)
     print("HEADER_TO_PAYLOAD_BYTES:",HEADER,"CANDIDATE_PAYLOAD_BYTES:",len(payload))
     print("CANDIDATE_PAYLOAD_SHA256:",hashlib.sha256(payload).hexdigest())
+    marker=bytes.fromhex("b58983d2")
+    marker_hits=all_hits(mm[payload_start:min(payload_start+4096,len(mm))],marker)
+    print("INDEX_MARKER_RELATIVE_OFFSETS:",marker_hits)
+    for mi in marker_hits:
+     absolute=payload_start+mi
+     if absolute+8<=len(mm):
+      declared=struct.unpack_from("<I",mm,absolute+4)[0]
+      data_start=absolute+8
+      data_end=data_start+declared
+      print("INDEX_MARKER_DETAIL:","relative",mi,"absolute",absolute,
+            "declared_length",declared,"declared_end",data_end,
+            "gap_to_recorded_end",end-data_end,
+            "tail_after_declared_hex",mm[data_end:min(data_end+32,len(mm))].hex()
+            if data_end<=len(mm) else "OUT_OF_RANGE")
     print("HEADER_444_SHA256:",hashlib.sha256(mm[start:start+HEADER]).hexdigest())
     print("HEADER_FIRST_64:",mm[start:start+64].hex())
     print("EXPECTED_END_BYTES_32:",mm[expected_end:expected_end+32].hex() if expected_end<=len(mm) else "OUT_OF_RANGE")
