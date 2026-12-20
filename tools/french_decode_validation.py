@@ -139,17 +139,16 @@ def decode_table(
                 )
             pieces.append(fragments[fragment_index])
 
-        if consumed != end_offset:
-            raise DecodeError(
-                f"Encoded sequence crossed end offset at String ID {string_id}: "
-                f"consumed={consumed}, expected={end_offset}"
-            )
-
+        # Match the reference reader: it stops when consumed >= EndOffset.
+        # A multi-byte fragment code can cross the boundary; rejecting that
+        # overshoot would be stricter than the reference format implementation.
         results.append({
             "string_id": string_id,
             "text": "".join(pieces),
             "encoded_start": ends[record_index - 1] if record_index else 0,
             "encoded_end": end_offset,
+            "consumed_end": consumed,
+            "boundary_overshoot": consumed - end_offset,
         })
 
     return results
@@ -236,6 +235,12 @@ def main() -> int:
             table_summaries.append({
                 "table": table_index,
                 "decoded_rows": len(rows),
+                "records_with_boundary_overshoot": sum(
+                    row["boundary_overshoot"] > 0 for row in rows
+                ),
+                "maximum_boundary_overshoot": max(
+                    (row["boundary_overshoot"] for row in rows), default=0
+                ),
                 "matching_rows": len(rows) - len(mismatches),
                 "mismatch_count": len(mismatches),
                 "mismatch_examples": mismatches[:20],
@@ -280,7 +285,8 @@ def main() -> int:
         ),
         "limitations": [
             "French subtitle package and French subtitle CSV only.",
-            "Decoder follows the referenced LocalizationPackage fragment and table algorithm.",
+            "Decoder follows the referenced LocalizationPackage fragment and table algorithm, including stopping at or beyond each EndOffset.",
+            "A multi-byte code may cross an EndOffset; this is reported diagnostically rather than rejected.",
             "Exact agreement validates decoded text against this CSV, not in-game rendering.",
             "No package or CSV bytes are modified; no serialization is performed.",
         ],
