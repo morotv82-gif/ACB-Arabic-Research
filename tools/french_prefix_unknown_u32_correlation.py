@@ -84,6 +84,9 @@ def main() -> int:
         print(" unknown - embedded length:", r["unknown_minus_embedded_length"])
     print("\nAll unknown values found in Forge headers:",
           result["all_unknown_values_found_in_forge_headers"])
+    print("Unknown-minus-embedded deltas:", deltas)
+    print("Constant delta across French resources:", constant_delta)
+    print("Common delta:", result["common_delta"])
     print("Report:", OUT)
     print("Read-only correlation complete; field semantics remain unknown.")
     return 0
