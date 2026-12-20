@@ -109,3 +109,29 @@ Completed on 2026-12-20:
 The formal layout and writer invariants are recorded in `docs/FRENCH_BYTE_OWNERSHIP_SPEC.md`.
 
 **Next:** implement only a no-op parse/serialize/parse prototype against the immutable French baseline. It must retain raw slices and metadata, preserve the four original tables and fragment order, and write to a new output path. No text replacement, table splitting, or Arabic insertion is allowed in this stage.
+
+
+## Stage C0 — segment-preserving reassembly prototype
+
+Added `tools/french_segment_reassembly.py`.
+
+This is an intermediate engineering gate, deliberately not called a full serializer:
+- validates immutable French baseline size/SHA-256;
+- validates the current French inventory and complete byte-ownership map;
+- verifies every ownership segment's bounds, length, and SHA-256;
+- concatenates the original raw segments in exact offset order;
+- writes a separate output under `roundtrip_tests/`;
+- reparses the output with the French decoder and checks all 4,925 French IDs/texts against the French CSV;
+- separately verifies the opaque prefix and unknown tail remain byte-identical.
+
+Run after pulling:
+```bash
+bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
+python "$HOME/ACB_AR_WORK/github/tools/french_package_layout_inventory.py"
+python "$HOME/ACB_AR_WORK/github/tools/french_byte_ownership_map.py"
+python "$HOME/ACB_AR_WORK/github/tools/french_segment_reassembly.py"
+```
+
+Expected success marker: `SEGMENT_REASSEMBLY_VERIFIED`.
+
+Important limitation: this prototype emits original raw byte slices; it does not regenerate metadata fields, fragment entries, descriptors, entry directories, or encoded text. A passing result validates the segment model and parse-after-reassembly path only. The next implementation step after this passes is a field-level parser model with retained raw slices, followed by a genuine no-op field writer and stability test.
