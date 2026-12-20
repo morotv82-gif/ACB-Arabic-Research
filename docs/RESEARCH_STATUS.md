@@ -170,3 +170,8 @@ Added a French-only, read-only diagnostic for the repeated class-hash anchors an
 ## French prefix Resource ID correlation and check correction
 
 Updated the French-only survey to capture a candidate ID from the corresponding Forge resource header at byte offset 391. Updated the anchored-window audit to compare that candidate with the four-byte little-endian value following the `00 01` sequence, and corrected the pre-name hash test to compare exactly four bytes.
+
+
+## French resource-name length validation — added
+
+Added a read-only French-only check for the candidate 32-bit little-endian name-length field, with the preceding 32-bit value retained as unknown.
