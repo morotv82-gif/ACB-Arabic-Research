@@ -13,7 +13,7 @@ TARGETS = {
 }
 LINE=re.compile(r"^\s*([0-9a-fA-F]+):\s*(.*)$")
 LABEL=re.compile(r"^\s*([0-9a-fA-F]+) <(.+)>:$")
-SYM=re.compile(r"^\s*\d+:\s+[0-9a-fA-F]+\s+(\d+)\s+FUNC\s+\S+\s+\S+\s+([0-9a-fA-F]+)\s+(.+?)\s*$")
+SYM=re.compile(r"^\s*\d+:\s+([0-9a-fA-F]+)\s+(\d+)\s+FUNC\s+\S+\s+\S+\s+\S+\s+(.+?)\s*$")
 
 def main():
     with zipfile.ZipFile(APK) as z:
@@ -53,7 +53,7 @@ def main():
             for line in q.stdout.splitlines():
                 m=SYM.match(line)
                 if m:
-                    symbols.append((int(m.group(2),16),m.group(3).strip(),int(m.group(1))))
+                    symbols.append((int(m.group(1),16),m.group(3).strip(),int(m.group(2))))
         symbols.sort()
 
         report={"status":"ACB_PLT_CALLSITE_CONTEXT_COMPLETE","read_only":True,
