@@ -79,3 +79,19 @@ Run a second parse/serialize cycle. Require byte-identical output or document ev
 - Do not modify APK, OBB, Forge resources, or installed game files.
 - Do not claim game compatibility until a separately controlled in-game test succeeds.
 - Arabic font coverage, shaping, RTL, and BiDi remain separate later gates.
+
+
+## Stage B result — exact copy verified
+
+Completed on 2026-12-20:
+- Source and copy are both 140,554 bytes.
+- Both SHA-256 values are `fd2ac8e0bd756a9f37b5ab15d427cdaee8909da6d420bee75872f758ab84d3c0`.
+- Status: `EXACT_COPY_VERIFIED`.
+
+This proves byte-for-byte copying only. It is not a serializer test.
+
+## Byte-ownership map — next gate
+
+Added `tools/french_byte_ownership_map.py`. It consumes the latest French layout inventory, verifies the source SHA-256, and creates a run-length interval map assigning every package byte exactly once. The package prefix and all unclassified indexed bytes are explicitly marked unknown/preserve and include their exact bytes and hashes. Decoder read overshoots are recorded as read aliases, not as ownership claims.
+
+Run the layout inventory first, then the ownership map. A complete map is a prerequisite for serializer design; it still does not prove a serializer or game compatibility.
