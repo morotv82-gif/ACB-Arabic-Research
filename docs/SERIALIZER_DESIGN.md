@@ -443,3 +443,15 @@ Run:
 ```bash
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_anchored_layout_audit.py"
 ```
+
+
+### Prefix-only field-regenerated no-op writer
+
+Added `tools/french_prefix_noop_field_writer.py`. It uses the validated anchored audit to reconstruct each of the three French resource prefixes from fields: preserve leading bytes, unknown u32, the observed two-byte pattern, and opaque trailing bytes; regenerate the pre-name Class Hash, ASCII name length, and post-ID Class Hash; source the resource ID from the corresponding Forge-header candidate. It requires byte-for-byte identity and writes only a JSON report under `roundtrip_tests`.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_noop_field_writer.py"
+```
+
+This is prefix-only no-op validation. It does not rebuild indexed payloads or complete Forge resources, and it does not establish support for changed names/IDs or game acceptance.
