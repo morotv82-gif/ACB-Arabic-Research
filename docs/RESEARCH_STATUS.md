@@ -160,3 +160,8 @@ Added `tools/french_prefix_shared_byte_runs.py` to identify common byte runs at 
 ## French resource-name anchor audit — added
 
 Added a read-only diagnostic that aligns each French prefix on its exact resource-name bytes and compares nearby byte patterns and class-hash offsets. It tests the repeated 12-byte-before-name observation without assigning field semantics.
+
+
+## Anchored byte-window analysis — added
+
+Added a French-only, read-only diagnostic for the repeated class-hash anchors and adjacent byte windows. Candidate little-endian values are reported as raw interpretations only; semantics remain unassigned.
