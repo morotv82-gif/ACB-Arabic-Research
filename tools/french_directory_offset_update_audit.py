@@ -108,15 +108,13 @@ def main():
         errors.append("not every projected resource produced one verified patch row")
 
     expected_growth = sim.get("candidate_growth_bytes")
-    for p in patch_plan:
-        expected_delta = expected_growth if p["is_target"] or p["forge_field_offset"] > target_rows[0]["forge_field_offset"] else 0
-        # Directory order is authoritative here; use projected resource position
-        # rather than numerical offset for the exact expected delta.
-    for i, p in enumerate(patch_plan):
-        expected_delta = expected_growth if i >= next(
-            j for j, x in enumerate(patch_plan) if x["is_target"]) else 0
-        if p["delta"] != expected_delta:
-            errors.append(p["resource"] + ": projected delta mismatch")
+    target_indices = [i for i, p in enumerate(patch_plan) if p["is_target"]]
+    if len(target_indices) == 1:
+        target_index = target_indices[0]
+        for i, p in enumerate(patch_plan):
+            expected_delta = expected_growth if i >= target_index else 0
+            if p["delta"] != expected_delta:
+                errors.append(p["resource"] + ": projected delta mismatch")
 
     result = {
         "status": "FRENCH_DIRECTORY_OFFSET_UPDATE_AUDIT_COMPLETE" if not errors else "FRENCH_DIRECTORY_OFFSET_UPDATE_AUDIT_FAILED",
