@@ -16,6 +16,7 @@ OUT = ROOT / "extracted" / "french_subtitles_replacement_impact_simulation.json"
 TARGET = "LocalizationPackage_French_Subtitles"
 ENTRY_SIZE_FIELD_EXTRA = 4
 RESOURCE_SPAN_EXTRA = 444
+DIRECTORY_SPAN_ADJUSTMENT = 440
 
 def main():
     if not REPORT.is_file():
@@ -46,9 +47,9 @@ def main():
     for i, item in enumerate(entries):
         start = item["resource_start"]
         end = item["directory_end_offset"]
-        expected_span = (item["directory_size_field"] + RESOURCE_SPAN_EXTRA)
+        expected_span = (item["directory_size_field"] + DIRECTORY_SPAN_ADJUSTMENT)
         span_ok = end - start == expected_span
-        shift = growth if i > target_index else 0
+        shift = growth if i >= target_index else 0
         projected.append({
             "name": item["name"],
             "directory_entry_offset": item["directory_entry_offset"],
@@ -100,6 +101,7 @@ def main():
         "chain_anomalies":chain_gaps,
         "important_limits":[
             "This is a mathematical projection, not a Forge writer.",
+            "Directory span check uses observed equation: resource span = directory size field + 440.",
             "It assumes the observed 16-byte directory entries store absolute end offsets.",
             "It assumes the 444-byte resource span overhead remains unchanged for the candidate.",
             "It does not locate or update other absolute offsets, hashes, checksums, signatures, or secondary indexes.",
