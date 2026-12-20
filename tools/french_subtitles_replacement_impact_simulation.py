@@ -11,7 +11,7 @@ import json, hashlib
 
 ROOT = Path.home() / "ACB_AR_WORK"
 REPORT = ROOT / "extracted" / "french_forge_global_directory_correlation.json"
-CANDIDATE = ROOT / "roundtrip_tests" / "Arabic_Translation_Compressed_Candidate.bin"
+CANDIDATE = ROOT / "roundtrip_tests" / "Arabic_Translation_Five_Table_Candidate.bin"
 OUT = ROOT / "extracted" / "french_subtitles_replacement_impact_simulation.json"
 TARGET = "LocalizationPackage_French_Subtitles"
 ENTRY_SIZE_FIELD_EXTRA = 4
