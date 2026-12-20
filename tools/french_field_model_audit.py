@@ -269,7 +269,7 @@ def main() -> int:
         raw = bounded(package, start, end - start, seg["owner"])
         require(len(raw) == int(seg["length"]), f"Ownership length mismatch: {seg['owner']}")
         require(sha(raw) == seg["sha256"], f"Ownership hash mismatch: {seg['owner']}")
-        if "UNKNOWN" in str(seg["owner"]).upper() or "OPAQUE" in str(seg["owner"]).upper():
+        if str(seg.get("kind", "")).lower() == "unknown_preserve":
             opaque_bytes += len(raw)
         cursor = end
     require(cursor == len(package), "Ownership intervals do not cover complete package")
