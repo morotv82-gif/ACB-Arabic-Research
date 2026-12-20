@@ -68,8 +68,19 @@ def main() -> int:
                     "u32_le": u32le(chunk),
                 })
 
+            prefix_resource_id_raw = post_name_gap[2:6]
+            prefix_resource_id_le = u32le(prefix_resource_id_raw)
+            header_id_raw_hex = item.get("resource_header_candidate_id_raw_hex")
+            header_id_le = item.get("resource_header_candidate_id_u32_le")
             results.append({
                 "resource": name,
+                "prefix_resource_id_candidate": {
+                    "raw_hex": prefix_resource_id_raw.hex(),
+                    "u32_le": prefix_resource_id_le,
+                    "matches_forge_header_candidate": (header_id_raw_hex is not None and prefix_resource_id_raw.hex() == header_id_raw_hex),
+                    "forge_header_raw_hex": header_id_raw_hex,
+                    "forge_header_u32_le": header_id_le,
+                },
                 "prefix_bytes": len(prefix),
                 "name_start": ns,
                 "name_length": len(name_bytes),
@@ -78,7 +89,7 @@ def main() -> int:
                     "relative_to_name": -12,
                     "absolute_offset": before_hash,
                     "hex": pre_window.hex(),
-                    "class_hash": pre_window == CLASS_HASH,
+                    "class_hash": pre_window[:4] == CLASS_HASH,
                 },
                 "post_name_six_bytes": {
                     "absolute_offset": ne,
@@ -114,6 +125,8 @@ def main() -> int:
         "all_post_name_hash_at_plus_6": all(r["post_name_anchor"]["class_hash"] for r in results),
         "same_six_bytes_immediately_after_name": len({r["post_name_six_bytes"]["hex"] for r in results}) == 1,
         "same_bytes_after_second_hash": len({r["post_hash_following_bytes"]["hex"] for r in results}) == 1,
+        "all_pre_name_hash_at_minus_12": all(r["pre_name_anchor"]["class_hash"] for r in results),
+        "all_prefix_resource_ids_match_forge_header_candidate": all(r["prefix_resource_id_candidate"]["matches_forge_header_candidate"] for r in results),
     }
     report = {
         "status": "FRENCH_PREFIX_ANCHORED_FIELD_WINDOWS_COMPLETE",
@@ -123,7 +136,9 @@ def main() -> int:
         "resources": results,
         "limits": [
             "Only French-named resource prefixes from the existing French-only survey are used.",
-            "All candidate integers are raw little-endian interpretations, not semantic field identifications.",
+            "The four-byte value after the 00 01 prefix is compared with bytes 391..394 of the corresponding 444-byte Forge resource header.",
+            "A matching value supports Resource ID correspondence but does not identify neighboring field meanings.",
+            "All other candidate integers are raw little-endian interpretations, not semantic field identifications.",
             "Repeated anchor positions do not prove a formal record layout.",
             "No resource or game file is modified.",
         ],
@@ -139,6 +154,8 @@ def main() -> int:
         print(" six bytes after name:", r["post_name_six_bytes"]["hex"], "bytes=", r["post_name_six_bytes"]["bytes"])
         print("   first u16 LE:", r["post_name_six_bytes"]["first_u16_le"])
         print("   last u32 LE:", r["post_name_six_bytes"]["last_u32_le"])
+        print("   prefix Resource ID candidate:", r["prefix_resource_id_candidate"]["raw_hex"], "=>", hex(r["prefix_resource_id_candidate"]["u32_le"] or 0))
+        print("   Forge header candidate:", r["prefix_resource_id_candidate"]["forge_header_raw_hex"], "| match:", r["prefix_resource_id_candidate"]["matches_forge_header_candidate"])
         print(" post-name hash [+6]:", r["post_name_anchor"]["absolute_offset"], r["post_name_anchor"]["hex"])
         print(" bytes after second hash:", r["post_hash_following_bytes"]["hex"])
         print(" pre-hash context:", r["pre_hash_context_12_bytes"]["hex"])
