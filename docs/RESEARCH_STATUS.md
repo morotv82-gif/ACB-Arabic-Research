@@ -140,3 +140,8 @@ Added `tools/french_package_framing_diagnostic.py` as a read-only next investiga
 The initial candidate probe mislabelled the 4-byte value at candidate offset +8 as the class hash. The observed class hash `0x6E3C9C6F` is instead present at candidate offset +13, following a 4-byte unknown field and one flag byte. A plausible 33-byte pre-marker layout is therefore: 8-byte candidate ID, 4-byte unknown field, 1-byte flag candidate, 4-byte LocalizationPackage class hash, 4-byte language candidate, and 12 opaque/reserved bytes. Only the class-hash match is identified; the other semantics remain open.
 
 Added a read-only `french_inner_header_alignment_audit.py` to validate that field alignment while preserving all unknown bytes and the 16-byte tail. No package framing or serializer behavior has been changed.
+
+
+## French-only Forge prefix recurrence survey — 2026-12-20
+
+Added `tools/french_forge_resource_prefix_survey.py`. It scans only French-named LocalizationPackage resources in `DataPC.forge` and `DataPC_extra.forge`, requiring the resource name to be immediately preceded by `FILEDATA`. It checks for the indexed marker in a bounded 4096-byte window after the known 444-byte resource header and reports recurrence of the 41-byte prefix pattern. No non-French localization resources are inspected and no files are modified.
