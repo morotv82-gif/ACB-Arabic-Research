@@ -1216,8 +1216,8 @@
 2,293983,"pas de moi !Non, ",مني! لا،
 2,293985,"non !Est-ce que tout se passe bien, là-de",لا! هل كل شيء يسير على ما يرام هناك؟
 2,293986,"dans ?Il faut y aller, Luigi, on est en ",علينا الذهاب يا لويجي، نحن متأخرون
-2,293992,retard !Va bene. Tu,حسناً. أنتم
-2,293993,ez-l,ـ
+2,293992,retard !Va bene. Tu,حسنًا. أمسكـ
+2,293993,ez-l,وه!
 2,293995,e.Non !Luigi a décidé de t',لا! قرر لويجي أن
 2,293999,"épargner.Après vous, je vous en ",يعفو عنك. تفضلوا، أرجوكم
 2,294006,"prie.Tiens, le Banquier habite par là, m",! انظر، المصرفي يسكن في ذلك الاتجاه، الآن
@@ -1253,9 +1253,9 @@
 2,294089,à toi…Tu voudrais les tou,ملكك... هل تودين لمسهما
 2,294094,cher ?Donn,؟ أعطوني
 2,294096,ez-moi ça.Et… ,هذا. و...
-2,294098,ceci.Vous pouvez dispo,هذا أيضاً. يمكنك التصرّف
-2,294100,ser.Onoratiss,بكل شيء. يا صاحبة المقام الرفيع
-2,294101,ima.Bienvenue à ma réception. Je suis Ju,! أهلاً بكم في حفل استقبالي. أنا خوان
+2,294098,ceci.Vous pouvez dispo,هذا أيضًا. يمكنك الانصراف.
+2,294100,ser.Onoratiss,تشرفت
+2,294101,ima.Bienvenue à ma réception. Je suis Ju,بلقائكم. أهلًا بكم في حفل استقبالي. أنا خوان
 2,294103,an Borgia.Voici ,بورجيا. تفضل
 2,294106,votre argent.Pour ,هذا مالك. من أجل
 2,294109,"le Banquier.Cesare va parler dans la grande salle, Eccell",المصرفي. سيتحدث تشيزري في القاعة الكبرى، يا صاحبة الـ
@@ -1265,11 +1265,11 @@
 2,294148,er ici.Tant mieux. J'ai dépensé sans ,هنا. يسعدني ذلك. لقد أنفقت بسخاء
 2,294149,compter.Ça ,. هذا واضح
 2,294150,se voit.Les petits plaisirs de la vie rendent le pouvoir si gratifiant… J'aperçois une pomme. Je veux cueillir cette pomme. Et personne ne peut m'en ,. متع الحياة الصغيرة تجعل السلطة ممتعة إلى هذا الحد... أرى تفاحة. أريد قطف تلك التفاحة، ولا أحد يستطيع منعي
-2,294151,"empêcher.Oui, du moment qu'il s'agit de votre pom",. نعم، ما دامت تفاحتك من بستانك
+2,294151,"empêcher.Oui, du moment qu'il s'agit de votre pom",. نعم، ما دامت من شجرتك
 2,294152,"mier.Tu n'as pas l'air de comprendre, ma petite. Tout ce que tu vois… ",. يبدو أنك لا تفهمين يا صغيرتي. كل ما ترينه...
 2,294166,m'appartient.Merci à tous d'être venus. C'est une très longue nuit qui nous ,ملك لي. شكراً لكم جميعاً على حضوركم. ستكون أمامنا ليلة طويلة جداً
 2,294172,"attend.Oui, je vous annonce que bientôt, l'unité de l'Italie sera enfin une réalité. Alors, nous la célébrerons en festoyant pendant quarante jours et quarante nuits ! Cominciamo ora ! [R",! نعم، أعلن لكم أن وحدة إيطاليا ستصبح قريباً حقيقة. وعندها سنحتفل بوليمة تدوم أربعين يوماً وأربعين ليلة! لنبدأ الآن! [ضحك]
-2,294174,ire]Il n'a jamais été question de conquérir ,إيطاليا قط. أنا ممتن لكم للغاية، لكنني بصفتي قائد الجيوش، أنا من يتخذ القرارات. لا تبدوا عابسين، استمتعوا
+2,294174,ire]Il n'a jamais été question de conquérir ,لم يكن هناك أي حديث عن غزو إيطاليا قط. أنا ممتن لكم للغاية، لكنني بصفتي قائد الجيوش، أنا من يتخذ القرارات. لا تبدوا عابسين، استمتعوا
 2,294175,"l'Italie.Je vous suis infiniment reconnaissant, mais en tant que chef des armées, c'est moi qui prends les décisions. Faites pas cette tête, amus",بالحفل. أليس هذا ممتعاً
 2,294181,"ez-vous.Ça te plaît, ",؟ آه يا إلهي،
 2,294182,"hein ?Oh Dio, ",أجل! أريد
@@ -1278,7 +1278,7 @@
 2,294186,cora !Plus ,قوة!
 2,294187,fort !Regard,انظر
 2,294199,"e-moi.Mais votre jeune et brillant capitaine général vous soutient le contraire, pourquoi ne pas le ",إليّ. لكن قائدكم العام الشاب واللامع يرى عكس ذلك، فلماذا لا تدعه يتولى الأمر؟
-2,294200,laisser faire ?Tu risquerais de bouleverser le fragile équilibre que nous avons eu tant de mal à inst,قد تخلّ بالتوازن الهش الذي بذلنا جهداً كبيراً لإعادته
+2,294200,laisser faire ?Tu risquerais de bouleverser le fragile équilibre que nous avons eu tant de mal à inst,قد تخلّ بالتوازن الهش الذي بذلنا جهدًا كبيرًا لإرسائه
 2,294202,"aurer.Quelle meilleure façon de célébrer mes victoires que de tous nous unir dans la fraternité, ",. وما أفضل طريقة للاحتفال بانتصاراتي من أن نتحد جميعاً بروح الأخوة،
 2,294222,"mes amis ?Toutes les beautés que j'ai vues, senties et touchées. Je ne regrette aucun des moments que j'ai v",يا أصدقائي؟ كل الجمال الذي رأيته وشممته ولمسته. لا أندم على أي لحظة عشتها
 2,294224,écus.Un homme de pouvoir doit savoir se détourner des plaisirs ,. على صاحب السلطة أن يعرف كيف يبتعد عن الملذات
@@ -1397,7 +1397,7 @@
 2,294891,"Dio.Lucy, je n'arrive toujours pas à localiser la P.D.E",. لوسي، ما زلت عاجزاً عن تحديد موقع تفاحة إيتسيو
 2,294892," d'Ezio.Désolée, Desmond. La Pomme d'Éden. Au Vatican, Minerve a dit qu'il fallait trouver les autres temples, c'est la seule et unique manière d'empêcher qu'une catastrophe ne frappe notre plan",. آسفة يا دزموند. تفاحة عدن. قالت مينيرفا في الفاتيكان إن علينا العثور على المعابد الأخرى، فهذه هي الطريقة الوحيدة لمنع وقوع كارثة على
 2,294894,ète.,كوكبنا.
-2,294895,"C'est ça.Bon, pour trouver ces temples, on va devoir mettre la main sur la Pomme d'Éden qu'Ezio a trouvée. Je crois que le Fragment s'est altéré au contact de Min",هذا صحيح. حسناً، للعثور على تلك المعابد، علينا الحصول على تفاحة عدن التي عثر عليها إيتسيو. أعتقد أن الشظية تغيرت عندما تفاعلت مع مينيرفا
+2,294895,"C'est ça.Bon, pour trouver ces temples, on va devoir mettre la main sur la Pomme d'Éden qu'Ezio a trouvée. Je crois que le Fragment s'est altéré au contact de Min",هذا صحيح. حسنًا، للعثور على تلك المعابد، علينا الحصول على تفاحة عدن التي عثر عليها إيتسيو. أعتقد أن قطعة عدن تغيّرت عندما تفاعلت مع مينيرفا
 2,294904,"erve.Hé, je crois ",. مهلاً، أعتقد
 2,294906,que j'ai trouvé.Ça fait du bien de se ,أنني وجدتها. من الجيد أن
 2,294907,"détendre.Hé ! T'emballe pas trop, on n'est pas là pour s'am",نسترخي قليلاً. مهلاً! لا تتحمس كثيراً، لسنا هنا من أجل
