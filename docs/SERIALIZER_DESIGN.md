@@ -329,3 +329,15 @@ Run:
 bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
 python "$HOME/ACB_AR_WORK/github/tools/french_forge_resource_prefix_survey.py"
 ```
+
+
+## Cross-resource French prefix byte comparison
+
+The first survey found three French-named resources with an indexed marker. Their prefix lengths differ (156, 178, and 150 bytes), while the first 15 bytes of the first two 41-byte windows match within each resource. The class-hash candidate at prefix offset 82 was present only in the subtitle resource at that exact offset.
+
+Added `tools/french_prefix_cross_resource_comparison.py`. It consumes the survey JSON and compares the three 41-byte windows and the remainder after byte 123 across French resources. It reports exact hashes, common prefixes/suffixes, byte differences, and all occurrences of the known class-hash byte sequence within each prefix. It is byte-level evidence only; it does not decode text or infer field semantics.
+
+Run after the survey:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_cross_resource_comparison.py"
+```
