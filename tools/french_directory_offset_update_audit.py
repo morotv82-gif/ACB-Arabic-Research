@@ -59,7 +59,10 @@ def main():
     rows = scan.get("occurrence_rows", [])
     row_by_label = {}
     for row in rows:
-        if row.get("kind") == "resource_end":
+        # The scan stores both endian interpretations for each label.
+        # Keep only little-endian rows; otherwise the later big-endian row
+        # overwrites the valid little-endian row in this label lookup.
+        if row.get("kind") == "resource_end" and row.get("endian") == "little":
             for label in row.get("labels", []):
                 row_by_label[label] = row
 
