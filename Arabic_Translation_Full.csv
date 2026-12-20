@@ -1427,7 +1427,7 @@
 2,295006,surpris.Je peux ,مندهش. أستطيع
 2,295007,"le voir.Qu'est-ce qu'il y a, ",رؤيته. ما الأمر يا
 2,295013,Desmond ?Courez ! Sortez avant que les soldats ne vous ,دزموند؟ اركضوا! اخرجوا قبل أن يمسك بكم الجنود
-2,295014,attrapent !C,! كورّيتي!
+2,295014,attrapent !C,اركضوا!
 2,295018,orrete !Tu n'as pas été ,ألم تُصابي
 2,295019,blessée ?Non. Est-ce que mère ,بأذى؟ لا. هل أمي
 2,295021,va bien ?Je t'avais dit de faire ,بخير؟ ألم أقل لك أن تكون
@@ -1452,16 +1452,16 @@
 2,295085,"amion.Attendez, les gars. Y a pas de courant ici. Je pourrais me raccorder à la ligne qui passe à côté, mais la tension est trop ",. انتظروا يا جماعة. لا توجد كهرباء هنا. أستطيع وصلها بالخط القريب، لكن الجهد منخفض جداً
 2,295086,"basse.Mais oui, bien sûr ! Et ce sera tout ? Un petit peu de caviar, tant qu'on y est ? Oh, je peux aussi vous tricoter une écharpe, si vous préférez. Non ? Bien. Sui",. بالطبع! وهل هذا كل شيء؟ هل تريدون بعض الكافيار أيضاً؟ يمكنني أن أحوك لكم وشاحاً إن أردتم. لا؟ حسناً. اتبعـ
 2,295099,s-moi.,ني.
-2,295100,Je suis là.Juste à temps. Le jour se ,أنا هنا. وصلت في الوقت المناسب تماماً. بدأ النهار
-2,295104,"lève.Je vous ai manqué ? Non ? Personne ? Hé, ho, je vous parle ! Allô !? Elles ne m'écoutent ",يطلع. هل افتقدتموني؟ لا؟ لا أحد؟ مرحباً، أنا أكلمكم! ألو؟ إنهن لا يستمعن
+2,295100,Je suis là.Juste à temps. Le jour se ,أنا هنا. وصلت في الوقت المناسب تمامًا. بدأ النهار
+2,295104,"lève.Je vous ai manqué ? Non ? Personne ? Hé, ho, je vous parle ! Allô !? Elles ne m'écoutent ",يشرق. هل افتقدتموني؟ لا؟ لا أحد؟ مرحبًا، أنا أكلمكم! ألو؟ إنهن لا يستمعن
 2,295106,"pas…Je pue, c'est a",إليّ... رائحتي كريهة، هذا
 2,295107,troce.N'en rajou,فظيع. لا تبالغ
 2,295109,"te pas.Super. Ezio prend un bon bain chaud avec Catherine Sforza, et moi… je dois nager dans la ",في الأمر. إيتسيو يستمتع بحمام ساخن مع كاترينا سفورزا، أما أنا... فعليّ السباحة في
 2,295111,merde.Ça s'est ,القذارة. لقد
 2,295112,ouvert,انفتح
 2,295113, !Desmond ?Ça ne marcher,! دزموند؟ لن
-2,295114,a pas.Je pourrais te propulser en l'air pour que tu agrippes la cor,ينجح ذلك. يمكنني قذفك إلى الأعلى كي تمسك
-2,295115,niche ?N'importe ,بالكُرنيش؟ أي شيء
+2,295114,a pas.Je pourrais te propulser en l'air pour que tu agrippes la cor,يمكنني قذفك إلى الأعلى كي تتشبث بالحافة؟
+2,295115,niche ?N'importe ,كلام فارغ... أنا عالقة هنا يا دزموند، لكنني أرى رافعة في الجهة
 2,295130,"quoi…Je suis coincée ici, Desmond, mais j'aperçois un levier, de l'autre ",... أنا عالقة هنا يا دزموند، لكنني أرى رافعة في الجهة
 2,295132,côté.Il y a un autre levier plus loin. Viens ,الأخرى. هناك رافعة أخرى أبعد قليلاً. تعال
 2,295138,"par ici.Mon Dieu… eh bien, il ",من هنا. يا إلهي... لقد
@@ -1471,7 +1471,7 @@
 2,295154,"4…Bien, maintenant ouvre-la pour voir tous les souvenirs qu'elle ",4... جيد، افتحيها الآن لنرى كل الذكريات التي
 2,295157,"contient.Pour empêcher ton subconscient de refouler les derniers souvenirs d'Ezio, tu vas devoir les revivre dans l'ordre où son génome les a enreg",تحتويها. لمنع عقلك الباطن من كبت ذكريات إيتسيو الأخيرة، عليك أن تعيشها مجدداً بالترتيب الذي سجّلها به حمضه النووي
 2,295158,"istrés.Dès que tu as débloqué une mémoire, tu peux la revivre autant de fois que tu le souhaites en passant par ce ",. بمجرد فتح ذكرى ما، يمكنك عيشها مجدداً كما تشاء من خلال هذه
-2,295160,"menu.Ah, un dernier truc. Plus tu revivras les actions de ton ancêtre, plus ta synchronisation à sa vie sera poussée. Et plus tu auras de chances d'accéder à ses souvenirs ref",القائمة. وأمر أخير: كلما عشت أفعال سلفك مجدداً، زامنت حياتك مع حياته أكثر، وزادت فرصتك في الوصول إلى ذكرياته المكبوتة
+2,295160,"menu.Ah, un dernier truc. Plus tu revivras les actions de ton ancêtre, plus ta synchronisation à sa vie sera poussée. Et plus tu auras de chances d'accéder à ses souvenirs ref",القائمة. وأمر أخير: كلما أعدت عيش أفعال سلفك، ازداد تزامنك مع حياته، وزادت فرصتك في الوصول إلى ذكرياته المكبوتة.
 2,295163,"oulés.Desmond, je suis très sérieuse : si tu dois faire une pause, déconnecte-toi de l'Animus. Tu peux sortir de la machine quand ",. دزموند، أنا جادة جداً: إذا احتجت إلى استراحة، افصل نفسك عن الأنيموس. يمكنك الخروج من الجهاز متى
 2,295164,tu veux.Je suis en pleine forme. T',أردت. أنا بكامل قوتي. لا
 2,295165,"inquiète pas.OK, on est partis. Lance la première ",تقلقي. حسناً، لنبدأ. شغّل أول
@@ -1534,8 +1534,8 @@
 2,295297,blessé !Ils vont lui tirer ,مصاب! إنهم يطلقون النار
 2,295299,dessus !Je me charge de ceux-là. Occupe-toi des ,عليه! سأتولى أمر هؤلاء. اهتم أنت بالبقية
 2,295300,"autres !Fais-toi oublier quelque temps, in",! اختفِ لبعض الوقت، هل فهمت؟
-2,295313,"tensi ?Entre, Ezio. Sois le bienvenu au Renard Ass",؟ تفضل بالدخول يا إيتسيو، وأهلاً بك في مقر الثعلب
-2,295316,oupi.Le quartier général de la ,المتخفي. مقر
+2,295313,"tensi ?Entre, Ezio. Sois le bienvenu au Renard Ass",؟ تفضل بالدخول يا إيتسيو، وأهلًا بك في مقر الثعلب
+2,295316,oupi.Le quartier général de la ,النائم. مقر
 2,295320,… J'ai rét'guilde.Tu peux me rendre visite à tout moment. Il est même possible que je te confie des missions qui aideront à ,... لقد أنشأت نقابة. يمكنك زيارتي متى شئت، وقد أوكل إليك مهاماً تساعد على
 2,295331,faire avancer notre cause.Pass,تحقيق هدفنا. ناولـ
 2,295339,"e-moi Bianca !Alors, que dis-tu ",ني بيانكا! حسناً، ما رأيك
@@ -1546,9 +1546,9 @@
 2,295350,sens pas ,تشعر
 2,295351,revivre ?Allez ,أنك استعدت نشاطك؟ هيا
 2,295353,"!Oui, c'est ça !Pour l'incend",! نعم، هكذا! من أجل حريق
-2,295354,ie de ta villa ,الفيلا!
+2,295354,ie de ta villa ,الفيلا! ومن أجل عمّـ
 2,295355,!Pour ton onc,ومن أجل مرضك!
-2,295365,"le !Pour ton père !Sa méthode est si simple et brutale. Pourtant, la stratégie ",! ومن أجل والدك! أسلوبه بسيط ووحشي، لكن الاستراتيجية
+2,295365,"le !Pour ton père !Sa méthode est si simple et brutale. Pourtant, la stratégie ",ك! ومن أجل والدك! أسلوبه بسيط ووحشي، لكن الاستراتيجية
 2,295367,"est tout aussi importante.Prenez ces pigeons voyageurs, par exemple. Machiavelli a attaché à chacun d'eux le nom d'un célèbre Templier vivant à Rome. En les éliminant, vous serviriez votre cause plus que n'im",مهمة بالقدر نفسه. خذوا هذه الحمامات الزاجلة مثلاً. ربط مكيافيلي بكل واحدة منها اسم أحد فرسان الهيكل المشهورين المقيمين في روما. والقضاء عليهم سيخدم قضيتكم أكثر من
 2,295368,"porte quelle bataille.Merci, Madonna. Pourriez-vous demander à Bartolomeo de me rejoindre sur l'île Tibérine ? Je veux savoir si ",أي معركة. شكراً سيدتي. هل يمكنك طلب حضور بارتولوميو إلى جزيرة التيبر؟ أريد معرفة ما إذا كنا قد حددنا مواقع
 2,295375,les Borgia ont été localisés.,آل بورجيا.
