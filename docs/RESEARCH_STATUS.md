@@ -126,3 +126,10 @@ The user executed `tools/french_noop_field_writer.py` successfully in Termux:
 This is the first successful field-regenerated no-op serialization. It does not yet prove stability over a second cycle, changed-text encoding, Forge replacement, or game acceptance.
 
 The writer now supports explicit input/output paths for a chained second pass. The next gate is to serialize the first output into a distinct cycle-2 output and require exact byte identity again.
+
+
+## Stage D — two-cycle no-op stability passed — 2026-12-20
+
+The user executed the writer with the first no-op output as input and a distinct cycle-2 output path. The run returned `FIELD_NOOP_WRITE_VERIFIED`; input/output sizes were both 140,554 bytes, the SHA-256 remained identical to the immutable French baseline, all 4,925 French rows independently decoded, and all 180 opaque bytes were preserved. This demonstrates stability across two consecutive no-op field-writer executions. It does not establish changed-text encoding or game compatibility.
+
+Added `tools/french_package_framing_diagnostic.py` as a read-only next investigation. It verifies the extracted French payload against the known DataPC.forge resource slice, reports the embedded marker/length field in both endian interpretations, and records the 16-byte opaque tail without assigning undocumented semantics. No game data is modified or committed.
