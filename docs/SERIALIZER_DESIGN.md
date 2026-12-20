@@ -341,3 +341,19 @@ Run after the survey:
 ```bash
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_cross_resource_comparison.py"
 ```
+
+
+## Shared byte-run analysis across French prefixes
+
+Added `tools/french_prefix_shared_byte_runs.py`. It reads the French-only Forge survey report and computes:
+- contiguous runs identical at the same absolute prefix offsets across all French resources;
+- longest shared contiguous run for each resource pair, allowing different offsets;
+- longest contiguous sequence found somewhere in every resource;
+- all occurrences of the known magic and class-hash byte signatures.
+
+The output is raw byte evidence only. It does not decode text, assign field meanings, or alter files.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_shared_byte_runs.py"
+```
