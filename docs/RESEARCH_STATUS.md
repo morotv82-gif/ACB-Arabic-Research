@@ -100,3 +100,14 @@ Updated `tools/french_package_layout_inventory.py` to report two separate concep
 - decoder read extent, including any token-boundary overshoot.
 
 The previous overlap should therefore be treated as a measurement/interpretation artifact unless further evidence shows otherwise. The final 16-byte tail must be re-evaluated using declared spans; it remains unclassified and must be preserved byte-for-byte. No serializer has been implemented.
+
+
+## Field-model and first writer checkpoint — 2026-12-20
+
+The French field-level parser completed with `FIELD_MODEL_PARSED`: all 4,925 French IDs/texts matched the French CSV, and all 12 ownership raw slices were retained and hash-verified.
+
+The independent audit then completed with `FIELD_MODEL_AUDIT_PASSED`. It independently reconciled the indexed header, 3,111 fragment records, four descriptors, all entry-directory records, String ID arithmetic, EndOffset monotonicity/bounds, and all 4,925 independently decoded French strings. The 12 ownership intervals cover the 140,554-byte package exactly once; the two opaque ranges total 180 bytes.
+
+Added `tools/french_noop_field_writer.py`, the first field-regenerated no-op writer. It regenerates the indexed header, fragment records, table count, descriptors, and entry directories from audited field values; it preserves the opaque prefix, encoded text spans, and unknown tail byte-for-byte. It must produce a byte-identical candidate and independently decode all French rows before reporting success.
+
+**Current gate:** writer code is committed but has not yet been executed in the user's Termux environment. Do not claim serializer validation until `FIELD_NOOP_WRITE_VERIFIED` is observed. No Arabic text, Forge resource, APK/OBB, or installed game file has been changed.
