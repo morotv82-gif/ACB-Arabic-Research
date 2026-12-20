@@ -1,0 +1,19 @@
+# Game data and copyrighted assets
+*.forge
+*.apk
+*.obb
+*.bin
+*.zip
+*.7z
+*.rar
+
+# Local extraction/output
+extracted/
+source_corrected/
+source/
+*.csv
+
+# Credentials and local config
+.env
+*.token
+credentials*
