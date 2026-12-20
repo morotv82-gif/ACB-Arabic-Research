@@ -34,12 +34,12 @@ def main():
         strings = run(["strings", "-a", "-t", "x", str(tmp)])
         dis_lines = []
         for line in dis["out"].splitlines():
-            m = re.match(r"\\s*([0-9a-fA-F]+):", line)
+            m = re.match(r"\s*([0-9a-fA-F]+):", line)
             if m and START <= int(m.group(1), 16) < STOP:
                 dis_lines.append(line)
         interesting = []
         for line in strings["out"].splitlines():
-            m = re.match(r"\\s*([0-9a-fA-F]+)\\s+(.*)", line)
+            m = re.match(r"\s*([0-9a-fA-F]+)\s+(.*)", line)
             if m:
                 addr, value = int(m.group(1), 16), m.group(2)
                 if 0x10d80 <= addr < 0x12900 and any(k in value.lower() for k in
@@ -54,19 +54,19 @@ def main():
             "errors": [x for x in (dis["err"], strings["err"]) if x]
         }
         OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        OUT.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print("STATUS:", obj["status"])
         print("FUNCTION:", obj["function_start"], "size:", obj["function_size"])
         print("DISASSEMBLY RANGE:", hex(START), "-", hex(STOP))
-        print("\\nRELATED STRINGS:")
+        print("\nRELATED STRINGS:")
         for line in interesting:
             print(line)
-        print("\\nFOCUSED DISASSEMBLY:")
+        print("\nFOCUSED DISASSEMBLY:")
         for line in dis_lines:
             print(line)
         for err in obj["errors"]:
             print("ERROR:", err[-1500:])
-        print("\\nREPORT:", OUT)
+        print("\nREPORT:", OUT)
         print("Read-only; APK and game files unchanged.")
     finally:
         tmp.unlink(missing_ok=True)
