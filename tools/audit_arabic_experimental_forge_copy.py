@@ -26,15 +26,22 @@ def sha(p):
 def require(ok,msg):
  if not ok: raise RuntimeError(msg)
 
-def compare_stream(a, b, n, label):
- left=right=0
- while left<n:
-  want=min(CHUNK,n-left)
-  x=a.read(want); y=b.read(want)
-  require(len(x)==want and len(y)==want,label+": unexpected EOF")
-  require(x==y,label+": byte mismatch at relative offset "+str(left))
-  left+=want
- return left
+def compare_stream_masked(a, b, n, masked_ranges, label):
+ pos=0
+ ranges=sorted(masked_ranges)
+ while pos<n:
+  want=min(CHUNK,n-pos)
+  x=bytearray(a.read(want)); y=bytearray(b.read(want))
+  require(len(x)==want and len(y)==want,label+': unexpected EOF')
+  lo,hi=pos,pos+want
+  for rs,re in ranges:
+   if re<=lo: continue
+   if rs>=hi: break
+   s=max(rs,lo)-lo; e=min(re,hi)-lo
+   x[s:e]=bytes(e-s); y[s:e]=bytes(e-s)
+  require(x==y,label+': unexpected byte mismatch at relative offset '+str(pos))
+  pos+=want
+ return pos
 
 def main():
  for p in (SRC,OUTFILE,CAND,PLAN,PREF,BUILD):
@@ -54,7 +61,8 @@ def main():
  require(OUTFILE.stat().st_size==SRC.stat().st_size+growth,"Output file length mismatch")
  # Verify the exact splice: prefix, original 444-byte header, candidate payload, untouched suffix.
  with SRC.open("rb") as s, OUTFILE.open("rb") as o, CAND.open("rb") as c:
-  require(compare_stream(s,o,start,"Prefix") == start,"Prefix comparison incomplete")
+  masked=[(r["entry_offset"]+4,r["entry_offset"]+12) for r in plan["patch_plan"]]
+  require(compare_stream_masked(s,o,start,masked,"Prefix outside directory patch fields") == start,"Prefix comparison incomplete")
   old_header=s.read(HEADER); new_header=o.read(HEADER)
   require(len(old_header)==HEADER and old_header==new_header,"Original 444-byte resource header was not preserved exactly")
   require(compare_stream(c,o,candidate_size,"Arabic candidate payload") == candidate_size,"Candidate comparison incomplete")
