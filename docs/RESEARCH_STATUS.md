@@ -180,3 +180,8 @@ Added a read-only French-only check for the candidate 32-bit little-endian name-
 ## Unknown u32 correlation — added
 
 Extended the French-only survey to capture the unknown u32 preceding the validated name-length field, search for its exact bytes in the matching Forge resource header, and record the candidate embedded length after the marker. Added a read-only report tool; semantics remain unassigned.
+
+
+### Latest French prefix correlation result
+
+All three French resources show `unknown_u32 - candidate_embedded_length = 33`. The four unknown bytes did not occur as an exact byte sequence in their corresponding 444-byte Forge headers. Treat the constant delta as an observed invariant, not proof of the field's meaning or size scope.
