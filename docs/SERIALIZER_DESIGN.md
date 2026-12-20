@@ -357,3 +357,13 @@ Run:
 ```bash
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_shared_byte_runs.py"
 ```
+
+
+## French resource-name anchor audit
+
+Added `tools/french_prefix_name_anchor_audit.py`. It locates each exact French resource name in the surveyed prefix, measures the name start/end, reports all class-hash and magic offsets relative to the name, and captures nearby bytes. It explicitly tests whether the class hash occurs 12 bytes before the name across all three French resources.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_name_anchor_audit.py"
+```
