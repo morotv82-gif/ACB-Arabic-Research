@@ -49,7 +49,7 @@ def main():
                 if marker + HEADER_SIZE > len(mm): continue
                 header = mm[marker:marker+HEADER_SIZE]
                 name_bytes = header[len(FILEDATA):]
-                nul = name_bytes.find(b"\\x00")
+                nul = name_bytes.find(b"\x00")
                 if nul < 0: continue
                 name_raw = name_bytes[:nul]
                 if not any(name_raw.startswith(p) for p in PREFIXES): continue
