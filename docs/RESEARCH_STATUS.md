@@ -185,3 +185,8 @@ Extended the French-only survey to capture the unknown u32 preceding the validat
 ### Latest French prefix correlation result
 
 All three French resources show `unknown_u32 - candidate_embedded_length = 33`. The four unknown bytes did not occur as an exact byte sequence in their corresponding 444-byte Forge headers. Treat the constant delta as an observed invariant, not proof of the field's meaning or size scope.
+
+
+## Candidate unknown-u32 scope audit added
+
+Added a read-only diagnostic that compares the unknown value with the candidate 33-byte pre-marker region plus the embedded indexed-data length, while separately accounting for the intervening 8-byte marker/length pair. No field semantics are assigned.
