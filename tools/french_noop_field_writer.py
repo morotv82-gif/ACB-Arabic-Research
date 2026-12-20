@@ -8,6 +8,7 @@ verbatim. The immutable source package and French CSV are never modified.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -72,13 +73,32 @@ def place(target: bytearray, occupied: bytearray, start: int, raw: bytes, label:
 
 
 def main() -> int:
-    for path in (SOURCE, CSV_PATH, MODEL_PATH, AUDIT_PATH, OWNERSHIP_PATH):
-        require(path.is_file(), f"Required French-only input missing: {path}")
+    parser = argparse.ArgumentParser(
+        description="Regenerate a no-op French package from the audited field model."
+    )
+    parser.add_argument("--input", type=Path, default=SOURCE,
+                        help="French package to parse (must match the audited baseline SHA-256).")
+    parser.add_argument("--output", type=Path, default=OUT,
+                        help="New output path; must not overwrite the input or immutable baseline.")
+    args = parser.parse_args()
+    input_path = args.input.expanduser()
+    output_path = args.output.expanduser()
+    report_path = output_path.with_suffix(".json")
 
-    source = SOURCE.read_bytes()
+    for required_path in (SOURCE, input_path, CSV_PATH, MODEL_PATH, AUDIT_PATH, OWNERSHIP_PATH):
+        require(required_path.is_file(), f"Required French-only input missing: {required_path}")
+    require(input_path.resolve() != output_path.resolve(),
+            "Output path must differ from input path")
+    require(output_path.resolve() != SOURCE.resolve(),
+            "Refusing to overwrite immutable baseline package")
+
+    baseline = SOURCE.read_bytes()
+    require(len(baseline) == 140554 and sha(baseline) == EXPECTED_SHA256,
+            "Immutable French baseline size/SHA-256 mismatch")
+    source = input_path.read_bytes()
     source_sha = sha(source)
     require(len(source) == 140554 and source_sha == EXPECTED_SHA256,
-            "Immutable French baseline size/SHA-256 mismatch")
+            "Input package does not match the audited French baseline")
 
     model = json.loads(MODEL_PATH.read_text(encoding="utf-8"))
     audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
@@ -274,9 +294,9 @@ def main() -> int:
     output_sha = sha(output)
     require(output == source, "Field-regenerated no-op output is not byte-identical to source")
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_bytes(output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_bytes(output)
     report = {
         "status": "FIELD_NOOP_WRITE_VERIFIED",
         "source_bytes": len(source),
@@ -308,7 +328,10 @@ def main() -> int:
             "This verifies a no-op payload writer only, not game acceptance or Arabic rendering.",
         ],
     }
-    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    report["input_path"] = str(input_path)
+    report["output_path"] = str(output_path)
+    REPORT_PATH = report_path
+    REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("STATUS:", report["status"])
     print("Source/output bytes:", len(source), "/", len(output))
     print("Source SHA-256:", source_sha)
@@ -317,8 +340,9 @@ def main() -> int:
     print("Regenerated: indexed header, fragments, table count, descriptors, directories")
     print("Preserved opaque bytes:", opaque_bytes, "| opaque ranges:", opaque_count)
     print("French rows independently decoded:", len(seen))
-    print("Output:", OUT)
-    print("Report:", REPORT)
+    print("Input:", input_path)
+    print("Output:", output_path)
+    print("Report:", report_path)
     print("No-op field writer complete; no source or CSV bytes modified.")
     return 0
 
