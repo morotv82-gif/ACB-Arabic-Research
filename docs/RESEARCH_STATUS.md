@@ -155,3 +155,8 @@ Added `tools/french_prefix_cross_resource_comparison.py`. It reads the prior Fre
 ## Shared byte-run analysis across French prefixes — added
 
 Added `tools/french_prefix_shared_byte_runs.py` to identify common byte runs at equal or differing offsets across the French resources. It also reports occurrences of the known magic and class-hash signatures. This remains a read-only byte-level diagnostic.
+
+
+## French resource-name anchor audit — added
+
+Added a read-only diagnostic that aligns each French prefix on its exact resource-name bytes and compares nearby byte patterns and class-hash offsets. It tests the repeated 12-byte-before-name observation without assigning field semantics.
