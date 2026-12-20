@@ -95,8 +95,12 @@ def load_fragment_records(data: bytes, old_count: int, preflight: dict) -> bytes
         index = int(item["index"])
         right, left = int(item["right"]), int(item["left"])
         require(index == old_count + offset, f"Non-contiguous appended fragment index: {index}")
-        require(0 <= right < index and 0 <= left < index,
-                f"Fragment {index} has forward/out-of-range child reference")
+        if left == 0:
+            require(0 < right <= 0xFFFF,
+                    f"Fragment {index} has invalid Unicode leaf code point: {right}")
+        else:
+            require(0 <= right < index and 0 < left < index,
+                    f"Fragment {index} has forward/out-of-range composite child reference")
         raw.extend(u16(right, f"fragment {index} right"))
         raw.extend(u16(left, f"fragment {index} left"))
     require(len(raw) == EXPECTED_FRAGMENTS * 4, "Final fragment table byte length mismatch")
