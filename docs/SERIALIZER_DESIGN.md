@@ -467,3 +467,15 @@ python "$HOME/ACB_AR_WORK/github/tools/french_package_prefix_integrated_noop.py"
 ```
 
 This integrates the prefix with an unchanged suffix only. It does not rewrite indexed data, change strings, rebuild the Forge resource, or establish game acceptance.
+
+
+### Fragment-reference inverse-encoder feasibility audit
+
+Added `tools/french_fragment_encoder_feasibility.py`. It reads only the French Subtitles BIN and French CSV, inventories leaf codepoint records and composite fragment records, walks the encoded token streams for all four tables, and validates a derived inverse encoder against every original token byte sequence. It reports fragment graph counts, Unicode leaf coverage, token-reference frequency, and one-/two-byte/signed-16 reference forms.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_fragment_encoder_feasibility.py"
+```
+
+This is read-only. It does not add Arabic fragments, encode replacement text, change directories, or serialize a modified package. Passing proves only that the inverse index-code mapping reproduces observed French token references.
