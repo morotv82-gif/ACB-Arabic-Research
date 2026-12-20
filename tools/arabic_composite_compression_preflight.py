@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Re-Pair-style Arabic fragment compression feasibility test.
+"""Read-only Batched Re-Pair-style Arabic fragment compression feasibility test.
 
 Builds hypothetical composite fragments from adjacent token pairs across all
 Arabic strings, then reports exact projected byte counts per original table.
@@ -84,40 +84,59 @@ def main():
     for trows in rows_by_table:
         initial.append(sum(token_size(r,max_index) for _,seq in trows for r in seq))
     history=[]
-    # Re-Pair: choose the globally most frequent pair with positive token-byte
-    # saving. Replace non-overlapping occurrences in every string.
-    while ref_count < LIMIT:
+    # Batched Re-Pair approximation: count pairs once per round, choose a
+    # bounded batch, then rewrite every string in one pass. This avoids the
+    # previous O(rounds * full-text * repeated pair scans) bottleneck.
+    BATCH=64
+    MAX_ROUNDS=500
+    while ref_count < LIMIT and len(history) < MAX_ROUNDS:
         counts=Counter()
         for trows in rows_by_table:
             for _,seq in trows:
                 counts.update(zip(seq,seq[1:]))
         if not counts: break
-        best=None; best_score=0
+        new_cost=token_size(ref_count,max_index)
+        ranked=[]
         for pair,freq in counts.items():
-            new_cost=token_size(ref_count,max_index)
             saving=token_size(pair[0],max_index)+token_size(pair[1],max_index)-new_cost
-            score=freq*saving
-            if saving>0 and score>best_score:
-                best,best_score=pair,score
-        if best is None: break
-        left,right=best
-        new_ref=ref_count
-        # Composite fragment record layout is (right, left).
-        records.append((right,left))
-        ref_count+=1
-        replaced=0
+            if saving>0 and freq>=2:
+                ranked.append((freq*saving,freq,pair))
+        if not ranked: break
+        ranked.sort(reverse=True)
+        chosen={}
+        for _,freq,pair in ranked[:BATCH]:
+            if ref_count+len(chosen)>=LIMIT: break
+            chosen[pair]=ref_count+len(chosen)
+        # One left-to-right pass per sequence; overlapping pairs resolve
+        # deterministically in favour of the leftmost selected pair.
+        used=set()
+        rewritten=[]
         for trows in rows_by_table:
-            for ri,(sid,seq) in enumerate(trows):
+            new_rows=[]
+            for sid,seq in trows:
                 out=[];i=0
                 while i<len(seq):
-                    if i+1<len(seq) and seq[i]==left and seq[i+1]==right:
-                        out.append(new_ref);i+=2;replaced+=1
+                    pair=(seq[i],seq[i+1]) if i+1<len(seq) else None
+                    if pair in chosen:
+                        out.append(chosen[pair]);used.add(pair);i+=2
                     else:
                         out.append(seq[i]);i+=1
-                trows[ri]=(sid,out)
-        need(replaced>=1,"compression pair was not replaced")
-        history.append({"fragment_index":new_ref,"left":left,"right":right,
-                        "occurrences_replaced":replaced,"estimated_saving_score":best_score})
+                new_rows.append((sid,out))
+            rewritten.append(new_rows)
+        if not used: break
+        # Compact references so unused candidates never consume dictionary IDs.
+        ordered=sorted(used,key=lambda p:chosen[p])
+        remap={p:ref_count+i for i,p in enumerate(ordered)}
+        for p in ordered:
+            records.append((p[1],p[0]))
+        ref_count+=len(ordered)
+        for ti,trows in enumerate(rewritten):
+            for ri,(sid,seq) in enumerate(trows):
+                trows[ri]=(sid,[remap.get(next((p for p,v in chosen.items() if v==r),None),r)
+                                if r in chosen.values() else r for r in seq])
+            rows_by_table[ti]=trows
+        history.append({"round":len(history)+1,"composites_added":len(ordered),
+                        "candidate_pairs":len(ranked),"references":ref_count})
     final=[]
     for trows in rows_by_table:
         final.append(sum(token_size(r,max_index) for _,seq in trows for r in seq))
