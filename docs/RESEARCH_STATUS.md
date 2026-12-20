@@ -190,3 +190,8 @@ All three French resources show `unknown_u32 - candidate_embedded_length = 33`. 
 ## Candidate unknown-u32 scope audit added
 
 Added a read-only diagnostic that compares the unknown value with the candidate 33-byte pre-marker region plus the embedded indexed-data length, while separately accounting for the intervening 8-byte marker/length pair. No field semantics are assigned.
+
+
+### Important interpretation correction
+
+The +33 relation remains valid as arithmetic across the three French samples, but it does not establish a 33-byte header. The unknown u32 is before the resource name; the interval from marker-33 to marker can overlap the resource-name bytes. A new read-only field-position audit reports this explicitly. Earlier wording suggesting a 33-byte pre-marker header is withdrawn.
