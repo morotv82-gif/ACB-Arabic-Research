@@ -215,3 +215,8 @@ A read-only-source integration test now regenerates the French Subtitles prefix 
 ## Fragment-reference inverse-encoder feasibility audit added
 
 The next read-only diagnostic inventories the French fragment graph and verifies an inverse encoder against every token reference in the original French subtitle streams. No new fragments or changed text are generated.
+
+
+## Arabic fragment capacity audit added
+
+A read-only diagnostic estimates the number of new Arabic leaf fragments required and validates hypothetical fragment indices and text-token encodings against the observed French format. It does not modify any package.
