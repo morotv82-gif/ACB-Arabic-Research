@@ -367,3 +367,13 @@ Run:
 ```bash
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_name_anchor_audit.py"
 ```
+
+
+## Anchored byte-window analysis
+
+Added `tools/french_prefix_anchored_field_windows.py`. It extracts candidate byte windows at the observed anchors: 12 bytes before each French resource name, six bytes after the name, the second class hash, and bytes following it. It prints raw bytes and candidate little-endian interpretations strictly as diagnostics, without assigning meanings.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_anchored_field_windows.py"
+```
