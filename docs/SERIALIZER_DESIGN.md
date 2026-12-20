@@ -308,3 +308,24 @@ python "$HOME/ACB_AR_WORK/github/tools/french_inner_header_alignment_audit.py"
 ```
 
 Do not alter the unknown +8 field, the 12 bytes before the marker, the embedded length, or the 16-byte tail.
+
+
+## French-only Forge prefix recurrence survey
+
+Added `tools/french_forge_resource_prefix_survey.py` as a read-only follow-up to the 123-byte prefix investigation. It scans only `DataPC.forge` and `DataPC_extra.forge` for the literal resource-name prefix `LocalizationPackage_French`, and accepts a candidate only when the name is immediately preceded by `FILEDATA`.
+
+For each candidate it reads the known 444-byte resource header, searches only the first 4096 bytes after that header for the indexed marker, and reports:
+- candidate resource offset and French resource name;
+- marker offset relative to payload start;
+- total prefix length before the marker;
+- whether the 8-byte magic appears at prefix offsets 0 and 41;
+- whether the known class hash appears at prefix offset 82;
+- whether the first 15 bytes at offsets 0 and 41 match.
+
+This is a recurrence survey, not a decoder. A marker found in the bounded search window is not proof of the resource's complete extent. The scan does not inspect or compare non-French localization resources, does not assign semantics to the repeated 41-byte blocks, and does not modify Forge files.
+
+Run:
+```bash
+bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
+python "$HOME/ACB_AR_WORK/github/tools/french_forge_resource_prefix_survey.py"
+```
