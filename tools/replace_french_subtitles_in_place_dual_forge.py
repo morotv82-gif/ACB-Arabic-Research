@@ -180,8 +180,12 @@ def replace_one(report, candidate):
             if check.read(candidate_bytes) != candidate:
                 raise RuntimeError("Staged Arabic payload verification failed")
             check.seek(start + HEADER + candidate_bytes)
-            if check.read(16) != path.read_bytes()[end:end + 16]:
-                raise RuntimeError("Staged suffix boundary verification failed")
+            staged_suffix_prefix = check.read(16)
+        with path.open("rb") as original:
+            original.seek(end)
+            original_suffix_prefix = original.read(16)
+        if staged_suffix_prefix != original_suffix_prefix:
+            raise RuntimeError("Staged suffix boundary verification failed")
         # Atomic same-filesystem replacement; no backup is made.
         os.replace(temp, path)
         if digest_file(path) == report["sha256"]:
