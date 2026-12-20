@@ -195,3 +195,8 @@ Added a read-only diagnostic that compares the unknown value with the candidate 
 ### Important interpretation correction
 
 The +33 relation remains valid as arithmetic across the three French samples, but it does not establish a 33-byte header. The unknown u32 is before the resource name; the interval from marker-33 to marker can overlap the resource-name bytes. A new read-only field-position audit reports this explicitly. Earlier wording suggesting a 33-byte pre-marker header is withdrawn.
+
+
+## Anchored prefix layout audit added
+
+A read-only tool now validates all repeatable byte anchors around the French resource names, including the resource ID against the matching Forge-header candidate. Unknown u32 and trailing bytes remain semantically unassigned/opaque.
