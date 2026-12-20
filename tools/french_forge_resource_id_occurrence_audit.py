@@ -49,7 +49,7 @@ def scan(path: Path) -> dict:
             resources.append({"resource_offset": start, "status": "TRUNCATED_HEADER"})
             continue
         header = blob[start:end]
-        nul = header.find(b"\\x00", len(FILEDATA))
+        nul = header.find(b"\x00", len(FILEDATA))
         if nul < 0: nul = min(128, len(header))
         name = header[len(FILEDATA):nul].decode("ascii", "replace")
         raw_id = header[ID_OFFSET:ID_OFFSET + 4]
@@ -101,10 +101,10 @@ def main() -> int:
         ]
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("STATUS:", result["status"])
     for forge in reports:
-        print("\\nFORGE:", forge["file"], "| bytes:", forge.get("bytes", "n/a"))
+        print("\nFORGE:", forge["file"], "| bytes:", forge.get("bytes", "n/a"))
         print("French name occurrences:", forge.get("french_name_occurrences", 0),
               "| valid FILEDATA records:", forge.get("valid_filedat_records", 0))
         for item in forge.get("resources", []):
@@ -113,7 +113,7 @@ def main() -> int:
                   "| LE occurrences:", item.get("candidate_id_occurrence_count_little_endian", "n/a"),
                   "| BE occurrences:", item.get("candidate_id_occurrence_count_big_endian", "n/a"),
                   "| marker candidates:", item.get("marker_offsets_relative_to_payload_start_within_4096", []))
-    print("\\nReport:", OUT)
+    print("\nReport:", OUT)
     print("Read-only correlation audit complete; no index semantics inferred.")
     return 0
 
