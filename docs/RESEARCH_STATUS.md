@@ -210,3 +210,8 @@ A read-only-source tool now field-regenerates the anchored prefix for each of th
 ## Prefix-integrated full-package no-op test added
 
 A read-only-source integration test now regenerates the French Subtitles prefix and appends the untouched original suffix, requiring complete package byte identity. No text or game resource changes are made.
+
+
+## Fragment-reference inverse-encoder feasibility audit added
+
+The next read-only diagnostic inventories the French fragment graph and verifies an inverse encoder against every token reference in the original French subtitle streams. No new fragments or changed text are generated.
