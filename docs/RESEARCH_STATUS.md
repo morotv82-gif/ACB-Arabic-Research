@@ -75,3 +75,10 @@ The read-only French encoder feasibility test reported:
 The estimated encoded text totals are 671 bytes (Table 0), 9,221 bytes (Table 1), 177,856 bytes (Table 2), and 107,680 bytes (Table 3). Tables 2 and 3 exceed the 65,535-byte UInt16 end-offset limit if each is rebuilt as one table. This is a layout constraint, not evidence of corruption.
 
 A read-only greedy split planner, `tools/french_table_split_plan.py`, has been added. It estimates UInt16-safe sub-table partitions while retaining original row order and String IDs. It does not serialize or modify package data. Its output must be reviewed before designing a serializer.
+
+
+## No-op serializer layout inventory stage — 2026-12-20
+
+Added `tools/french_package_layout_inventory.py`, a read-only French-only inventory tool. It classifies the indexed-data header/fragment table, table descriptor array, each entry directory, and each encoded-text span as understood regions. It reports unclassified gaps as unknown bytes, checks overlaps among understood regions, and records SHA-256 baselines for the French payload and CSV. It does not modify either input.
+
+Added `docs/SERIALIZER_DESIGN.md` with staged gates for inventory review, exact-copy verification, later parse/serialize/parse validation, and stability testing. The first no-op round-trip must preserve the original four tables and original fragment table; the proposed seven-subtable partition is deferred until a serializer is proven. No serializer has been implemented yet.
