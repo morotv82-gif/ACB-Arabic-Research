@@ -388,3 +388,13 @@ Rerun both tools in this order so the survey JSON contains the new header fields
 python "$HOME/ACB_AR_WORK/github/tools/french_forge_resource_prefix_survey.py"
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_anchored_field_windows.py"
 ```
+
+
+## French resource-name length validation
+
+Added `tools/french_prefix_name_length_validation.py`. It validates the candidate u32 little-endian field immediately before each exact French resource name against the ASCII byte length of that name. It also records the preceding u32 as unknown, without assigning semantics.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_name_length_validation.py"
+```
