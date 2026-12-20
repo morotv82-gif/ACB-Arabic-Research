@@ -409,3 +409,10 @@ Run:
 python "$HOME/ACB_AR_WORK/github/tools/french_forge_resource_prefix_survey.py"
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_unknown_u32_correlation.py"
 ```
+
+
+### Observed constant delta for the unknown u32
+
+The three French resources produced the same arithmetic relation:
+`unknown_u32 - candidate_embedded_length = 33`.
+The correlation tool now explicitly reports whether this delta is constant across all three resources. This is an observed invariant in the sampled French resources only; it does not establish the field's semantic name or scope. Exact byte matches inside the corresponding 444-byte Forge headers were absent in all three samples.
