@@ -416,3 +416,15 @@ python "$HOME/ACB_AR_WORK/github/tools/french_prefix_unknown_u32_correlation.py"
 The three French resources produced the same arithmetic relation:
 `unknown_u32 - candidate_embedded_length = 33`.
 The correlation tool now explicitly reports whether this delta is constant across all three resources. This is an observed invariant in the sampled French resources only; it does not establish the field's semantic name or scope. Exact byte matches inside the corresponding 444-byte Forge headers were absent in all three samples.
+
+
+### Candidate scope audit for the unknown u32
+
+Added `tools/french_prefix_length_scope_audit.py`. It lays out, for each of the three French resources, the candidate 33-byte pre-marker region, the 8-byte marker/length pair, and the declared indexed-data range. It tests whether the unknown u32 equals the arithmetic sum of the candidate 33-byte region and indexed-data length, and reports the physical span difference separately.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_length_scope_audit.py"
+```
+
+This is an offset/accounting audit only. It does not establish that the unknown u32 is formally a length field or that the inferred 33-byte region is the true object boundary.
