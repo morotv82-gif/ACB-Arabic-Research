@@ -158,6 +158,29 @@ def main():
     for txt in texts: indexed.extend(txt)
     need(len(indexed)==text_cursor,"indexed layout size mismatch")
     # The embedded LE length covers indexed data, excluding the opaque 16-byte tail.
+    # The French-only cross-resource audit found that the 4-byte field
+    # immediately before the resource-name length correlates exactly with
+    # 33 + embedded indexed-data length across all three French resources.
+    # Preserve its unknown semantics, but maintain the observed arithmetic
+    # invariant for this resized candidate.
+    resource_name=b"LocalizationPackage_French_Subtitles"
+    name_positions=[]
+    q=0
+    while True:
+        q=source.find(resource_name,q,marker)
+        if q<0: break
+        name_positions.append(q);q+=1
+    need(len(name_positions)==1,"resource-name anchor missing or ambiguous in source prefix")
+    unknown_field_pos=name_positions[0]-8
+    need(unknown_field_pos>=0 and unknown_field_pos+4<=marker,
+         "correlated four-byte field outside prefix")
+    old_unknown=struct.unpack_from("<I",source,unknown_field_pos)[0]
+    old_embedded=struct.unpack_from("<I",source,marker+4)[0]
+    need(old_unknown==33+old_embedded,
+         "source prefix field does not match audited 33 + embedded-length relation")
+    new_unknown=33+len(indexed)
+    need(new_unknown<=0xffffffff,"resized prefix field exceeds UInt32")
+    struct.pack_into("<I",prefix,unknown_field_pos,new_unknown)
     struct.pack_into("<I",prefix,marker+4,len(indexed))
     candidate=bytes(prefix)+bytes(indexed)+tail
     # Independent decode and exact row verification.
@@ -196,6 +219,10 @@ def main():
       "opaque_prefix_bytes_preserved_except_embedded_length":len(prefix),
       "opaque_tail_hex_preserved":tail.hex(),
       "embedded_indexed_length":len(indexed),
+      "correlated_unknown_field_offset":unknown_field_pos,
+      "correlated_unknown_field_old_value":old_unknown,
+      "correlated_unknown_field_new_value":new_unknown,
+      "observed_relation_33_plus_embedded_length":new_unknown==33+len(indexed),
       "limitations":[
         "Candidate is a rebuilt localization payload only; it has not been inserted into DataPC.forge.",
         "Five-table acceptance by the game is unproven.",
@@ -211,6 +238,8 @@ def main():
     print("Table text bytes:",[x["text_bytes"] for x in metas])
     print("Candidate bytes:",len(candidate))
     print("Candidate SHA-256:",report["candidate_sha256"])
+    print("Correlated prefix field:",old_unknown,"=>",new_unknown,
+          "| invariant 33 + indexed length:",new_unknown==33+len(indexed))
     print("Output:",OUT)
     print("Report:",REPORT)
 if __name__=="__main__":
