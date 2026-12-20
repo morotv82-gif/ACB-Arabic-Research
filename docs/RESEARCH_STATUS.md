@@ -145,3 +145,8 @@ Added a read-only `french_inner_header_alignment_audit.py` to validate that fiel
 ## French-only Forge prefix recurrence survey — 2026-12-20
 
 Added `tools/french_forge_resource_prefix_survey.py`. It scans only French-named LocalizationPackage resources in `DataPC.forge` and `DataPC_extra.forge`, requiring the resource name to be immediately preceded by `FILEDATA`. It checks for the indexed marker in a bounded 4096-byte window after the known 444-byte resource header and reports recurrence of the 41-byte prefix pattern. No non-French localization resources are inspected and no files are modified.
+
+
+## Cross-resource French prefix byte comparison — added
+
+Added `tools/french_prefix_cross_resource_comparison.py`. It reads the prior French-only survey report and compares the three 41-byte windows and remaining prefix bytes across French resources, including hashes, common-prefix lengths, differing-byte counts, and class-hash byte-sequence offsets. It is read-only and does not infer field semantics.
