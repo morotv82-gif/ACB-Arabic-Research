@@ -26,6 +26,15 @@ def sha(p):
 def require(ok,msg):
  if not ok: raise RuntimeError(msg)
 
+def compare_stream(a, b, n, label):
+ pos=0
+ while pos<n:
+  want=min(CHUNK,n-pos)
+  x=a.read(want); y=b.read(want)
+  require(len(x)==want and len(y)==want,label+': unexpected EOF')
+  require(x==y,label+': byte mismatch at relative offset '+str(pos))
+  pos+=want
+ return pos
 def compare_stream_masked(a, b, n, masked_ranges, label):
  pos=0
  ranges=sorted(masked_ranges)
