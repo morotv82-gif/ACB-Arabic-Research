@@ -14,10 +14,6 @@ ROOT = Path.home() / "ACB_AR_WORK"
 SOURCE_DIR = ROOT / "source_corrected"
 REPORT_DIR = ROOT / "extracted"
 MARKER = bytes.fromhex("b5 89 83 d2")
-FILES = (
-    "LocalizationPackage_English.bin",
-    "LocalizationPackage_English_Subtitles.bin",
-)
 
 
 def be16(buf: bytes, pos: int) -> int:
@@ -137,8 +133,8 @@ def inspect(path: Path) -> dict:
 def main() -> int:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     results = []
-    for name in FILES:
-        path = SOURCE_DIR / name
+    for path in sorted(SOURCE_DIR.glob("LocalizationPackage_*.bin")):
+        name = path.name
         if not path.is_file():
             results.append({"file": name, "status": "MISSING"})
             continue
