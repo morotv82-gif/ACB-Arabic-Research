@@ -377,3 +377,14 @@ Run:
 ```bash
 python "$HOME/ACB_AR_WORK/github/tools/french_prefix_anchored_field_windows.py"
 ```
+
+
+## French prefix Resource ID correlation and anchor-check correction
+
+The French Forge survey now records candidate Resource ID bytes at offset 391 of each 444-byte Forge resource header. The anchored-window tool compares the four bytes immediately after the `00 01` name suffix against that header candidate, interpreted little-endian. It also fixes the pre-name Class Hash check to compare the first four bytes of the 12-byte window, rather than comparing all 12 bytes to a four-byte hash.
+
+Rerun both tools in this order so the survey JSON contains the new header fields:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_forge_resource_prefix_survey.py"
+python "$HOME/ACB_AR_WORK/github/tools/french_prefix_anchored_field_windows.py"
+```
