@@ -49,7 +49,7 @@ def encode_ref(ref: int, max_index_size: int) -> bytes:
     if wide <= 0xFEFF:
         return struct.pack(">H", wide)
     if code <= 0x7FFF:
-        return b"\\xff" + struct.pack(">h", code)
+        return b"\xff" + struct.pack(">h", code)
     raise ValueError(f"Reference {ref} exceeds observed signed-16 token range")
 
 
