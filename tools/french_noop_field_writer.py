@@ -231,7 +231,7 @@ def main() -> int:
     output = bytes(target)
 
     # Parse the newly built candidate independently before committing it.
-    out_indexed = output[indexed_start + 8:] if False else output[indexed_start:]
+    out_indexed = output[indexed_start:]
     out_max, out_frag_count = struct.unpack_from(">HH", out_indexed, 0)
     require((out_max, out_frag_count) == (max_index_size, fragment_count),
             "Output indexed header failed parse")
