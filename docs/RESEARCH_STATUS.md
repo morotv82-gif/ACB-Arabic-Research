@@ -165,3 +165,8 @@ Added a read-only diagnostic that aligns each French prefix on its exact resourc
 ## Anchored byte-window analysis — added
 
 Added a French-only, read-only diagnostic for the repeated class-hash anchors and adjacent byte windows. Candidate little-endian values are reported as raw interpretations only; semantics remain unassigned.
+
+
+## French prefix Resource ID correlation and check correction
+
+Updated the French-only survey to capture a candidate ID from the corresponding Forge resource header at byte offset 391. Updated the anchored-window audit to compare that candidate with the four-byte little-endian value following the `00 01` sequence, and corrected the pre-name hash test to compare exactly four bytes.
