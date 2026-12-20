@@ -25,7 +25,8 @@ The inventory identifies:
 - indexed-data header and fragment-table extent;
 - table-count and descriptor-array extent;
 - each understood entry-directory extent;
-- each encoded-text extent as consumed by the validated French decoder;
+- each declared encoded-text extent using the final EndOffset;
+- decoder read extents separately, including any multi-byte token-boundary overshoot;
 - all unclassified gaps and any overlaps between understood regions;
 - SHA-256 hashes of the French payload and CSV for baseline identity.
 
@@ -45,10 +46,18 @@ Every unclassified gap must be treated as unknown data. It must not be dropped, 
 ## Required validation stages
 
 ### Stage A — parse-only inventory
-The inventory must complete, all 4,925 strings must match the French CSV, and all understood regions must be in bounds. Any unexplained overlap is a stop condition. Gaps remain preserved unknowns.
+<COMPLETED 2026-12-20>
+The latest inventory reports:
+- 4,925/4,925 French strings matching the CSV;
+- 3,111 fragments and 4 tables;
+- zero overlaps between declared understood regions;
+- one unclassified tail region of 16 bytes;
+- Table 1 has a one-byte decoder read overshoot, but its declared text span ends exactly where Table 2's declared span begins.
+
+The inventory now distinguishes declared EndOffset spans from physical decoder read extents. The 16-byte tail remains unknown and must be preserved byte-for-byte.
 
 ### Stage B — exact no-op copy
-Create a byte-for-byte copy of the original payload without changing it. Verify identical length and SHA-256. This validates the local copy/verification pipeline only; it does not validate a serializer.
+Run `tools/french_noop_copy_test.py`. It creates `$HOME/ACB_AR_WORK/roundtrip_tests/french_noop_copy.bin` as a separate byte-for-byte copy and verifies identical length and SHA-256. This validates the local copy/verification pipeline only; it does not validate a serializer.
 
 ### Stage C — parse/serialize/parse
 Only after the byte-ownership map is reviewed, implement a serializer that writes to a new output path. Parse the output again and compare:
