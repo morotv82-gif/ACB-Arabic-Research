@@ -88,7 +88,7 @@ def main():
                     continue
                 hits = row.get("hits_in_first_2MiB", [])
                 unlinked.append({
-                    "label": label, "value": row.get("value"),
+                    "label": label, "kind": kind, "value": row.get("value"),
                     "hit_count": len(hits),
                     "hits": [{"offset": p, "inside_directory_record": containing_record(p)}
                              for p in hits]
