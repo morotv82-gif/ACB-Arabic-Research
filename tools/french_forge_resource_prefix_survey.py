@@ -112,7 +112,7 @@ def scan_file(path: Path) -> dict:
         "file_bytes": len(blob),
         "file_sha256": sha(blob),
         "french_name_occurrences": len(name_positions),
-        "valid_filedatа_candidates": len(candidates),
+        "valid_filedata_candidates": len(candidates),
         "rejected_name_occurrences": rejected,
         "resources": candidates,
     }
@@ -148,7 +148,7 @@ def main() -> int:
     for report in reports:
         print("\nFORGE:", report["file"], "| bytes:", report.get("file_bytes", "n/a"))
         print("French-name occurrences:", report.get("french_name_occurrences", 0),
-              "| FILEDATA candidates:", report.get("valid_filedatа_candidates", 0))
+              "| FILEDATA candidates:", report.get("valid_filedata_candidates", 0))
         for item in report.get("resources", []):
             print(" Resource:", item.get("resource_name", "unknown"),
                   "| offset:", item["resource_offset"], "| status:", item["status"])
