@@ -151,6 +151,14 @@ def main():
       "total_initial_bytes":sum(initial),"total_compressed_bytes":sum(final),
       "compression_rounds":len(history),
       "sample_composites":history[:20],
+      "appended_fragment_records":[
+        {"index":old_count+i,"right":right,"left":left}
+        for i,(right,left) in enumerate(records)
+      ],
+      "encoded_rows_by_source_table":[
+        [{"string_id":sid,"fragment_refs":seq} for sid,seq in trows]
+        for trows in rows_by_table
+      ],
       "limitations":["Read-only feasibility estimate; no package is written.",
         "Composite fragments are hypothetical and require a dedicated serializer and full decoder roundtrip.",
         "This cannot prove that the game accepts the resulting fragment dictionary or renders Arabic correctly.",
