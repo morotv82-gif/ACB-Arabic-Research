@@ -60,20 +60,24 @@ def main():
      size,end,reserved=struct.unpack_from("<III",mm,q+4)
      derived=end-(size+OVERHEAD)
      print("OCCURRENCE",q,"RAW16",mm[q:q+16].hex(),"SIZE",size,"END",end,"RESERVED",reserved,"DERIVED_START",derived,"DELTA_FROM_HEADER",derived-start)
-   if valid:
-    q,size,end,reserved=valid[0]
+   # Inspect the first directory-like occurrence even when the old root formula fails.
+   if hits and hits[0]+RECORD<=len(mm):
+    q=hits[0]
+    size,end,reserved=struct.unpack_from("<III",mm,q+4)
     expected_end=start+size+OVERHEAD
     payload_start=start+HEADER
-    payload_len=size-4
-    payload=mm[payload_start:payload_start+payload_len]
-    print("RECORD_OFFSET:",q,"RESOURCE_SPAN_TO_RECORDED_END:",end-start)
-    print("SIZE_PLUS_OVERHEAD:",size+OVERHEAD,"EXPECTED_PACKAGE_END:",expected_end)
-    print("TRAILING_GAP_BYTES:",end-expected_end)
-    print("PAYLOAD_SHA256:",hashlib.sha256(payload).hexdigest(),"PAYLOAD_BYTES:",len(payload))
+    payload_len=max(0,size-4)
+    payload=mm[payload_start:min(payload_start+payload_len,len(mm))]
+    print("CANDIDATE_RECORD_OFFSET:",q)
+    print("RECORDED_SIZE:",size,"RECORDED_END:",end,"RESERVED:",reserved)
+    print("EXPECTED_PACKAGE_END_ROOT_FORMULA:",expected_end)
+    print("GAP_TO_RECORDED_END:",end-expected_end)
+    print("HEADER_TO_PAYLOAD_BYTES:",HEADER,"CANDIDATE_PAYLOAD_BYTES:",len(payload))
+    print("CANDIDATE_PAYLOAD_SHA256:",hashlib.sha256(payload).hexdigest())
     print("HEADER_444_SHA256:",hashlib.sha256(mm[start:start+HEADER]).hexdigest())
     print("HEADER_FIRST_64:",mm[start:start+64].hex())
-    print("EXPECTED_END_BYTES_32:",mm[expected_end:expected_end+32].hex())
-    print("RECORDED_END_BYTES_32:",mm[end:end+32].hex())
+    print("EXPECTED_END_BYTES_32:",mm[expected_end:expected_end+32].hex() if expected_end<=len(mm) else "OUT_OF_RANGE")
+    print("RECORDED_END_BYTES_32:",mm[end:end+32].hex() if end<=len(mm) else "OUT_OF_RANGE")
    print("FIRST_ID_OCCURRENCES:",hits[:20])
  print("\nREAD_ONLY: no archive bytes changed.")
 if __name__=="__main__": main()
