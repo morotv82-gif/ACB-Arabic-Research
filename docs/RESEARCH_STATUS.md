@@ -133,3 +133,10 @@ The writer now supports explicit input/output paths for a chained second pass. T
 The user executed the writer with the first no-op output as input and a distinct cycle-2 output path. The run returned `FIELD_NOOP_WRITE_VERIFIED`; input/output sizes were both 140,554 bytes, the SHA-256 remained identical to the immutable French baseline, all 4,925 French rows independently decoded, and all 180 opaque bytes were preserved. This demonstrates stability across two consecutive no-op field-writer executions. It does not establish changed-text encoding or game compatibility.
 
 Added `tools/french_package_framing_diagnostic.py` as a read-only next investigation. It verifies the extracted French payload against the known DataPC.forge resource slice, reports the embedded marker/length field in both endian interpretations, and records the 16-byte opaque tail without assigning undocumented semantics. No game data is modified or committed.
+
+
+## Header-alignment correction — 2026-12-20
+
+The initial candidate probe mislabelled the 4-byte value at candidate offset +8 as the class hash. The observed class hash `0x6E3C9C6F` is instead present at candidate offset +13, following a 4-byte unknown field and one flag byte. A plausible 33-byte pre-marker layout is therefore: 8-byte candidate ID, 4-byte unknown field, 1-byte flag candidate, 4-byte LocalizationPackage class hash, 4-byte language candidate, and 12 opaque/reserved bytes. Only the class-hash match is identified; the other semantics remain open.
+
+Added a read-only `french_inner_header_alignment_audit.py` to validate that field alignment while preserving all unknown bytes and the 16-byte tail. No package framing or serializer behavior has been changed.
