@@ -2,26 +2,37 @@
 
 Last updated: 2026-12-20
 
+## Active language decision
+
+**French is the sole source language for the localization workflow.**
+English package files, extracted English text, and English/French comparisons are out of scope. Do not use English to fill gaps, validate French strings, or guide translation. The current work is based on the French subtitles package only.
+
 ## Current objective
 
 Build a non-destructive Arabic localization workflow for the Android recompilation of Assassin's Creed Brotherhood. Keep original game files untouched; all experiments must use working copies or mod/VFS overlays.
 
-## Confirmed observations
+## Confirmed French source assets
 
-- The local game folder contains `DataPC.forge` and `DataPC_extra.forge`.
-- The inspected `DataPC.forge` index contains named resources including `LocalizationPackage_English` and `LocalizationPackage_English_Subtitles`, plus several other language packages.
-- No Arabic-named localization package was present in the inspected index listing. This does not prove that no Arabic-capable assets or hidden resources exist elsewhere.
-- The `Resources` directory inspected so far contains language-specific `GameUpdate.*` files. These are updater/launcher strings, not the in-game dialogue and menu localization.
-- A corrected extraction method was identified for the two English package resources: read payload at resource offset + 444, with payload length equal to index length - 4.
-- A reference implementation for a Ubisoft-style `LocalizationPackage` format was found in WildlandsToolkit. Compatibility with Brotherhood is not yet proven.
+- The corrected French subtitle package was extracted locally from `DataPC.forge`:
+  - Resource: `LocalizationPackage_French_Subtitles`
+  - Forge resource offset: `43381208`
+  - Index length: `140558`
+  - Extracted payload: `140554` bytes, beginning at resource offset + 444.
+- The local French subtitle extractor emitted 4,925 rows across four tables.
+- The French entry-directory audit reported all four table directories as scanned, with monotonic end offsets and text offsets inside the indexed data region.
+- These structural checks are encouraging but do not prove every text boundary is correct.
+- Sample text output previously showed concatenated sentence fragments in some rows. French remains the sole source, but its text segmentation still needs quality review.
 
-## Parser findings — provisional
+## French-only workflow
 
-The current local parser produced:
-- `LocalizationPackage_English`: 2 tables marked OK, 5 skipped.
-- `LocalizationPackage_English_Subtitles`: 3 tables marked OK, 1 skipped.
+1. Audit the French subtitle CSV and binary package only.
+2. Review flagged rows and table boundaries without changing source data.
+3. Keep questionable tables unchanged until each is repaired and verified individually.
+4. Preserve all original French String IDs.
+5. Translate French source strings into Arabic only after their boundaries are sufficiently understood.
+6. Establish a reliable parse/serialize round-trip on an unchanged French package before editing any strings.
 
-Important: an OK table is only a structural parsing result, not proof that every string boundary or decoded sentence is correct. Some extracted text samples show joined or fragmented words. Preserve raw source data locally and treat extracted text as provisional.
+The read-only quality audit is `tools/french_subtitle_audit.py`. It reports table distributions, duplicate IDs, suspicious text characteristics, and sample rows for manual review. Its heuristics are review hints, not automatic corruption decisions.
 
 ## Agreed handling of problematic tables
 
@@ -43,19 +54,11 @@ The game renderer's support for these requirements has not yet been established.
 
 ## Safety and repository policy
 
-- Never commit game archives, Forge files, APK/OBB files, extracted copyrighted assets, or full copyrighted game text.
+- Never commit game archives, Forge files, APK/OBB files, extracted game assets, or copyrighted game text.
 - Keep those files only in the user's local Termux workspace.
 - This repository may contain scripts, methodology notes, schemas, and small non-copyrighted diagnostic summaries only.
 - Do not modify original game files. Prefer a mod/VFS overlay if the engine supports the target resource.
 
-## Next technical milestones
-
-1. Confirm the local workspace and parser files remain present without asking the user to repeat previous extraction work.
-2. Review and harden the parser using the already generated local reports; do not assume the provisional OK tables are correct.
-3. Establish a reliable parse/serialize round-trip on an unchanged package before editing any strings.
-4. Identify the actual in-game resource path and whether the Android recompilation loads overrides from its mod/VFS directory.
-5. Test Arabic shaping/RTL independently before attempting a full localization package.
-
 ## Current status
 
-Research and extraction are exploratory. No Arabic translation package has been created, no game resource has been modified, and no successful in-game Arabic rendering has been demonstrated.
+Research and extraction are exploratory. French subtitles are the only active language source. No Arabic translation package has been created, no game resource has been modified, and no successful in-game Arabic rendering has been demonstrated.
