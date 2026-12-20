@@ -117,11 +117,10 @@ def main():
     print("Resource entries:", len(entries), "| headers:", len(headers), "| values:", len(targets))
     print("Scanned region: first", min(FORGE.stat().st_size, DIRECTORY_LIMIT), "bytes only")
     for row in rows:
-        if row["hits_capped"]:
+        if row["total_hits_in_scanned_region"]:
             print(row["kind"], "|", ",".join(row["labels"]), "|", row["endian"],
-                  "| value:", row["value"], "| total hits capped:", row["total_hits_capped"],
-                  "| first 2MiB:", row["hits_in_first_2MiB"],
-                  "| elsewhere:", row["hits_after_first_2MiB"])
+                  "| value:", row["value"], "| hits:", row["total_hits_in_scanned_region"],
+                  "| offsets:", row["hits_in_first_2MiB"])
     print("Report:", OUT)
     print("Read-only; no Forge changes.")
     return 0 if result["forge_sha256"] == result["source_correlation_forge_sha256"] else 2
