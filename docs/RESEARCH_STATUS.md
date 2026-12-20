@@ -150,3 +150,8 @@ Added `tools/french_forge_resource_prefix_survey.py`. It scans only French-named
 ## Cross-resource French prefix byte comparison — added
 
 Added `tools/french_prefix_cross_resource_comparison.py`. It reads the prior French-only survey report and compares the three 41-byte windows and remaining prefix bytes across French resources, including hashes, common-prefix lengths, differing-byte counts, and class-hash byte-sequence offsets. It is read-only and does not infer field semantics.
+
+
+## Shared byte-run analysis across French prefixes — added
+
+Added `tools/french_prefix_shared_byte_runs.py` to identify common byte runs at equal or differing offsets across the French resources. It also reports occurrences of the known magic and class-hash signatures. This remains a read-only byte-level diagnostic.
