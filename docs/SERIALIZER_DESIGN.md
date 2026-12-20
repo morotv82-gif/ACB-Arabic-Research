@@ -455,3 +455,15 @@ python "$HOME/ACB_AR_WORK/github/tools/french_prefix_noop_field_writer.py"
 ```
 
 This is prefix-only no-op validation. It does not rebuild indexed payloads or complete Forge resources, and it does not establish support for changed names/IDs or game acceptance.
+
+
+### Prefix-integrated full French Subtitles no-op
+
+Added `tools/french_package_prefix_integrated_noop.py`. It independently regenerates the French Subtitles prefix from validated anchored fields, verifies that the survey prefix matches the extracted BIN, appends the original suffix beginning at the indexed marker, and requires full-package byte identity. It writes a test BIN and JSON report under `roundtrip_tests`.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/french_package_prefix_integrated_noop.py"
+```
+
+This integrates the prefix with an unchanged suffix only. It does not rewrite indexed data, change strings, rebuild the Forge resource, or establish game acceptance.
