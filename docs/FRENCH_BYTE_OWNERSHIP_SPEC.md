@@ -1,6 +1,6 @@
 # French subtitle payload — byte ownership and no-op serialization specification
 
-Status: ownership coverage verified; serializer not implemented.
+Status: ownership coverage and independent field-model audit verified; first no-op field writer implemented but awaiting Termux execution.
 
 ## Scope and immutable inputs
 
@@ -111,3 +111,23 @@ A passing result proves only a structurally and semantically faithful no-op payl
 4. Add parse-after-write comparisons and an output ownership-map check.
 5. Add second-cycle stability testing.
 6. Only after these gates pass, design controlled text replacement and table-capacity handling. Keep the original four tables for the no-op stage; do not apply the exploratory seven-subtable split plan.
+
+
+## First field-writer implementation
+
+The first field-regenerated no-op writer is now available as
+`tools/french_noop_field_writer.py`. It reconstructs the indexed header,
+fragment table, table count, descriptors, and entry directories from the
+audited field values. It preserves the package prefix, encoded text spans,
+and unknown tail as exact raw bytes.
+
+The writer requires the independent field-model audit to have passed. It
+assigns every output byte exactly once, reparses the candidate, independently
+decodes all French rows against the French CSV, and rejects any output that is
+not byte-identical to the immutable baseline. It writes only to
+`roundtrip_tests/french_noop_field_writer.bin`.
+
+This implementation is not yet considered validated until the user runs it
+locally and obtains `FIELD_NOOP_WRITE_VERIFIED`. No text replacement,
+fragment insertion, table splitting, Forge modification, or Arabic rendering
+test is included in this stage.
