@@ -135,3 +135,19 @@ python "$HOME/ACB_AR_WORK/github/tools/french_segment_reassembly.py"
 Expected success marker: `SEGMENT_REASSEMBLY_VERIFIED`.
 
 Important limitation: this prototype emits original raw byte slices; it does not regenerate metadata fields, fragment entries, descriptors, entry directories, or encoded text. A passing result validates the segment model and parse-after-reassembly path only. The next implementation step after this passes is a field-level parser model with retained raw slices, followed by a genuine no-op field writer and stability test.
+
+
+## Stage C1 — field-level parser model added
+
+Added `tools/french_field_model.py`.
+
+The parser model:
+- verifies the immutable French source SHA-256 and the latest inventory/ownership reports;
+- parses the indexed header, all 3,111 raw fragment records, table count, four descriptors, and each entry directory;
+- retains original raw slices in memory and records exact offsets, lengths, raw hashes, and decoded field values;
+- verifies all 4,925 French String IDs and decoded strings against the French CSV;
+- verifies every ownership segment's raw bytes against its recorded SHA-256;
+- records the Table 1 final decoder overshoot separately from its declared text length;
+- writes only a JSON manifest to `extracted/french_field_model.json`.
+
+It does not write a binary package and does not regenerate any field. A passing parser-model audit is not a serializer test. The next gate is to inspect the emitted field model and independently validate its descriptor, directory, and offset invariants before implementing a no-op field writer.
