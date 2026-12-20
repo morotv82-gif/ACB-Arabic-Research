@@ -49,7 +49,8 @@ def main():
         end = item["directory_end_offset"]
         expected_span = (item["directory_size_field"] + DIRECTORY_SPAN_ADJUSTMENT)
         span_ok = end - start == expected_span
-        shift = growth if i >= target_index else 0
+        start_shift = growth if i > target_index else 0
+        end_shift = growth if i >= target_index else 0
         projected.append({
             "name": item["name"],
             "directory_entry_offset": item["directory_entry_offset"],
@@ -58,10 +59,11 @@ def main():
             "original_size_field": item["directory_size_field"],
             "original_span": end-start,
             "span_formula_matches": span_ok,
-            "projected_start": start + shift,
-            "projected_end": end + shift,
+            "projected_start": start + start_shift,
+            "projected_end": end + end_shift,
             "projected_size_field": len(candidate)+ENTRY_SIZE_FIELD_EXTRA if i == target_index else item["directory_size_field"],
-            "shift_bytes": shift,
+            "start_shift_bytes": start_shift,
+            "end_shift_bytes": end_shift,
             "is_replacement_target": i == target_index
         })
         if not span_ok:
@@ -70,14 +72,29 @@ def main():
             prev = entries[i-1]
             delta = start - prev["directory_end_offset"]
             if delta != 0:
-                chain_gaps.append({
-                    "type":"non_contiguous_chain",
-                    "previous":prev["name"],"current":item["name"],
-                    "gap_or_overlap_bytes":delta
-                })
-    # Identify header names with no matched directory entry.
+                intervening = [h for h in headers if prev["directory_end_offset"] <= h["start"] < start]
+                if intervening:
+                    chain_gaps.append({
+                        "type":"gap_explained_by_unlinked_resource_header",
+                        "previous":prev["name"],"current":item["name"],
+                        "gap_bytes":delta,
+                        "intervening_headers":[{"name":h["name"],"start":h["start"],"id_hex":h["id_hex"]} for h in intervening]
+                    })
+                else:
+                    chain_gaps.append({
+                        "type":"unexplained_non_contiguous_chain",
+                        "previous":prev["name"],"current":item["name"],
+                        "gap_or_overlap_bytes":delta
+                    })
+    # Identify unmatched headers and project their positions as well.
     linked_keys = {(x["name"], x["resource_start"]) for x in entries}
-    unlinked = [h for h in headers if (h["name"], h["start"]) not in linked_keys]
+    unlinked = []
+    for h in headers:
+        if (h["name"], h["start"]) not in linked_keys:
+            h2 = dict(h)
+            h2["projected_start"] = h["start"] + (growth if h["start"] > target["resource_start"] else 0)
+            h2["shift_bytes"] = h2["projected_start"] - h["start"]
+            unlinked.append(h2)
     target_row = projected[target_index]
     result = {
         "status":"FRENCH_SUBTITLES_REPLACEMENT_IMPACT_SIMULATION_COMPLETE",
@@ -117,10 +134,11 @@ def main():
     print("Entries after target needing projected shift:",result["entries_after_target"])
     print("Chain anomalies:",len(chain_gaps))
     for a in chain_gaps[:20]: print("ANOMALY:",a)
-    for h in unlinked: print("UNLINKED:",h["name"],"| start:",h["start"],"| ID:",h["id_hex"])
+    for h in unlinked: print("UNLINKED:",h["name"],"| old:",h["start"],"| projected:",h["projected_start"],"| shift:",h["shift_bytes"],"| ID:",h["id_hex"])
     for p in projected[target_index:]:
         print("IMPACT:",p["name"],"| old:",p["original_start"],"->",p["original_end"],
-              "| new:",p["projected_start"],"->",p["projected_end"],"| shift:",p["shift_bytes"])
+              "| new:",p["projected_start"],"->",p["projected_end"],
+              "| start shift:",p["start_shift_bytes"],"| end shift:",p["end_shift_bytes"])
     print("Report:",OUT)
     print("Read-only; no Forge changes.")
     return 0
