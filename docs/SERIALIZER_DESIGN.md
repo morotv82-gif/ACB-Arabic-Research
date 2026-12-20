@@ -176,3 +176,33 @@ python "$HOME/ACB_AR_WORK/github/tools/french_field_model_audit.py"
 Expected success marker: `FIELD_MODEL_AUDIT_PASSED`.
 
 This is an independent read-only consistency gate, not a serializer. A pass will support moving to a carefully constrained no-op field-writer design; it will not itself justify writing or replacing a Forge resource.
+
+
+## Stage C3 — first field-regenerated no-op writer added
+
+Added `tools/french_noop_field_writer.py`.
+
+Unlike the segment reassembly prototype, this writer regenerates the binary encodings for:
+- indexed-data header fields;
+- all fragment records in their original order;
+- table count;
+- the four table descriptors;
+- all four entry directories, including each `first_id + id_offset` relationship.
+
+It preserves the opaque 164-byte package prefix, all four encoded text spans, and the opaque 16-byte indexed tail byte-for-byte. Every output byte must be assigned exactly once; overlapping or unassigned output ranges are fatal. Before writing the candidate, the tool reparses it, independently decodes all French rows against the French CSV, and requires the final candidate to be byte-identical to the immutable source.
+
+Run after pulling:
+```bash
+bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
+python "$HOME/ACB_AR_WORK/github/tools/french_noop_field_writer.py"
+```
+
+Expected success marker: `FIELD_NOOP_WRITE_VERIFIED`.
+
+Output:
+`$HOME/ACB_AR_WORK/roundtrip_tests/french_noop_field_writer.bin`
+
+Report:
+`$HOME/ACB_AR_WORK/roundtrip_tests/french_noop_field_writer.json`
+
+This is the first field-regenerated writer test, but it remains a no-op preservation test. It does not rewrite encoded text, create new fragments, alter table counts, modify Forge, or prove game compatibility. Do not proceed to text replacement until this stage passes and its output is independently audited.
