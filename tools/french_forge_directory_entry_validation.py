@@ -57,7 +57,11 @@ def main():
         candidate = CANDIDATE.read_bytes()
         old = rows[0]
         old_span = old["stored_end_offset"] - old["known_resource_start"]
-        old_bin_size = old_span - FIXED_OVERHEAD
+        # The observed directory size field is package_bytes + 4.
+        # Therefore the physical resource span is package_bytes + 444,
+        # while the directory equation remains end - (size_field + 440).
+        old_bin_size = old["stored_size"] - 4
+        observed_span_overhead = old_span - old_bin_size
         growth = len(candidate) - old_bin_size
         new_directory_size = len(candidate) + 4
         new_end = old["stored_end_offset"] + growth
@@ -66,11 +70,14 @@ def main():
             "candidate_sha256": hashlib.sha256(candidate).hexdigest(),
             "original_forge_resource_span": old_span,
             "derived_original_package_bytes": old_bin_size,
+            "observed_resource_span_overhead": observed_span_overhead,
+            "directory_size_field_minus_package_bytes": old["stored_size"] - old_bin_size,
             "candidate_growth_bytes": growth,
             "proposed_directory_size_field": new_directory_size,
             "proposed_directory_end_offset": new_end,
             "proposed_resource_start_if_replaced_in_place": old["known_resource_start"],
-            "arithmetic_check": new_end - (new_directory_size + FIXED_OVERHEAD) == old["known_resource_start"]
+            "arithmetic_check": new_end - (new_directory_size + FIXED_OVERHEAD) == old["known_resource_start"],
+            "physical_span_check": new_end - old["known_resource_start"] == len(candidate) + observed_span_overhead
         })
     result = {
         "status": "FRENCH_FORGE_DIRECTORY_ENTRY_VALIDATION_COMPLETE" if not errors else "VALIDATION_ERRORS",
