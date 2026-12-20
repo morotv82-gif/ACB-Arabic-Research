@@ -37,9 +37,9 @@ class AuditError(Exception):
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
-def occurrences(data, needle: bytes, limit: int = 100) -> list[int]:
+def occurrences(data, needle: bytes, limit: int = 100, start: int = 0) -> list[int]:
     found = []
-    pos = 0
+    pos = start
     while len(found) < limit:
         pos = data.find(needle, pos)
         if pos < 0:
@@ -99,7 +99,7 @@ def main() -> int:
                     "big_endian_forge_offsets_first_100": occurrences(mm, be),
                 }
 
-            next_filedatas = occurrences(mm[old_end:], FILEDATA, 20)
+            next_filedatas = occurrences(mm, FILEDATA, 20, start=old_end)
             next_records = []
             for rel in next_filedatas:
                 absolute = old_end + rel
