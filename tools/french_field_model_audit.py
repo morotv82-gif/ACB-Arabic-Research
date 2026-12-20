@@ -12,6 +12,8 @@ import json
 import struct
 from pathlib import Path
 
+from french_decode_validation import decode_fragments, decode_table
+
 ROOT = Path.home() / "ACB_AR_WORK"
 SOURCE = ROOT / "source_corrected" / "LocalizationPackage_French_Subtitles.bin"
 CSV_PATH = ROOT / "extracted" / "LocalizationPackage_French_Subtitles.csv"
@@ -91,6 +93,7 @@ def main() -> int:
     frag_start = 4
     frag_end = frag_start + fragment_count * 4
     raw_fragments = bounded(indexed, frag_start, fragment_count * 4, "fragment table")
+    fragments = decode_fragments(indexed, fragment_count)
     fragment_model = model["fragment_table"]
     require(fragment_model["count"] == fragment_count, "Fragment manifest count mismatch")
     require(fragment_model["indexed_start"] == frag_start, "Fragment start mismatch")
@@ -207,6 +210,15 @@ def main() -> int:
         require(len(ids) == table["decoded_rows"], f"Table {ti} decoded row count mismatch")
         require(table["all_ids_and_text_match_french_csv"] is True,
                 f"Table {ti} CSV verification flag missing")
+        decoded_rows = decode_table(
+            indexed, first_id, text_offset, entries_offset,
+            max_index_size, max_index_size * 255, fragments
+        )
+        require(len(decoded_rows) == len(ids), f"Table {ti} independent decode count mismatch")
+        for row, sid in zip(decoded_rows, ids):
+            require(row["string_id"] == sid, f"Table {ti} independently decoded ID mismatch")
+            require(csv_rows.get((ti, sid)) == row["text"],
+                    f"Independent French text decode mismatch at {(ti, sid)}")
 
         declared_length = ends[-1]
         text_raw = bounded(indexed, text_offset, declared_length, f"table {ti} text")
@@ -278,6 +290,7 @@ def main() -> int:
         "all_directory_records_reconciled_to_raw_bytes": True,
         "all_descriptor_fields_reconciled_to_raw_bytes": True,
         "all_string_ids_reconciled_as_first_id_plus_id_offset": True,
+        "all_4925_french_texts_independently_decoded_against_csv": True,
         "all_end_offsets_monotonic_and_in_bounds": True,
         "ownership_segments_verified": len(ownership_segments),
         "opaque_bytes_verified": opaque_bytes,
@@ -299,6 +312,7 @@ def main() -> int:
     print("French CSV rows verified:", verified_rows)
     print("Ownership segments:", len(ownership_segments), "| opaque bytes:", opaque_bytes)
     print("ALL RAW FIELDS/IDS/OFFSETS RECONCILED:", True)
+    print("ALL FRENCH TEXTS INDEPENDENTLY DECODED:", True)
     print("Report:", OUT)
     print("Read-only independent field-model audit complete; no serializer invoked.")
     return 0
