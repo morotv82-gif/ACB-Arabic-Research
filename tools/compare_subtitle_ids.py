@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Compare extracted English/French subtitle CSVs by table and String ID.
+"""Compare English/French subtitle rows by global String ID, not table number.
 
-Read-only: does not alter source packages or extracted CSVs.
+Table numbers are package-local and may not align across languages.
+Read-only: does not modify packages or CSV inputs.
 """
 from pathlib import Path
 import csv
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 ROOT = Path.home() / "ACB_AR_WORK"
 EXTRACTED = ROOT / "extracted"
@@ -34,60 +35,68 @@ def main():
             raise SystemExit(f"Required CSV missing: {p}")
 
     en_rows, fr_rows = load(EN), load(FR)
-    en_map = {(r["table"], r["string_id"]): r["text"] for r in en_rows}
-    fr_map = {(r["table"], r["string_id"]): r["text"] for r in fr_rows}
-    en_keys, fr_keys = set(en_map), set(fr_map)
-    common = sorted(en_keys & fr_keys)
+    en_counts = Counter(r["string_id"] for r in en_rows)
+    fr_counts = Counter(r["string_id"] for r in fr_rows)
+    en_unique = {r["string_id"]: r for r in en_rows if en_counts[r["string_id"]] == 1}
+    fr_unique = {r["string_id"]: r for r in fr_rows if fr_counts[r["string_id"]] == 1}
+    en_ids, fr_ids = set(en_counts), set(fr_counts)
+    shared = sorted(en_ids & fr_ids)
 
-    tables = []
-    all_tables = sorted({k[0] for k in en_keys | fr_keys})
-    for t in all_tables:
-        ek = {k for k in en_keys if k[0] == t}
-        fk = {k for k in fr_keys if k[0] == t}
-        shared = sorted(ek & fk)
-        tables.append({
-            "table": t,
-            "english_rows": len(ek),
-            "french_rows": len(fk),
-            "shared_ids": len(shared),
-            "english_only_ids": len(ek - fk),
-            "french_only_ids": len(fk - ek),
-            "sample_shared": [
-                {
-                    "string_id": sid,
-                    "english": en_map[(t, sid)][:180],
-                    "french": fr_map[(t, sid)][:180],
-                }
-                for _, sid in shared[:8]
-            ],
+    # Matrix shows which package-local table contains each globally shared ID.
+    matrix = Counter(
+        (en_unique[sid]["table"], fr_unique[sid]["table"])
+        for sid in shared if sid in en_unique and sid in fr_unique
+    )
+    table_matrix = [
+        {"english_table": et, "french_table": ft, "shared_ids": count}
+        for (et, ft), count in sorted(matrix.items())
+    ]
+
+    samples = []
+    for sid in shared[:40]:
+        if sid not in en_unique or sid not in fr_unique:
+            continue
+        e, f = en_unique[sid], fr_unique[sid]
+        samples.append({
+            "string_id": sid,
+            "english_table": e["table"],
+            "french_table": f["table"],
+            "english": e["text"][:180],
+            "french": f["text"][:180],
         })
 
     report = {
-        "report_type": "read_only_subtitle_string_id_comparison",
+        "report_type": "read_only_global_subtitle_string_id_comparison",
+        "comparison_key": "global string_id; table index is reported but not used as a match key",
         "english_rows": len(en_rows),
         "french_rows": len(fr_rows),
-        "shared_ids_total": len(common),
-        "english_only_ids_total": len(en_keys - fr_keys),
-        "french_only_ids_total": len(fr_keys - en_keys),
-        "duplicate_english_keys": len(en_rows) - len(en_map),
-        "duplicate_french_keys": len(fr_rows) - len(fr_map),
-        "tables": tables,
+        "english_unique_ids": len(en_ids),
+        "french_unique_ids": len(fr_ids),
+        "shared_ids_total": len(shared),
+        "english_only_ids_total": len(en_ids - fr_ids),
+        "french_only_ids_total": len(fr_ids - en_ids),
+        "duplicate_english_id_rows": sum(n - 1 for n in en_counts.values() if n > 1),
+        "duplicate_french_id_rows": sum(n - 1 for n in fr_counts.values() if n > 1),
+        "shared_ids_table_matrix": table_matrix,
+        "sample_shared_global_ids": samples,
         "limitations": [
-            "Matching IDs do not prove the decoded text boundaries are correct.",
-            "This compares only rows emitted by the current extractor.",
+            "Only IDs emitted by the current extractor are compared.",
+            "A shared ID does not prove that either decoded text boundary is correct.",
+            "Text samples may be fragments or concatenated segments.",
             "No package or CSV files are modified.",
         ],
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Report: {OUT}")
-    print(f"English rows: {len(en_rows)} | French rows: {len(fr_rows)}")
-    print(f"Shared IDs: {len(common)} | English-only: {len(en_keys-en_keys.intersection(fr_keys))} | French-only: {len(fr_keys-en_keys)}")
-    print(f"Duplicate keys: English={report['duplicate_english_keys']} French={report['duplicate_french_keys']}")
-    for t in tables:
-        print(
-            f"Table {t['table']}: EN={t['english_rows']} FR={t['french_rows']} "
-            f"shared={t['shared_ids']} EN-only={t['english_only_ids']} FR-only={t['french_only_ids']}"
-        )
+    print(f"English rows/unique IDs: {len(en_rows)}/{len(en_ids)}")
+    print(f"French rows/unique IDs: {len(fr_rows)}/{len(fr_ids)}")
+    print(f"Global shared IDs: {len(shared)}")
+    print(f"English-only IDs: {len(en_ids - fr_ids)}")
+    print(f"French-only IDs: {len(fr_ids - en_ids)}")
+    print(f"Duplicate rows: English={report['duplicate_english_id_rows']} French={report['duplicate_french_id_rows']}")
+    print("Shared IDs by English-table -> French-table:")
+    for item in table_matrix:
+        print(f"  EN {item['english_table']} -> FR {item['french_table']}: {item['shared_ids']}")
 
 
 if __name__ == "__main__":
