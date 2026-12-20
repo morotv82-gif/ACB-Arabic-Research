@@ -151,3 +151,28 @@ The parser model:
 - writes only a JSON manifest to `extracted/french_field_model.json`.
 
 It does not write a binary package and does not regenerate any field. A passing parser-model audit is not a serializer test. The next gate is to inspect the emitted field model and independently validate its descriptor, directory, and offset invariants before implementing a no-op field writer.
+
+
+## Stage C2 — independent field-model invariant audit added
+
+Added `tools/french_field_model_audit.py`.
+
+This read-only audit independently reconciles the field-model manifest against the immutable French source bytes. It checks:
+- indexed header, fragment records, table count, and raw descriptor bytes;
+- descriptor fields and absolute offsets;
+- each entry-directory header and record against its raw bytes;
+- every String ID using `first_id + id_offset`, uniqueness, and table ordering;
+- EndOffset monotonicity, declared text bounds, and decoder overshoot arithmetic;
+- raw hashes for fragment, directory, and declared text regions;
+- all 4,925 French strings by independently decoding the source and comparing with the French CSV;
+- all 12 byte-ownership intervals, including the 180 opaque/unknown-preserve bytes, for exact coverage and SHA-256.
+
+Run after pulling:
+```bash
+bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
+python "$HOME/ACB_AR_WORK/github/tools/french_field_model_audit.py"
+```
+
+Expected success marker: `FIELD_MODEL_AUDIT_PASSED`.
+
+This is an independent read-only consistency gate, not a serializer. A pass will support moving to a carefully constrained no-op field-writer design; it will not itself justify writing or replacing a Forge resource.
