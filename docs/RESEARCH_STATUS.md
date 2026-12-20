@@ -111,3 +111,18 @@ The independent audit then completed with `FIELD_MODEL_AUDIT_PASSED`. It indepen
 Added `tools/french_noop_field_writer.py`, the first field-regenerated no-op writer. It regenerates the indexed header, fragment records, table count, descriptors, and entry directories from audited field values; it preserves the opaque prefix, encoded text spans, and unknown tail byte-for-byte. It must produce a byte-identical candidate and independently decode all French rows before reporting success.
 
 **Current gate:** writer code is committed but has not yet been executed in the user's Termux environment. Do not claim serializer validation until `FIELD_NOOP_WRITE_VERIFIED` is observed. No Arabic text, Forge resource, APK/OBB, or installed game file has been changed.
+
+
+## Stage C3 result — first field-regenerated no-op pass — 2026-12-20
+
+The user executed `tools/french_noop_field_writer.py` successfully in Termux:
+- `FIELD_NOOP_WRITE_VERIFIED`;
+- 140,554-byte output;
+- output SHA-256 exactly matches the immutable French baseline;
+- field regeneration covered the indexed header, 3,111 fragment records, table count, four descriptors, and four entry directories;
+- 180 opaque bytes across two ranges were preserved;
+- all 4,925 French rows were independently decoded and matched the French CSV.
+
+This is the first successful field-regenerated no-op serialization. It does not yet prove stability over a second cycle, changed-text encoding, Forge replacement, or game acceptance.
+
+The writer now supports explicit input/output paths for a chained second pass. The next gate is to serialize the first output into a distinct cycle-2 output and require exact byte identity again.
