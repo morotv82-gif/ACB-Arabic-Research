@@ -281,3 +281,30 @@ python "$HOME/ACB_AR_WORK/github/tools/french_inner_header_probe.py"
 ```
 
 Do not change the embedded length, remove the tail, or use the related-game writer until this candidate-header test and a Brotherhood-specific framing explanation are established.
+
+
+## Correction: alternate inner-header field alignment
+
+The first `french_inner_header_probe.py` decoded the 4-byte value at candidate offset +8 as the class hash and reported a mismatch. That field assignment was incorrect.
+
+Re-examining the values printed by that same probe:
+- candidate header starts at payload offset 123;
+- the 4-byte value at +8 is `0x6CE0EE01` and remains unknown;
+- the byte at +12 is `0x17` (23);
+- the 4-byte value at +13 is `0x6E3C9C6F`, exactly the known `LocalizationPackage` class hash;
+- the language candidate at +17 is `1`;
+- 12 bytes remain before the marker at offset 156.
+
+This yields a plausible 33-byte pre-marker alignment:
+`u64 candidate ID | u32 unknown | u8 flag candidate | u32 LocalizationPackage class hash | u32 language candidate | 12 opaque/reserved bytes`.
+
+This is stronger evidence that the marker is preceded by a 33-byte LocalizationPackage-like header, but only the class-hash match is positively identified. The unknown 4-byte field, flag semantics, language mapping, and 12-byte field semantics remain unconfirmed.
+
+Added `tools/french_inner_header_alignment_audit.py` to test this alignment read-only. It requires the class hash at +13 to equal `0x6E3C9C6F`, reports the unknown field without naming it, and preserves the 16-byte trailing region as opaque. Run:
+
+```bash
+bash "$HOME/ACB_AR_WORK/github/tools/termux_bridge.sh" pull
+python "$HOME/ACB_AR_WORK/github/tools/french_inner_header_alignment_audit.py"
+```
+
+Do not alter the unknown +8 field, the 12 bytes before the marker, the embedded length, or the 16-byte tail.
