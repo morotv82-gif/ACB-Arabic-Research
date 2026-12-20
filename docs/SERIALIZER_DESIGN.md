@@ -479,3 +479,15 @@ python "$HOME/ACB_AR_WORK/github/tools/french_fragment_encoder_feasibility.py"
 ```
 
 This is read-only. It does not add Arabic fragments, encode replacement text, change directories, or serialize a modified package. Passing proves only that the inverse index-code mapping reproduces observed French token references.
+
+
+### Arabic fragment capacity audit
+
+Added `tools/arabic_fragment_capacity_audit.py`. It uses an explicit initial Arabic repertoire (core letters, regional letters, optional diacritics, common punctuation, Arabic-Indic digits, tatweel, ZWJ and ZWNJ), checks which characters already exist as single-character fragments, and hypothetically assigns new leaf-record indices to missing characters. It validates UInt16 storage, fragment-count bounds, and inverse token encoding for each proposed index.
+
+Run:
+```bash
+python "$HOME/ACB_AR_WORK/github/tools/arabic_fragment_capacity_audit.py"
+```
+
+Read-only: no fragment records are appended and no package is written. Passing establishes structural capacity only, not glyph coverage, shaping, BiDi, RTL, or in-game rendering.
