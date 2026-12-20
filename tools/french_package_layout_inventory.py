@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Read-only binary layout inventory for the French subtitle localization payload.
 
-The tool identifies only structures already understood by the current French
-decoder. Every other byte is reported as an unclassified gap; it is never
-assumed to be disposable padding. No source/package bytes are modified.
+Declared text spans use the table's final EndOffset. Decoder read extents are
+reported separately because a multi-byte token may cross that logical boundary.
+Every other byte is an unclassified gap, never assumed to be disposable padding.
+No source/package bytes are modified.
 """
 from __future__ import annotations
 
@@ -117,9 +118,12 @@ def main() -> int:
                 f"Table {table_index}: French CSV mismatch at IDs {mismatches[:10]}"
             )
 
+        declared_text_bytes = rows[-1]["encoded_end"] if rows else 0
         consumed_text_bytes = rows[-1]["consumed_end"] if rows else 0
-        text_end = text_offset + consumed_text_bytes
-        if text_offset > len(data) or text_end > len(data):
+        text_end = text_offset + declared_text_bytes
+        decoder_read_end = text_offset + consumed_text_bytes
+        if (text_offset > len(data) or text_end > len(data)
+                or decoder_read_end > len(data)):
             raise SystemExit(f"Table {table_index}: decoded text span outside indexed data")
 
         add_region(
@@ -133,8 +137,11 @@ def main() -> int:
             regions, f"table_{table_index}_encoded_text",
             text_offset, text_end, "understood_structure",
             rows=len(rows), decoded_text_matches_csv=True,
-            last_end_offset=rows[-1]["encoded_end"] if rows else 0,
-            actual_consumed_bytes=consumed_text_bytes,
+            last_end_offset=declared_text_bytes,
+            declared_text_bytes=declared_text_bytes,
+            decoder_consumed_bytes=consumed_text_bytes,
+            decoder_read_end_exclusive=decoder_read_end,
+            final_entry_boundary_overshoot=consumed_text_bytes - declared_text_bytes,
         )
 
         table_reports.append({
@@ -149,8 +156,11 @@ def main() -> int:
             "entry_directory_bytes": directory_end - entries_offset,
             "first_end_offset": first_end,
             "last_end_offset": rows[-1]["encoded_end"] if rows else 0,
-            "actual_text_bytes_consumed": consumed_text_bytes,
+            "declared_text_bytes": declared_text_bytes,
+            "decoder_consumed_bytes": consumed_text_bytes,
             "text_end_exclusive": text_end,
+            "decoder_read_end_exclusive": decoder_read_end,
+            "final_entry_boundary_overshoot": consumed_text_bytes - declared_text_bytes,
             "decoded_text_matches_french_csv": True,
         })
 
@@ -232,8 +242,11 @@ def main() -> int:
             f"entry_dir=[{table['entry_directory_start']},"
             f"{table['entry_directory_end_exclusive']}) "
             f"({table['entry_directory_bytes']} bytes) | "
-            f"text=[{table['text_offset']},{table['text_end_exclusive']}) "
-            f"({table['actual_text_bytes_consumed']} bytes)"
+            f"declared_text=[{table['text_offset']},{table['text_end_exclusive']}) "
+            f"({table['declared_text_bytes']} bytes) | "
+            f"decoder_read_end={table['decoder_read_end_exclusive']} "
+            f"(consumed={table['decoder_consumed_bytes']}, "
+            f"overshoot={table['final_entry_boundary_overshoot']})"
         )
     print("Unclassified gaps:", len(gaps),
           "| total bytes:", sum(g["length"] for g in gaps))
