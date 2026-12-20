@@ -82,3 +82,10 @@ A read-only greedy split planner, `tools/french_table_split_plan.py`, has been a
 Added `tools/french_package_layout_inventory.py`, a read-only French-only inventory tool. It classifies the indexed-data header/fragment table, table descriptor array, each entry directory, and each encoded-text span as understood regions. It reports unclassified gaps as unknown bytes, checks overlaps among understood regions, and records SHA-256 baselines for the French payload and CSV. It does not modify either input.
 
 Added `docs/SERIALIZER_DESIGN.md` with staged gates for inventory review, exact-copy verification, later parse/serialize/parse validation, and stability testing. The first no-op round-trip must preserve the original four tables and original fragment table; the proposed seven-subtable partition is deferred until a serializer is proven. No serializer has been implemented yet.
+
+
+## Binary layout inventory result — 2026-12-20
+
+The first layout inventory completed with all 4,925 French rows matching the French CSV. It identified one one-byte overlap between the decoded Table 1 text span and the Table 2 text start, plus a 16-byte unclassified tail at the end of indexed data. These are unresolved observations, not confirmed corruption or disposable padding.
+
+Added `tools/french_boundary_overlap_diagnostic.py` to print the final Table 1 entry, first Table 2 entry, raw bytes around the shared boundary, and exact tail bytes. It is read-only. Serializer implementation remains blocked until these bytes and all unknown regions are understood/preserved.
