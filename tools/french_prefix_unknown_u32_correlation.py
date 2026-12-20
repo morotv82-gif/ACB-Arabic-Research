@@ -52,11 +52,16 @@ def main() -> int:
 
     if len(rows) != 3:
         raise SystemExit(f"Expected 3 French resources; found {len(rows)}")
+    deltas = [r["unknown_minus_embedded_length"] for r in rows]
+    constant_delta = len(set(deltas)) == 1
     result = {
         "status": "FRENCH_PREFIX_UNKNOWN_U32_CORRELATION_COMPLETE",
         "read_only": True,
         "resource_count": len(rows),
         "all_unknown_values_found_in_forge_headers": all(r["forge_header_exact_match_count"] > 0 for r in rows),
+        "unknown_minus_embedded_length_values": deltas,
+        "constant_delta_across_french_resources": constant_delta,
+        "common_delta": deltas[0] if constant_delta else None,
         "resources": rows,
         "interpretation_limits": [
             "Exact byte matches establish correlation only, not semantic meaning.",
