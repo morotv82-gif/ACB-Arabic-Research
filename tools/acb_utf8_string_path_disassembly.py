@@ -27,7 +27,7 @@ def main():
             funcs[current] = []
         elif current and line.strip():
             funcs[current].append(line.rstrip())
-    calls = {name: [x for x in lines if re.search(r"\\b(bl|blr)\\b", x)]
+    calls = {name: [x for x in lines if re.search(r"\b(bl|blr)\b", x)]
              for name, lines in funcs.items()}
     report = {
         "status": "ACB_UTF8_STRING_PATH_DISASSEMBLY_COMPLETE" if p.returncode == 0 else "ACB_UTF8_STRING_PATH_DISASSEMBLY_FAILED",
@@ -40,19 +40,19 @@ def main():
         "call_instructions": {k: v[:100] for k, v in calls.items()},
     }
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("STATUS:", report["status"], "| return code:", p.returncode,
           "| functions found:", len(funcs), "| library bytes:", len(data))
     for name, lines in funcs.items():
-        print("\\nFUNCTION:", name, "| disassembly lines:", len(lines),
+        print("\nFUNCTION:", name, "| disassembly lines:", len(lines),
               "| calls:", len(calls[name]))
         for line in lines[:45]:
             print(line)
         if len(lines) > 45:
             print("... remaining instructions saved in JSON report")
     if p.stderr.strip():
-        print("\\nSTDERR:", p.stderr[:2000])
-    print("\\nReport:", out)
+        print("\nSTDERR:", p.stderr[:2000])
+    print("\nReport:", out)
     print("Temporary ELF copy removed; APK and game files were not modified.")
 
 if __name__ == "__main__":
