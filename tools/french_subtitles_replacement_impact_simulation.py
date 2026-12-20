@@ -75,7 +75,7 @@ def main():
                     "gap_or_overlap_bytes":delta
                 })
     # Identify header names with no matched directory entry.
-    linked_keys = {(x["name"], x["start"]) for x in entries}
+    linked_keys = {(x["name"], x["resource_start"]) for x in entries}
     unlinked = [h for h in headers if (h["name"], h["start"]) not in linked_keys]
     target_row = projected[target_index]
     result = {
