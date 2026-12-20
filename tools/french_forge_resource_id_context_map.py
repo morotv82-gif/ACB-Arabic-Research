@@ -55,7 +55,7 @@ def main() -> int:
                     if header_end > len(mm):
                         continue
                     header = mm[start:header_end]
-                    nul = header.find(b"\\x00", len(FILEDATA))
+                    nul = header.find(b"\x00", len(FILEDATA))
                     if nul < 0: nul = min(len(header), len(FILEDATA) + 128)
                     name = header[len(FILEDATA):nul].decode("ascii", "replace")
                     raw_id = header[ID_OFFSET:ID_OFFSET + 4]
@@ -99,19 +99,19 @@ def main() -> int:
         ]
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("STATUS:", result["status"])
     for forge in reports:
-        print("\\nFORGE:", forge["file"], "| bytes:", forge.get("bytes", "n/a"))
+        print("\nFORGE:", forge["file"], "| bytes:", forge.get("bytes", "n/a"))
         for item in forge.get("resources", []):
-            print("\\nRESOURCE:", item["resource_name"], "| start:", item["resource_start"],
+            print("\nRESOURCE:", item["resource_name"], "| start:", item["resource_start"],
                   "| ID:", item["candidate_id_hex"], "| hits:", item["occurrence_count"])
             for occ in item["occurrences"]:
                 print(" @", occ["absolute_offset"], "| delta:", occ["delta_from_resource_start"],
                       "| id-delta:", occ["delta_from_resource_header_id"],
                       "| mod4:", occ["mod_4"])
                 print("  ", occ["context_hex"])
-    print("\\nReport:", OUT)
+    print("\nReport:", OUT)
     print("Read-only context map complete.")
     return 0
 
