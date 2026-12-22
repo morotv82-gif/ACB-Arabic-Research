@@ -1,0 +1,526 @@
+pso: the :pso helper starting (pid 10818), APK /data/app/~~zsGhLQhzNY9vDohtUrZmjg==/com.mirage.port-siedFxJ-dSrHdBfU_fKAJA==/base.apk
+darwin: page size 4096, console stream ready, HOME /data/data/com.mirage.port/files
+apkfs: /data/app/~~zsGhLQhzNY9vDohtUrZmjg==/com.mirage.port-siedFxJ-dSrHdBfU_fKAJA==/base.apk indexed, 234 stored entries
+screen: 0x0 px, virtual screen 1920x1080
+apkfs: the bundle /private/var/containers/Bundle/Application/7A1E0B3C-5F2D-4C61-9A1E-484144455331/scimitar.app from the APK alone (no development folder)
+vk: :pso helper using system libvulkan.so
+vk: driver asked for: system libvulkan.so (ADRENOTOOLS)
+fg: FIREPLAY3: a composite's note is picked at its command buffer's commit: the newest scale on the queue before it (the default; experiment.txt fgencodepick: the old rule, at the composite's encode)
+fg: FGDIAG: frame generation's heavy diagnostics off (experiment.txt fgdiag: on) - one "fg: status" line a second, the once-only and error lines
+vk: driver files mapped now: /vendor/lib64/hw/mt6897/vulkan.mali.so, /system/lib64/libvulkan.so; asked for: system libvulkan.so (ADRENOTOOLS)
+vk: float controls: SignedZeroInfNanPreserve f16 1 f32 1, RTE f16 1 f32 1, denorm preserve f16 1 f32 1, independence 1
+vk: driver id 9 (Mali-G615 MC6 v1.r44p1-01eac0.999bbcba36b4ca04774e2b05d5802dc0), subgroup 16, R32F linear 1
+vk: limits: vertex attributes 32, bindings 32, uniform range 2147483648, per-stage update-after-bind resources 500000, sampled 500000, storage images 500000, samplers 500000; color attachments 8
+vk: limits 2: maxTexelBufferElements 268435456, minTexelBufferOffsetAlignment 64, maxImageDimension2D 65536, 3D 65536, maxImageArrayLayers 4096; drawIndirectFirstInstance 1, multiDrawIndirect 1, imageCubeArray 1, shaderStorageImageExtendedFormats 1, write without format 1, read without format 1
+vk: primitive restart in lists on (as Metal)
+experiment: strict order off, zeroed new memory off, heap textures apart ON, robust access ON, argument buffers tier 2 off, textures uncompressed ON, one-aspect depth-stencil kept off, discard as demote (the overlay) ON, render-pass memory barriers off, uniform handles broadcast (the overlay) ON (experiment.txt)
+experiment: command pools not transient (cbkeep) off
+experiment: MDI savings by turns (icbab) off
+experiment: commits batched while the GPU is busy (sbatch) ON; os_unfair_lock waits as Apple's (lockwfe) ON
+experiment: the pipeline cache on disk not used, every pipeline compiled (pcachereset) off; one set's pipelines made in parallel on its shared modules (pipepar) off; the rehit measurement (rehit) off (WATER-2)
+experiment: compute encoders' own work by turns (kab) off
+experiment: FSR3 prepare reactivity, LDS copy and SDK pass by turns, a frame each (fxab) off (PERF-FX)
+experiment: back to pre-wave-1 (REGRESS-1): compute barriers after every dispatch in the old form (kbarold) off; ICB lists counted to the range's length (icbnotrim) off; a barrier between hoisted resolves (icbbar) off; render pipelines not sharing Vulkan pipelines (pipeown) off; variants made with the draw's own pass (ownpass) off
+experiment: Gear's pages kept, vm_region_64 from /proc/self/maps as before 29.10 (gearkeep) off; pipeline eviction off (noevict) off (wave 5)
+experiment: repeated barriers around blit encoders left out (xbar) ON; untouched attachments' load/store as NONE (rpnone) ON (opt1104; test builds: by turns, a gpu: window each)
+experiment: a compositor refresh slower than the FPS limit not paced on, the frame-rate vote asked again (pacegrid) ON; an ADPF hint session for the TaskThreads and the frame's thread (adpf) off (opt1104, m1/pacing)
+experiment: a compositor slower than the FPS limit for 2 s after the re-vote paced on, only frames it shows (pace24) off; the display mode the limit divides, 60 Hz or more, asked with preferredDisplayModeId (pacemode) ON (PACE-24, m1/pacing)
+experiment: the hitch fixes off, as before 04.11 (hitchold) off; the present lag by turns (pacelag) off (HITCH, findings/agents/opt1104/hitch.md)
+experiment: heaps' whole-heap memory of 8 MB and more in memory of its own, never from the kept pool (memlean) ON
+experiment: the command buffers' ring chunks kept for the run, never trimmed (ringkeep) off; command pools never reset with RELEASE_RESOURCES nor trimmed (poolkeep) off; Metal's most command buffers per queue made and not completed, commandBuffer waits (cbmax) off (LEAK-RING, LEAK-CB, CBMAX)
+experiment: one pipeline cache, saved whole while the game runs, as before (pcachewhole) off (PCSAVE)
+experiment: the command buffers' ring chunks per slot, as before (ringslot) off - else shared free lists per kind, scratch in a VMA pool of its own; the slots' trim window 10.0 s (slottrim); a slot's descriptor pool 512 sets (dpoolsets) (MEM-RING, opt1106/memory)
+experiment: the UI pass's programs from shaders_ui.pack - 32-bit indices, readonly blocks (uiopt) ON (UI-SHADER, the default; "nouiopt": the pack only gives its compile-only variants)
+experiment: shaders_vs.pack looked in first (vsopt) off; the vertex programs' variants by turns (vsab) off (VS-OPT)
+experiment: the vertex programs with a drawable shaders_vs.pack variant draw variant 7 in their place (VSOPT2: 7 = ro_all + cvec, no counters; 0 = their own: -)
+experiment: M2 - submits merged: bigger batches, one fence wait per batch, unsubmitted fences not reset (cbmerge, with sbatch; under abcycle only in its "all" turn) ON; command pool resets on the completion thread, releases and idle trims on a background thread (poolbg) ON; surplus secondaries freed at a pool's release (secfree) ON; occlusion query pools of 256, chained (visq256) ON; block-compressed sampled textures in VMA pools of their own (vmasplit) ON; VMA's default block 32 MB (vmablock)
+experiment: new memory zeroed where Metal hands zeros - device buffers, a new heap's whole memory, device textures on reused memory (ZERO-1) ON; also memory fresh from the driver (zero) off; private buffers on fresh driver memory left to the kernel's zeros, not filled by the GPU (zfresh) ON
+experiment: tripwires - red zones, heap windows, kept-pool windows, checked after every command buffer (TRIP) OFF (notrip)
+experiment: the river vertex programs' patch inputs logged (RIVERLOG, water3) OFF (noriverlog)
+experiment: the pixel journal - a frame after an L16 river patch near the camera, every draw's effect on a grid of points, Download/Mirage-pixj-*.txt (PIXJ, water5) OFF (nopixj)
+experiment: the water patches' CPU occlusion queries, occluders and CPU depth buffer logged (OCCL, water7) OFF (nooccl)
+experiment: G1 cheaper diagnostics ON - the hitch sampler signals only past 3/4 of the hitch limit in a frame, the per-frame schedstat look reads the busy threads (all once a second), "seen" once a ~0.4 s period per pipeline; trip2 only with the word "trip2"
+experiment: robust buffer access 1, image access 1, robustness2 buffer 0 image 0
+vk: ROBX ON - robustBufferAccess2 0: descriptor indices kept in their arrays, direct indexed draws stop at the index buffer's end
+vk: buffers bound with Metal's sizes (WATER-1): vertex only (no maintenance5)
+vk: extensions: KHR_incremental_present KHR_shared_presentable_image GOOGLE_display_timing EXT_image_compression_control EXT_image_compression_control_swapchain EXT_swapchain_maintenance1 KHR_swapchain_mutable_format KHR_16bit_storage KHR_8bit_storage KHR_acceleration_structure KHR_bind_memory2 KHR_buffer_device_address KHR_create_renderpass2 KHR_copy_commands2 KHR_dedicated_allocation KHR_deferred_host_operations KHR_depth_stencil_resolve KHR_descriptor_update_template KHR_device_group KHR_draw_indirect_count KHR_driver_properties KHR_dynamic_rendering EXT_extended_dynamic_state EXT_extended_dynamic_state2 KHR_external_fence KHR_external_fence_fd KHR_external_memory KHR_external_memory_fd KHR_external_semaphore KHR_external_semaphore_fd KHR_format_feature_flags2 KHR_get_memory_requirements2
+vk: extensions: KHR_global_priority KHR_image_format_list KHR_imageless_framebuffer KHR_maintenance1 KHR_maintenance2 KHR_maintenance3 KHR_maintenance4 KHR_multiview KHR_ray_query KHR_relaxed_block_layout KHR_sampler_mirror_clamp_to_edge KHR_sampler_ycbcr_conversion KHR_separate_depth_stencil_layouts KHR_shader_draw_parameters KHR_shader_float16_int8 KHR_shader_float_controls KHR_shader_integer_dot_product KHR_shader_non_semantic_info KHR_shader_subgroup_extended_types KHR_spirv_1_4 KHR_storage_buffer_storage_class KHR_timeline_semaphore KHR_uniform_buffer_standard_layout KHR_variable_pointers KHR_vulkan_memory_model KHR_zero_initialize_workgroup_memory EXT_astc_decode_mode EXT_depth_clamp_zero_one EXT_device_address_binding_report EXT_device_fault EXT_calibrated_timestamps
+vk: extensions: EXT_descriptor_indexing EXT_fragment_density_map EXT_fragment_density_map2 EXT_global_priority EXT_global_priority_query EXT_host_query_reset EXT_image_robustness EXT_image_2d_view_of_3d EXT_index_type_uint8 EXT_inline_uniform_block EXT_line_rasterization EXT_load_store_op_none EXT_pipeline_creation_cache_control EXT_pipeline_creation_feedback EXT_pipeline_robustness EXT_primitives_generated_query EXT_primitive_topology_list_restart EXT_private_data EXT_provoking_vertex EXT_queue_family_foreign EXT_shader_image_atomic_int64 KHR_shader_atomic_int64 EXT_device_memory_report ARM_rasterization_order_attachment_access EXT_rasterization_order_attachment_access EXT_sampler_filter_minmax EXT_scalar_block_layout EXT_separate_stencil_usage EXT_subgroup_size_control
+vk: extensions: EXT_texture_compression_astc_hdr EXT_shader_subgroup_ballot EXT_shader_subgroup_vote EXT_texel_buffer_alignment EXT_transform_feedback EXT_conservative_rasterization EXT_external_memory_dma_buf EXT_image_drm_format_modifier EXT_custom_border_color EXT_border_color_swizzle ANDROID_external_memory_android_hardware_buffer KHR_swapchain EXT_multisampled_render_to_single_sampled ARM_shader_core_builtins KHR_fragment_shading_rate KHR_shader_terminate_invocation EXT_shader_demote_to_helper_invocation EXT_subpass_merge_feedback EXT_rgba10x6_formats EXT_4444_formats KHR_synchronization2 EXT_pipeline_protected_access EXT_shader_tile_image EXT_legacy_dithering EXT_tooling_info ARM_shader_core_properties
+vk: the driver's memory by object (device_memory_report) on
+vk: tile properties (VK_QCOM_tile_properties) not available
+vk: rpnone: STORE_OP_NONE yes, LOAD_OP_NONE yes (VK_EXT_load_store_op_none)
+vk: display timing on
+vk: address binding report (FAULT-ABIND): off (light test build; add "abind" to enable)
+vk: SYNC830 pin: off (not Qualcomm proprietary driver)
+vk: the draw state dynamic (fullset, one pipeline per description): on
+vk: depth layout: D32 3120x1440 needs 19968000 bytes (4.44 per pixel), alignment 4096
+vk: depth layout: S8 3120x1440 needs 5222400 bytes (1.16 per pixel), alignment 4096
+vk: depth layout: D32S8 3120x1440 needs 25190400 bytes (5.61 per pixel), alignment 4096
+vk: depth layout: D24S8 3120x1440 needs 25190400 bytes (5.61 per pixel), alignment 4096
+experiment: VMA's new blocks from spares made ahead on vk-spare (vmaspare) ON - a request asked again within 15 s (memory type, size, flags; no dedicated) gets one; one per key, at most 160 MB held, freed after 15 s unasked; a request waits up to 250 ms for its key's spare being made; a key hot once refilled from its first request
+vk: memory type 0 (heap 0): device-local host-visible coherent
+vk: memory type 1 (heap 0): device-local host-visible cached
+vk: memory type 2 (heap 0): device-local lazy
+memory: vkAllocateMemory 4.0 MB type 0 0.7 ms on mirage-pso (10888); from libmirage.so+0x2d12ac < libmirage.so+0x2e8950(_ZN14VmaAllocator_T20AllocateVulkanMemoryEPK20VkMemoryAllocateInfoPP16VkDeviceMemory_T) < libmirage.so+0x2e6ea0(_ZN14VmaBlockVector11CreateBlockEmPm) < libmirage.so+0x2e7a7c(_ZN14VmaBlockVector12AllocatePageEmmRK23VmaAllocationCreateInfo20VmaSuballocationTypePP15VmaAllocation_T) < libmirage.so+0x2e7260(_ZN14VmaBlockVector8AllocateEmmRK23VmaAllocationCreateInfo20VmaSuballocationTypemPP15VmaAllocation_T) < libmirage.so+0x2ec84c(_ZN14VmaAllocator_T20AllocateMemoryOfTypeEP9VmaPool_TmmbP10VkBuffer_TP9VkImage_T19VmaBufferImageUsageRK23VmaAllocationCreateInfoj20VmaSub < libmirage.so+0x2ed934(_ZN14VmaAllocator_T14AllocateMemoryERK20VkMemoryRequirementsbbP10VkBuffer_TP9VkImage_T19VmaBufferImageUsageRK23VmaAllocationCreateInfo20V < libmirage.so+0x2f3370(vmaCreateBuffer) < libmirage.so+0x2c2a2c < libmirage.so+0x2c0f54(vk_init) < libmirage.so+0x40fbdc(pso_helper_run) < libmirage.so+0x284e80(Java_com_m
+gpuok: on - every command buffer's last command writes its token (memory type 0, 16384 kept); a completed one without it = a GPU fault the driver hid -> the Fatal error box
+vk: the :pso helper - no pipeline cache file read (each pipeline in a cache of its own)
+vk: one pipeline cache, saved whole (PCSAVE off: no pipelineCreationCacheControl)
+vk: device Vulkan 1.3; BC 0, int64 1, buffer addresses 1, descriptor indexing 1 (update after bind 1), timeline 1, scalar layout 1, float16 1, dynamic rendering 0, sync2 1
+vk: Mali-G615 MC6, Vulkan 1.3.247, driver 0xb001000, validation off; ASTC 1, anisotropy 1, depth clamp 1; UBO offset alignment 16, max vertex bindings 32; depth-stencil D32S8
+threads: tid 10919 is port 1001
+vk: MALI-FAULT watcher on (logcat of this process: mali faults and MTK recoveries)
+pso: the store has 0 pipelines (0.0 MB) of this driver's
+warm: 2489 pipeline variants from the APK, 0 from this phone's runs, 2489 in all (0 with their depth-stencil attachment in this GPU's format, D32S8)
+prewarm: pipeline descriptions - 1264 from the APK (1017 render pipelines, 247 compute), 0 more from this phone's runs (0, 0), 1264 in all; 0 of the APK's render pipelines have no variant on the lists - not kept
+pso: 15468 jobs (1409 recorded lists FIRST, 2730 kernels, 11329 render descriptions in 4416 (VS,FS) pair groups) on 4 threads (non-Prime cores) at nice 10, a batch until the helper holds 1415 MB
+metal: bindless set: 32768 sampled per array (blsampled), 16384 storage, 16384 texel buffers, 4096 samplers
+vk: cbaff - command buffer slots kept per kind of command buffer (the queue, its place in the frame) ON
+vk: cbcls - command buffer slots kept per size class (the queue, the most secondaries their pool hosted since its release) ON
+metal: bindless stand-ins in every slot: 2D 3D cube MS w2D w3D tb wtb smp cmp
+metal: PSOUAF self-check - the :pso helper: no guard object made (the fix: nothing of mtl_obj.c's made here)
+objc: OBJSIZE after the bindless set - 0 object(s) made of a class without runtime info - none
+metal: the shader cache /data/data/com.mirage.port/files/Library/Caches/mirage-port-shaders-b2c40cac.bin - new (emptied), 0.0 MB of 804.5 MB written
+metal: shader pack shaders.pack from the APK ("uiopt" (the default): the UI programs with 32-bit indices and readonly blocks), version 3, layer ui, 32 translated functions, 178.6 MB
+metal: no /private/var/containers/Bundle/Application/7A1E0B3C-5F2D-4C61-9A1E-484144455331/scimitar.app/shaders_demote.pack - experiment "demote": discard as demote
+metal: no /private/var/containers/Bundle/Application/7A1E0B3C-5F2D-4C61-9A1E-484144455331/scimitar.app/shaders_bcast.pack - experiment "bcast": uniform handles broadcast
+metal: shader pack shaders.pack from the APK (no shader has a translation), version 3, layer base, 52854 translated functions, 178.6 MB
+metal: shader pack shaders.pack from the APK (VS-OPT variants: the default k 7 drawn in the programs' place (VSOPT2, mtl_pipe.c pipe_variant), shaderstats, vsab turns - absent: every program draws its own), version 3, layer vs, 208 translated functions, 178.6 MB
+metal: ROBX - the first module with descriptor indices kept in their arrays: 5 of its 10 access chains (2 constants, NonUniform 0)
+pso: thermal status 0 (headroom 1.10), 4584 MB free, the helper 133 MB - one thread (pace 100 ms)
+perf: compute pipeline Fa992d693efde65fadb7157a153a42e1ae6a6ce2d80acb73cd7222811948caf48 64x1x1 took 58.8 ms (launch warm-up) - compiled
+perf: compute pipeline F9a12349d0d7468443ab8b8dee92697ae4454605255e98202804e52ac10605094 64x1x1 took 66.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fa3db9e0ecc24882a27edc1c1197a5493ca36c65fab7a308404d624855dd653a2 8x8x8 took 69.2 ms (launch warm-up) - compiled
+perf: compute pipeline F8ca5cbf69f46e49d8c97976ef67dcf7232d89f8fc0381edeacba051c7580462e 64x1x1 took 76.3 ms (launch warm-up) - compiled
+perf: compute pipeline F027d4153d88adfd0aee6eeb3185fe436ec9dec68245b01c83ff4dd1314e3ac5c 64x1x1 took 11.3 ms (launch warm-up) - compiled
+perf: compute pipeline F990d2b354cf8cb93b9d7663ab8ccc0e16c0f4c1100994281a76566b50a3ae85c 64x1x1 took 21.3 ms (launch warm-up) - compiled
+perf: compute pipeline Faf9c09c2fed01e741ba96085c1cb8ac48edf112fbc64f09cf213d40ac84b609b 64x1x1 took 142.2 ms (launch warm-up) - compiled
+perf: compute pipeline F4b0a6a32275e5ade8f47ac3535bb83d542d6a2aa16e77ce675cb6a302297f096 8x8x1 took 40.4 ms (launch warm-up) - compiled
+perf: compute pipeline F4b14457ed5e62dd04945feda1e15eebe1852004a45dc2fbfa83eccd994b26569 8x8x1 took 83.5 ms (launch warm-up) - compiled
+perf: compute pipeline Fa70d294a726f743af70777ffbcafc3a21ebbe82bba2dc65f1203c62f1465963e 1x1x1 took 37.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fd635f767534abd9c36971b0633be0c5d85300a1b2e590cc33cef0ed1b460bcbd 1x1x1 took 23.0 ms (launch warm-up) - compiled
+perf: compute pipeline F04e5ed44506e390d97c5b8396e9553553723b03a470e37198c4c1fbe0c5fb069 8x8x1 took 8.6 ms (launch warm-up) - compiled
+perf: compute pipeline F37d56448e9e5baf0df6e1392b5b01d3bb84cc4f5c70d53479fb40478b2e7ad1e 16x16x1 took 443.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fdb72614d0147c11919b8fab59bbfdce48a312765001aa2f9ffd8b187ccef1bb9 16x16x1 took 64.2 ms (launch warm-up) - compiled
+perf: compute pipeline F236ebc020481be5596ab8cddee93197b68584994671240e9e4348bd018be5f1f 8x8x1 took 43.2 ms (launch warm-up) - compiled
+perf: compute pipeline F60ab209c4d8976508e6f5c7f83526ae1d310b9519ee9487c1cba963671b6a78b 16x16x1 took 54.7 ms (launch warm-up) - compiled
+metal: ROBX - 16 modules, 72 descriptor indices kept in their arrays, 0 of no known int32 type left as they were
+perf: compute pipeline F3ff1099f51af44e16b1e856ec03dec2f4a1193ddb4e9a1579d83a03a0f3b5d8c 8x8x1 took 18.2 ms (launch warm-up) - compiled
+perf: compute pipeline Ffce5290a29616cd4b34d8634fd6da9b3c7cc70c8fa1bc02ecd1b3ba48975dbdc 16x16x1 took 10.3 ms (launch warm-up) - compiled
+perf: compute pipeline F7c55caf02c92417d89f8caae880e980a609b4b07bfd423873890047a8c12339d 16x16x1 took 23.8 ms (launch warm-up) - compiled
+perf: compute pipeline Ff8a4d02189dd04378f831c0747635ac8074789e0fb3667562a19b811419e6e04 16x16x1 took 23.8 ms (launch warm-up) - compiled
+perf: compute pipeline F75c24d5444e955e3639ab32e073e194964eee8d11697a31795335a75eed9f194 8x8x1 took 24.2 ms (launch warm-up) - compiled
+perf: compute pipeline F8be6bb1a554b08198d25350b0b59320a15960c74d51e6cbc70e1faa0075d4558 16x16x1 took 18.4 ms (launch warm-up) - compiled
+perf: compute pipeline F8caaf5d7e1eaf00df51b44d43e92d8d4e465b9b254e19ff40a1a3130a4bc2190 8x8x1 took 10.5 ms (launch warm-up) - compiled
+perf: compute pipeline F8dacda1b5c1b21b9a81e78a98c4e35f26b4028243a4dad5b4283041c87cc6415 8x8x1 took 33.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fb5c8351ab82e15641d54efee72649ddfde47a455b37eef5f44eedf72d5df6d6b 8x8x1 took 13.3 ms (launch warm-up) - compiled
+perf: compute pipeline Feba1de0a63faeb25f9a74c29b1965165c33a04b635961ad0d16496fddb7f476a 8x8x1 took 70.4 ms (launch warm-up) - compiled
+perf: compute pipeline F9f8104e49d4238ef958a21224a6eac5cc8a3ada24f4fdbeeb08ea7ca2bbe2a16 1x1x1 took 37.6 ms (launch warm-up) - compiled
+perf: compute pipeline F2c7ee5ffd639b75addc810c7b89d7cc801f70b8ec3271846bd57ee90bf63f4a7 8x8x1 took 87.1 ms (launch warm-up) - compiled
+perf: compute pipeline F6e750d7662f98e05e3c8edc58d4eae4a7127a2e61f6c5e9fd7200a91edf4c738 8x8x1 took 226.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fe7a63a518a301c1d18eed401738e2cd82d31e4d28adbe4483cfdb3484e129093 8x8x1 took 33.5 ms (launch warm-up) - compiled
+perf: compute pipeline F0f67e78299826ea58c57304eff13f9942b4275d06e2d10c93331865f1bbb7937 8x8x1 took 55.2 ms (launch warm-up) - compiled
+metal: ROBX - 32 modules, 171 descriptor indices kept in their arrays, 0 of no known int32 type left as they were
+perf: compute pipeline F75c4739922519e6bfddc87ff5d8077a6518b51bcbfc115e192aa13fda6237609 16x16x1 took 45.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fdffae3a702592e84a9604fdb9f8e1b327febdfeeb6974fa25146351a56cf03f6 16x16x1 took 37.0 ms (launch warm-up) - compiled
+perf: compute pipeline F6a25ac08d5cb667a6c8187c104bf69055e97613a973a704fb8e5e38ed9e23bf6 1x1x1 took 10.7 ms (launch warm-up) - compiled
+perf: compute pipeline F437855bcac5e95f06f0403190af23bede3a5274897c9c4c226ce885aa5b4a61e 8x8x1 took 12.4 ms (launch warm-up) - compiled
+perf: compute pipeline F0e5d00edb19cc5ed4d4adaf9bbd8b80862f21582cc4ef5b676f41020d9308515 4x1x1 took 8.2 ms (launch warm-up) - compiled
+perf: compute pipeline F62cee339348621b8819d33ebf71ec71a123038a37493ead84b7bbf8b4cc12e40 8x8x1 took 48.7 ms (launch warm-up) - compiled
+perf: compute pipeline F4716d5ccb22bc3fa36bfd6cc044071ea0ab3579086e373923a37bf2b29dbb7ef 8x8x1 took 36.9 ms (launch warm-up) - compiled
+perf: compute pipeline F208dbac52f7e39123322e460b9982f487c2eed9d20f5b2f4ca6644d220b0a6ab 8x8x1 took 35.0 ms (launch warm-up) - compiled
+perf: compute pipeline F15da02cb9165f931926311cbe077634d4aff8efe4468252bce796b691b20740f 1x128x1 took 8.9 ms (launch warm-up) - compiled
+perf: compute pipeline Fc81f91c9a39e574ef82d31b5eb4fbd924cbd3fcde678e601b205b399de85669c 1x128x1 took 129.4 ms (launch warm-up) - compiled
+perf: compute pipeline F3e0ea9253f1e0490cd35613230e56699ddb57658ae8ec251ab4a60acca25c6eb 1x128x1 took 286.4 ms (launch warm-up) - compiled
+perf: compute pipeline F98fc6b0c875d8579676faad11c66c353ba2c7ccfcf17ceba5e4ca15dce62638f 1x1x1 took 87.8 ms (launch warm-up) - compiled
+perf: compute pipeline Fa4c16b81a4832f83bbbb48496844005bc93feb1f6d71c79d4b30497bd964e7f8 8x8x1 took 270.2 ms (launch warm-up) - compiled
+perf: compute pipeline F15a0e48652a2a09463c09756ede88b6a83a3b978e10c29c83c9a1e76009c2129 16x16x1 took 25.9 ms (launch warm-up) - compiled
+perf: compute pipeline Fc87a06f2467f1f2796851dc301bf31990f3fb8618d42106b3096cc58ec0721c9 8x8x8 took 10.2 ms (launch warm-up) - compiled
+perf: compute pipeline Fb2d84852e95f3a1f3428f1691eb2f332a7b743bfca64d484b5221274824943a5 1x1x1 took 26.0 ms (launch warm-up) - compiled
+perf: compute pipeline F35cd6492aac4d035abc1d491b5e8079133598cb953e60480d144254d8f04b577 8x8x1 took 43.2 ms (launch warm-up) - compiled
+perf: compute pipeline F7eb78694e96b6d964f422df0e1d1b6102c1691b1c30066256a7405e9f3c4dc48 64x1x1 took 16.0 ms (launch warm-up) - compiled
+perf: compute pipeline F71b3ce8f6cf1854b41e8c1752b00d10eac77166b6e40113b41760c6450ae17b6 64x1x1 took 63.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fa123a3cc651064d023cdeb4d8202c1d8699c0b8e451dd32daf551f45361c06dc 64x1x1 took 16.4 ms (launch warm-up) - compiled
+perf: compute pipeline F4f699bdedc0bad4018333f121499e4db5cb3601b267aa6f070447d353c8a613a 8x8x1 took 31.3 ms (launch warm-up) - compiled
+perf: compute pipeline F736da47e0dc60c527717dfe053ff32483b6a88cd83b40e09beccb02690933b2b 64x1x1 took 12.1 ms (launch warm-up) - compiled
+perf: compute pipeline F565111a0bd9781df2d6f4f4c2034c2eaf42da793b769c9a08ba0afe4972347f6 4x4x4 took 24.8 ms (launch warm-up) - compiled
+perf: compute pipeline Fc9b4bd5cf6db732deceff947e8b70066078870f40805eb1770e9ae089002dd6d 1x1x1 took 366.3 ms (launch warm-up) - compiled
+metal: shader pack: 64 programs' blobs decompressed into the cache this run (0.6 MB, 10.1 ms in all), 0 found there, 0 in memory
+perf: compute pipeline F9a6533a4af865a0c9e3696df089d9f327b01b2e7daa1745180f65107cfe4489f 2x2x16 took 83.9 ms (launch warm-up) - compiled
+perf: compute pipeline F354c5a65003282f26b7b3df85dbf7a218652ce430d814222e11eb5d91dfdfdae 64x1x1 took 636.0 ms (launch warm-up) - compiled
+perf: compute pipeline F1b32943366582f0a662616c20c377bd76fc45c732315a1f88055c44165d8fd90 4x4x4 took 42.5 ms (launch warm-up) - compiled
+perf: compute pipeline Fdc6548b5ec0c8e41948c5245443c38b07338a3633288c4c519549b0ed0a9a485 64x1x1 took 78.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fbe6683750ae848c3842220ecb6c67b8e3033fe56018851a57538444a29b2e30a 64x1x1 took 33.4 ms (launch warm-up) - compiled
+perf: compute pipeline F3b07958e32103b2a517b64d7a76c16748db67982790ce5b9beb698f198ec8db7 1024x1x1 took 64.9 ms (launch warm-up) - compiled
+metal: ROBX - 64 modules, 536 descriptor indices kept in their arrays, 0 of no known int32 type left as they were
+perf: compute pipeline F0afa1f4227341732b02292f3d49f335cb0cdb234fdab5d863aeaa13f912cfa00 4x4x4 took 176.3 ms (launch warm-up) - compiled
+perf: compute pipeline F802bd86c6033b8d34ba64425200bce099dcbbe71683d197b19a8d55e194986da 8x8x4 took 41.1 ms (launch warm-up) - compiled
+perf: compute pipeline F2a9d9a40e20da4312b063106761c191dbc92bf8ffaea3be03dd9d328da08db98 4x4x4 took 73.6 ms (launch warm-up) - compiled
+perf: compute pipeline Fc640403d7841379e566c0bb2c0cde52613aa99175da513416db8811629abf90e 1x1x1 took 82.4 ms (launch warm-up) - compiled
+perf: compute pipeline Faaa98e0e83bea7a47653c25ab1e5ca3a456525926c0f2fdfb241bf8c1a75a6bd 2x2x16 took 130.6 ms (launch warm-up) - compiled
+perf: compute pipeline F7797c4436cffbf8fa88c937ae1a91ff45fce6372b8fe8f8a847d181300977b92 2x2x16 took 38.2 ms (launch warm-up) - compiled
+perf: compute pipeline Fdd946efcf0be58ac97226717377fbb5fa0ebad0e8a8ea9210bc4981b73361048 16x16x1 took 8.7 ms (launch warm-up) - compiled
+perf: compute pipeline F843a0fd7e7bad54cc11be9620525122cc9153af00093ae8ba482ad582c225464 128x1x1 took 97.0 ms (launch warm-up) - compiled
+perf: compute pipeline Ff94a2c226f1fa88ff88b888354191c1f9d8b61ae8eb4601afdb2c96c9358a6ef 4x4x4 took 224.8 ms (launch warm-up) - compiled
+perf: compute pipeline Ff9c3f20cf39043da96f6ba00d64c33feb79cc87ef1cfafe704e09cc6c6fbebcb 4x4x4 took 201.1 ms (launch warm-up) - compiled
+perf: compute pipeline F8ccd6bfb36373f0211f7a72043e6963b574fa890006cb18bc230ee87ee906eeb 4x4x4 took 19.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fb1109cd923632735714b964d5feb7df5ff094e46fd96f81121d3d2c905e70d75 4x4x4 took 82.2 ms (launch warm-up) - compiled
+perf: compute pipeline Fd6f63ddcb71d30a227eee08a92d77d88f9ebab57138c2b23eda07a2a0fddc157 64x1x1 took 37.5 ms (launch warm-up) - compiled
+perf: compute pipeline F70c5a78260c15ab8f2ab67461603843c10389fd9e61f7efe8b132e8d660550fa 16x2x1 took 39.4 ms (launch warm-up) - compiled
+perf: compute pipeline F7e412bd23af0591c2410c200f76fb5b2c27adb8c9292d4730aed94cd784fcebe 16x16x1 took 65.0 ms (launch warm-up) - compiled
+perf: compute pipeline Fe6a1974950025e66c343160acf5bece639589feab891313ade18dfb941f8414f 4x4x4 took 11.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fe32957a678ab973524df4334fc0151a618b2abfcefc07e93c194c6e83a9b67e8 8x8x1 took 27.4 ms (launch warm-up) - compiled
+perf: compute pipeline F49791013e5f85ee8686b9feba4fc1dc27e3307ec71512d717c985cfef88702d1 8x8x1 took 100.2 ms (launch warm-up) - compiled
+perf: compute pipeline F9b1987a312e0050adf38d9d63acdc6f174b5804356d493f5cf4508da241f73c0 16x16x1 took 24.2 ms (launch warm-up) - compiled
+perf: compute pipeline Fa8f165236a4ba200eeefa3297568bf250324b5f4c7158d1e5b1eabd4f39bbb0d 16x16x1 took 15.8 ms (launch warm-up) - compiled
+perf: compute pipeline Fc8a721332884d7ed065a357849c3b4f1685a0f4ad4e4818547d4bfa2d8269986 8x8x1 took 31.1 ms (launch warm-up) - compiled
+perf: compute pipeline F1794b8c1fc042d2f634113893e1375e59a0ad762887c9e02ef83b7ec852b5e9b 64x1x1 took 233.2 ms (launch warm-up) - compiled
+perf: compute pipeline F4b3d80f4a7bfc7f27796fa995c1dab6f44fe5f316adab06d8a5273c87ecdf419 1x1x1 took 23.3 ms (launch warm-up) - compiled
+perf: compute pipeline F374f60597a63aa77fe462ff12e43bfd944fd5f76a3e5f398e6fe918c8c38e699 64x1x1 took 37.9 ms (launch warm-up) - compiled
+perf: compute pipeline F2311940ae1a902ed20f88300d16aaf895e4907956bc237158112d023dc4c746d 64x1x1 took 76.4 ms (launch warm-up) - compiled
+perf: compute pipeline F6252e8497b067b2af7846f0f7204b7ad9ce8e88090b0cd92c248f05ee94d1a2f 64x1x1 took 12.4 ms (launch warm-up) - compiled
+perf: compute pipeline F066b1fef6bae6e5f4f6b9d56cf45a28c99ca3b66e0778ca68c77670cea170bb2 64x1x1 took 151.9 ms (launch warm-up) - compiled
+perf: compute pipeline F54a16a46320cbccb8504a57fa5b598846e6e067b996ff85ff43db9bdafa4385b 256x1x1 took 71.0 ms (launch warm-up) - compiled
+perf: compute pipeline F9da5c3429cf156557db992d53024696a077bf33f0e732fc4b62d9d8a8da7adbc 256x1x1 took 50.3 ms (launch warm-up) - compiled
+perf: compute pipeline Ffddac2b3977141c5e3757aa51d7ce7a864ea3fcd9729afd0ec1d3cb6246a6712 256x1x1 took 61.4 ms (launch warm-up) - compiled
+perf: compute pipeline F2b6f5635adef5100db9a65ef396c8fc0365076e2356cb4cb505f4123c45dc0c8 64x1x1 took 9.5 ms (launch warm-up) - compiled
+perf: compute pipeline F8346428c4b7f5785c185003d729b1cb6467c8ef36ecc34b68a44c890e81186c7 16x16x1 took 12.0 ms (launch warm-up) - compiled
+perf: compute pipeline F82e2964311fdff8c635cd7225eaa38869a753bd3199b53096545f4b65e533c94 4x4x4 took 16.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fada3309921c17ca76ee2ac64ad155beb8238a0cc13eb216166e311d44400dcff 1x1x1 took 15.8 ms (launch warm-up) - compiled
+perf: compute pipeline F4652119798176a1309ace89654d44df15d3dea86cd08367997cfdfb0e4df6bf8 8x8x1 took 44.1 ms (launch warm-up) - compiled
+perf: compute pipeline F7c80c2d77b97902a3b3daf3ac346a2a74a69cc22b8c86f8678fe86b440947566 16x16x1 took 8.9 ms (launch warm-up) - compiled
+perf: compute pipeline F24b20c78231321209ae84650bfcddd0eb5b89bbfc9e89761ecce2978a598f3d4 16x16x1 took 15.6 ms (launch warm-up) - compiled
+perf: compute pipeline Fc1e198d90dcd9d7a4e3c537c91769cd5a0d99f7625cf8107022df599ab21a149 2x2x16 took 86.6 ms (launch warm-up) - compiled
+perf: compute pipeline Fbc781ab2e816d6513c83200eb70bb494d486d58893d47d71fe448b91d9baf9c0 16x16x1 took 17.2 ms (launch warm-up) - compiled
+perf: compute pipeline F373bf9bf11206a3f54d75e1bf409d3748838bc1d66fc575622abb6030b69758e 4x4x4 took 67.9 ms (launch warm-up) - compiled
+perf: compute pipeline F3c1ce30175ddb22848f2d01f028dc9711736d9d90b21b202e160ce23b2d14842 2x2x16 took 78.1 ms (launch warm-up) - compiled
+perf: compute pipeline F0d0101f5d8468c5dc4a0416beeb2959fcf90e2d66b13252ae001056811c20446 2x2x16 took 36.2 ms (launch warm-up) - compiled
+perf: compute pipeline F90c985c1ab5535668b5ce368a7a18a97869188c4002f682be57279cb92de78b0 4x4x4 took 100.6 ms (launch warm-up) - compiled
+perf: compute pipeline Fadf1d28d91790208b634d9fd236ed9069d393fe8422f05ec346801625cff7655 4x4x4 took 54.6 ms (launch warm-up) - compiled
+perf: compute pipeline Fbaaa4ca1452ef99c0b00496640ace4df93def5d01a5571a67dcc7c21f78ec2b8 8x8x1 took 14.6 ms (launch warm-up) - compiled
+perf: compute pipeline F7ded2f10be706019c6fee33a87080e57b45b52a72aa34d2d6edbb5461589269c 8x8x1 took 53.6 ms (launch warm-up) - compiled
+perf: compute pipeline F1276fda97864aa35f175a765269571fac950315f3a7d9ecc048e10d66d8960f6 256x1x1 took 57.5 ms (launch warm-up) - compiled
+perf: compute pipeline F8b8dcc5b9c37f4fd024db59f6845ad33ae690bd379d0877f1d6e7735064f8761 8x8x1 took 29.2 ms (launch warm-up) - compiled
+perf: compute pipeline F3799d7181e121fa0eaaa80b00f510700af97ed235c8c42b378f17e4fc855d56f 1x1x1 took 171.3 ms (launch warm-up) - compiled
+perf: compute pipeline F50e93a5edd9d4837b0e058d7ad307d1745b3651327017732ab396564684b215e 8x8x1 took 289.7 ms (launch warm-up) - compiled
+perf: compute pipeline F7c1c4615ef385b8604d8d1c945e9ad6eeefc2920b8f5fa67ef8a3a583b3fccc4 8x8x1 took 23.2 ms (launch warm-up) - compiled
+perf: compute pipeline F7dacc45aa17c0bd6f75e68d36da71b1ec1b012610bbf840b9033955d60d52bc6 8x8x1 took 13.7 ms (launch warm-up) - compiled
+perf: compute pipeline F0255838930f28ce91d313e071540d811282a9586adeb774d7088c44053ec6a21 8x8x1 took 18.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fb6eb338e01b0098f08729b754d23ccc4b7ca6e1510ea75f07c96d1ed221a09df 8x8x1 took 21.2 ms (launch warm-up) - compiled
+perf: compute pipeline Fd0034e3115b7252be1fcf43555f190593ad13b22c0159f4b4994b9351877dfff 8x8x1 took 30.5 ms (launch warm-up) - compiled
+metal: shader pack: 128 programs' blobs decompressed into the cache this run (1.7 MB, 32.1 ms in all), 0 found there, 0 in memory
+perf: compute pipeline Fec1c81b26b0e5783fe74d3bbdd55b60b10f3079a451341a796ff71bb41e4b89b 8x8x1 took 12.9 ms (launch warm-up) - compiled
+perf: compute pipeline F41833f859aa1e544e91bd81b94f900f5678bcea5b6fe8f2b6f59881f0d7e8816 8x8x1 took 23.8 ms (launch warm-up) - compiled
+perf: compute pipeline F9da3ad6432e282cbaf275dd51741bb0a14a4efb8aa3250da76b24d77c45f7958 8x8x1 took 27.3 ms (launch warm-up) - compiled
+perf: compute pipeline Ff75991d1713e5332a05807458b807864127e2db482f26b3e1c47b9d6b85042fd 8x8x1 took 19.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fc8b0bfed8be3bc5fa645c6f44f3a1cf83f6323a41159a1cd2b780ae5cd7fdd9d 64x1x1 took 80.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fb2e2b66e0933b17f61b7f8ccf1542e05af0d596af04f76884906c592fd8a5ff7 64x1x1 took 95.7 ms (launch warm-up) - compiled
+perf: compute pipeline F15fd8029b3ae666d0784d70ac4e1cb5047feafca720272244c98420fec855427 64x1x1 took 41.5 ms (launch warm-up) - compiled
+perf: compute pipeline Fd0c72b543a998f6342d7fd87d9f20dae8cf867b5cbc95c7cfba073788452180f 64x1x1 took 219.2 ms (launch warm-up) - compiled
+perf: compute pipeline F58ac7e8d2f361ed977de825b908cfb0d52af7ecd9bd405bd8290344a59a5b8bc 128x1x1 took 13.9 ms (launch warm-up) - compiled
+perf: compute pipeline F4a84bf20d0ddb46a7ad6b0978c79ab73bf3751a35bd4409f7660f3180e136cf9 128x1x1 took 33.0 ms (launch warm-up) - compiled
+perf: compute pipeline F223075a061e4f6da9b03063a4dccaddb334487bd62168f66c00c9adc70941b1b 128x1x1 took 33.9 ms (launch warm-up) - compiled
+metal: ROBX - 128 modules, 1166 descriptor indices kept in their arrays, 0 of no known int32 type left as they were
+perf: compute pipeline Fa3e39a4561504cf9b2d2a77d441613ebb0cd169511855ca3da23a8f31f9376a5 4x4x8 took 30.5 ms (launch warm-up) - compiled
+perf: compute pipeline F24a7e9ed4fd9cff81cd0e294f392f535e892cf97d65ef6877802090b023cc34e 64x1x1 took 9.8 ms (launch warm-up) - compiled
+perf: compute pipeline F95bd8f10cd9ef4732a2043fb4ddadf9c9c57b344226ae434342f8ec2bc1161b4 128x1x1 took 19.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fe20732ebd0dc867feb2c7e29133a199530c7cedb7d9bec853593b0b0142de7c3 128x1x1 took 40.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fc45381349e4eb57f84b37fc4cd3d67bf0ca8ab0aec93fdcc8e25232a48c6e5cb 128x1x1 took 31.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fd91ba9ea8dc9865f31357626a5f01d3d21a5eadcfab3cbc44557e262f4055a08 4x4x8 took 43.4 ms (launch warm-up) - compiled
+perf: compute pipeline F412f0dae60104419b61bed15886d6a52891f8f78a30190b69218fd79ef73cc69 8x8x1 took 113.2 ms (launch warm-up) - compiled
+perf: compute pipeline Fc989224f0b9c99631e9212274862cd4cbf921b91796542ae5141e71b1a6b0546 8x8x1 took 103.5 ms (launch warm-up) - compiled
+perf: compute pipeline Ff46f6be6cb87e1264dd1fd589d82d6fb57c08520865cc25154a065025059bc46 8x8x1 took 210.0 ms (launch warm-up) - compiled
+perf: compute pipeline Fcda54a0d60e8c35bc97eea29e5fcebdfbc7306024be6f98c26a93fef9ebe438a 256x1x1 took 16.7 ms (launch warm-up) - compiled
+perf: compute pipeline F80561d709eb291988d2b621fe42ed50f005e1e565b98b4071a6a6476b6fe4c64 128x1x1 took 39.7 ms (launch warm-up) - compiled
+perf: compute pipeline Feeaa4be529945e783172e30d91b3d63326d79851d375b0ea2f775f60c0b25056 1024x1x1 took 30.5 ms (launch warm-up) - compiled
+perf: compute pipeline Fd64da303e3fbbae024d4a7c52e0a291c3d9860a7162d1588d25d2e520371801b 1x1x1 took 11.6 ms (launch warm-up) - compiled
+perf: compute pipeline F5ad77cd4d83518992f7bbfd7c58b14e18233a85db0a4d5066293ea76bf7f6de0 64x1x1 took 14.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fb7676ec702864129c1ede667372546e3b2f99cf30bb9acc839e3bd6a896185c7 64x1x1 took 42.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fed69c36bb14528eea08c5230697be2d51d3f1fc35d0b8c874b2c3356780b1123 8x8x1 took 78.8 ms (launch warm-up) - compiled
+perf: compute pipeline F60a644a2828bce5f12be29e32dc7e8672cdfab9b62884e4c2e30c13bfc0974e1 64x1x1 took 51.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fe8875d607c6f042416c4c0ac25a13edc47778a0087cca7008d258c7772b3dcb3 256x1x1 took 30.4 ms (launch warm-up) - compiled
+perf: compute pipeline F6a3510f4f7782397f6f38e69f461b9f139fb145bbf6597243fa51d44749476c0 64x1x1 took 52.4 ms (launch warm-up) - compiled
+perf: compute pipeline F4b4e7e4eee7716c2a12f75b4edc1d8c49f1236ac78def8da5cb4e8e381f03599 1024x1x1 took 28.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fb16fc266cc661a3b5a0992a4e209e4f6a6a25ea31e2abdbc9e28fef553142f89 256x1x1 took 62.5 ms (launch warm-up) - compiled
+perf: compute pipeline Fd337996b2075165c1199bc7d4e603b40688c9c96a8ff31ebbc3466e222bb670c 8x8x1 took 92.5 ms (launch warm-up) - compiled
+perf: compute pipeline Fb351b064327bea806e1fb01bc68d6024058c16314f7f82177c99dec9d28d724d 64x1x1 took 18.1 ms (launch warm-up) - compiled
+perf: compute pipeline F822a290650cb0e726f41dcfc3720ce93e35e218a28aa5e2c551d73ac89d06544 8x8x1 took 19.1 ms (launch warm-up) - compiled
+perf: compute pipeline F686edb97978e45a4f923462fad736923215722822ed58ae5e75d6a4b1fcf5c1d 64x1x1 took 36.8 ms (launch warm-up) - compiled
+perf: compute pipeline Fc68289cca79bb3d80c6c8fab0a2ba1c74b7a0da8c05e5be3a29d0b0e4dca0a1a 256x1x1 took 21.7 ms (launch warm-up) - compiled
+perf: compute pipeline Ff95b6e41f9023231db52e4bf8e517e4db44de268378399452c4141bb4e1af0d6 8x8x1 took 26.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fe5689e86560d12de64966ef79b8e30c6cb6bfd769a191e07da98e4dfa0aae946 128x1x1 took 30.9 ms (launch warm-up) - compiled
+perf: compute pipeline Fbec58e2b6968270dc36a5a6d812453499127c19b5a25f26cd8f2a629643ce2a9 8x8x1 took 14.9 ms (launch warm-up) - compiled
+perf: compute pipeline F83fc0f88226827246d776472b9a9c1da7f3cacb17cd7730880eb11c54fff1d9f 512x1x1 took 91.6 ms (launch warm-up) - compiled
+perf: compute pipeline F3319e7e5c4fec8abda9874765b46c00042150c3af080490ab39b2ef41b8cff68 1x1x1 took 9.9 ms (launch warm-up) - compiled
+perf: compute pipeline F3b5f5701e5816140293b0b2ec58a5be1ec4f2e43749f9c7411722dbc4f3dcb66 128x1x1 took 53.8 ms (launch warm-up) - compiled
+perf: compute pipeline F8486c9a41c3f40efb04a1df9dd1e38237c053ac8f94678abf71145a4c244d515 1x1x1 took 51.0 ms (launch warm-up) - compiled
+perf: compute pipeline F0415906a1b4a855a4d6fa93081d9c2fdef50e325d84ec75cd4ce6e3666b44e9b 64x1x1 took 63.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fea3948567fe8eb64f5a907a6eee9c8b4f4323aa3d35f1feabddbe9acecf2c2cf 64x1x1 took 35.9 ms (launch warm-up) - compiled
+perf: compute pipeline Fcb39576e39177297ba66261675a8fbbc70d094da4dbaa364f5187a91b0d7c608 1024x1x1 took 47.7 ms (launch warm-up) - compiled
+perf: compute pipeline encodeEncodeICBs 64x1x1 took 26.8 ms (launch warm-up, its preamble) - compiled
+perf: compute pipeline F03a7aae2cce8651757d01a1e6e49c10a015bcc719dbea5d883b6c6f231ee600b 64x1x1 took 11.8 ms (launch warm-up) - compiled
+perf: compute pipeline F544ef93b23811a26f4801dd94a95ed64fcc16a7888981b5178d5d8f2d6c81be4 64x1x1 took 58.5 ms (launch warm-up) - compiled
+perf: compute pipeline encodeICB 64x1x1 took 17.4 ms (launch warm-up, its preamble) - compiled
+perf: compute pipeline F52f761847eaa0c2729ed87baf9c2173b701cab2747478ba831f64f9003088698 64x1x1 took 60.9 ms (launch warm-up) - compiled
+perf: compute pipeline Faac7c543289a43906b686d5db6a6bcf8a7d6da913ebba0c7466b647d78852182 8x8x1 took 30.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fc2588b39b079b5e1a8fdcae545c2281ac9184061df7ef2e515b1efe134298628 64x1x1 took 51.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fe81f38dd795a848d1ce987d5b2c294565d1b3abadd08fe775b0d77c11ef8716b 8x8x1 took 15.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fbcd24b7673681fe8a8b8f2abe7db8b9ddce3929c6b71746c1e7c33e22dd08067 1x1x1 took 211.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fc992d707d2841d83e3621273acf2d7619554d434a4c54382b1f6bbf346b02c04 8x8x1 took 26.3 ms (launch warm-up) - compiled
+perf: compute pipeline F491fd609367d3b8b015afd885250a75bd497d905e7297c1397e7a724122316fd 256x1x1 took 80.0 ms (launch warm-up) - compiled
+perf: compute pipeline Feb04bc84e9e8a9471e89b07c5a43ea4a43017e859fc2acdfd08feb3069a02934 1x1x1 took 8.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fa47522dd140750b7022981e290fbe201dbabf9eaca84ac05966c78263ac77e48 64x1x1 took 129.4 ms (launch warm-up) - compiled
+perf: compute pipeline F02c255809685a7ba4825bc78ca59dbd560a65a0048c075204053f7343ce1dcde 8x8x1 took 37.8 ms (launch warm-up) - compiled
+perf: compute pipeline Fb82015b63a4c26b70f5cab5bf371f30efdbe6ac12dc31f86473e31b40f976bb9 64x1x1 took 130.7 ms (launch warm-up) - compiled
+perf: compute pipeline F5ca4b1097aa6c6f310567272bbb3ec0fb11ba7e5227c57012e574f7e845b9e7a 64x1x1 took 9.4 ms (launch warm-up) - compiled
+perf: compute pipeline F1cbbddaff8d657d480bcf18b12db728265b158f08c08ae00d440e97b9285622d 16x16x1 took 9.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fb9350949ea6755c21095c3ef08659aa2e82c114f22c09bea5564cc9d0726b097 4x4x4 took 117.2 ms (launch warm-up) - compiled
+perf: compute pipeline Fc3f4e8a9d0266f7a00d6ce104d7754c25cf11582c6c5d4842f18ed340d8f3880 1x1x1 took 9.8 ms (launch warm-up) - compiled
+perf: compute pipeline F481f85e3ae9d9d258c608b39df7b619a16126d4b64b89dc7e2163e721db7a2db 8x8x1 took 55.2 ms (launch warm-up) - compiled
+perf: compute pipeline F85f160be3acd3436547360f2f5404b2ecf071470feb3a7b10f336d854f57f7ff 8x8x1 took 66.1 ms (launch warm-up) - compiled
+perf: compute pipeline F444fb943c4e0a2471efb1e3538c6e2c044dd7c0abe14b51a721fcabbd8464019 2x2x16 took 93.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fd1fd88e0c7af495bf4957471d9da615eb17f4eb4282e1b000c2eb3a4f225deb5 4x4x4 took 34.6 ms (launch warm-up) - compiled
+perf: compute pipeline F7f9059c66814f8478afddf1ab317005c5354c325c911047a8cabecc7e31bee67 8x8x1 took 189.0 ms (launch warm-up) - compiled
+perf: compute pipeline F5a85043c60f2b2827c91bf00ef4ea1738d21ec8162541d3c8560ed09848ada1e 16x16x1 took 19.0 ms (launch warm-up) - compiled
+perf: compute pipeline F83958b6f3f63ff905b5354a39f357e01e621c298075c473687e998e2b4fc7153 4x4x4 took 210.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fc45456a602b193b9684c231c8d3724ae94b0ebffa2152d33d1874d591fcd9817 16x16x1 took 32.3 ms (launch warm-up) - compiled
+perf: compute pipeline F24320d6f1268d3ccae76d6913a4ce4f2ae58a04058d47997d6ab5a978227ce3c 64x1x1 took 17.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fae9ccb3ca98851a4e63ed4054f65a228c23eb9eab414742420ab1fb23a75ae2f 16x16x1 took 13.1 ms (launch warm-up) - compiled
+perf: compute pipeline F1f5c6179c350dabd8038f266bb00621bf236afc0d6c2ddbaac387630129ab48c 16x16x1 took 18.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fa9f8dc1c528734b3af204bacadc05e642ccc8712ec26db9afbd6960e72b50126 64x1x1 took 24.9 ms (launch warm-up) - compiled
+perf: compute pipeline Fc23094af4e744d698224a0122109c4c05b3a88411f89ad5f4b237dca90d546cb 16x16x1 took 170.9 ms (launch warm-up) - compiled
+perf: compute pipeline Fc70bd8f1d1c489292ea53af3cd61ae8fbf9597eafedfdbe7534e46a55dca59aa 64x1x1 took 17.4 ms (launch warm-up) - compiled
+perf: compute pipeline Ff6d82aa13fc43b063cb9f420280f19676abc1db0eae0a062d59aa4c6e4c3aa21 16x16x1 took 73.0 ms (launch warm-up) - compiled
+perf: compute pipeline Ff7dfbbf6ddf2d549ca62f8d0fb95497e181125a0fe83fb08181c72d0b8e98dc9 16x16x1 took 28.0 ms (launch warm-up) - compiled
+pso: thermal status 0 (headroom 0.94), 1772 MB free, the helper 125 MB - half the threads (pace 25 ms)
+perf: compute pipeline Feac349d0ec6721c61ebe1b8cb87b7efadfc66bcfe559664688d4c73f1c10ecb1 8x8x1 took 326.0 ms (launch warm-up) - compiled
+perf: compute pipeline F74599631252bcbc8e9792c55f1963cdad1d519a98aa8c2e7681d66400d1ee6d1 8x8x1 took 116.6 ms (launch warm-up) - compiled
+perf: compute pipeline F46c1ddf322f9b815ba1155b1251201dfce571ebf3613e6e25daf51e115284836 64x1x1 took 13.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fc65661955466f41495c97d6d10881bef30a3537d8613555c1941a8330a16008e 2x2x1 took 16.3 ms (launch warm-up) - compiled
+perf: compute pipeline F8b24a6f915d9ec86880d687f2bc3e88af4a6d70c125035d25c1a1f86aa9e1928 4x4x1 took 12.4 ms (launch warm-up) - compiled
+perf: compute pipeline Fd2ffcdf04944338402318790cc9fb3b35af3b6563cedf351b70f370e49f233f5 8x8x1 took 288.9 ms (launch warm-up) - compiled
+perf: compute pipeline F86dfad22380165e0e08bad697e91696466c59be77b5aa14cb27e68849de85ed1 8x8x1 took 12.3 ms (launch warm-up) - compiled
+perf: compute pipeline F65ad74e7168e91c06c0c9e6e185d43f5bd5a4ba6e2e17ff96832c9b9c3900dba 16x16x1 took 10.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fa646761f73b08645555c9e510e3097c69541fddc8e8956e7cdf6f88faf6af643 64x1x1 took 81.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fde5be870f678b1ed08d3f3619cbc070a860cc57261f3fd19aca3395f6bf498c5 64x1x1 took 75.3 ms (launch warm-up) - compiled
+perf: compute pipeline F0056f44bcefc0ee215b53b923167c5011f56fae1cefc5bfacca4a2866acd658b 64x1x1 took 20.6 ms (launch warm-up) - compiled
+perf: compute pipeline Fde0fd2cb8091befa3fcd3c8d87c452da93f03ef0e79045f98f184c93ccdd1a2c 64x1x1 took 54.4 ms (launch warm-up) - compiled
+perf: compute pipeline F840f71f36dcffaf603c7a65e41b02c541c4ae276cc3ff27fc9d271a96739df0a 64x1x1 took 106.5 ms (launch warm-up) - compiled
+perf: compute pipeline F090610be1fce3ac21f4faa5f5b08cd09d8476f969e8c4242301889e86ea72f0c 256x1x1 took 51.4 ms (launch warm-up) - compiled
+perf: compute pipeline F66707717c0dac0f6b5519dd8ea30fbfc6989321c581f8680735c6d554050203f 8x8x1 took 357.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fb236fde5f2bfd2cc1e09b8559574dd984903a453d19f69645bdd8dd51eee93bd 8x8x1 took 13.1 ms (launch warm-up) - compiled
+perf: compute pipeline F42cd6173495541cbb61345b387dda0ff57343c6096635bc22e8f81e087abf2e3 8x8x1 took 22.1 ms (launch warm-up) - compiled
+perf: compute pipeline F32a68b77155feca75adac07524e312981e4e69ebeeedd33527a1e299fae8aeea 8x8x1 took 58.0 ms (launch warm-up) - compiled
+perf: compute pipeline F91cce6261f4f844381eeece9d64d5a7f47b6bca9e0b0190cf09f1fe71a6f3a63 8x8x1 took 45.0 ms (launch warm-up) - compiled
+perf: compute pipeline F3b35a45bfbe0b6bb2e91bb6f259e9c21ca5512cbb8c26505568b4bb9f81ba6c7 256x1x1 took 80.8 ms (launch warm-up) - compiled
+perf: compute pipeline F6e0fce38aaffc16f6107f447a3beea773a0e68cf31fdf93ef1fd0bf2796fd548 1x1x1 took 12.3 ms (launch warm-up) - compiled
+perf: compute pipeline Fbe82c65d678e3ad89b6d8798c76e2047d001074b4449dfe5860131bde87e40da 2x2x1 took 18.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fce8bea7075554ffc6fd18fb7178adc81f6462518fe1c5c6e238f7104201a3bdc 256x1x1 took 74.7 ms (launch warm-up) - compiled
+perf: compute pipeline F6a77c42da9384b027fea3e397765ee447c1eb8cfadbb16816a6eb56a9c046e83 4x4x1 took 13.7 ms (launch warm-up) - compiled
+perf: compute pipeline Fd4ad802cf82e8b3e63f74802fb249a8a7bc08a11e5c1619ca1056c766281dd78 8x8x1 took 14.3 ms (launch warm-up) - compiled
+perf: compute pipeline F1d7588953fdca29b8c37cd81ca68350a33c42a78add46312434b0cbb341a880c 16x16x1 took 12.9 ms (launch warm-up) - compiled
+perf: compute pipeline Feb6e72a53f359c32a1067b30f3cf85b32ab487474c6c70777d5a6e6f76eb014d 256x1x1 took 1341.5 ms (launch warm-up) - compiled
+perf: compute pipeline F2a5dae135ea276feebbba4140bb46972a002d4478afe140b9dc7200674d9c28b 256x1x1 took 52.5 ms (launch warm-up) - compiled
+perf: compute pipeline F33790e49ac8f8add82f8a639284abb3b0a135954ef2d52f76ce2b7bb9d847fd4 256x1x1 took 72.9 ms (launch warm-up) - compiled
+perf: compute pipeline F2615a27d81b3fe14440a5b127d6f56559f3a102aec6753918349a6a69a13f7c0 32x1x1 took 31.1 ms (launch warm-up) - compiled
+perf: compute pipeline Fe3737f6af31f18055a6ea541eb4d404febcaa40b500756450a0aa4e0cc0c8704 32x1x1 took 29.8 ms (launch warm-up) - compiled
+perf: compute pipeline Ff3606b98810bf62200e6be484d7b143d8fbdcbdf73a80730a7688c774178d4b7 8x8x1 took 361.5 ms (launch warm-up) - compiled
+pipelines: 0 program pairs that link only by address from the APK, 0 more from this phone's runs - their sets begin with the block-by-address programs (HITCH-1)
+perf: pipeline Ffa6aae5b5b5f237a6ca07af5561fa07d6c46276738bf5ab6a011f8ba9be83100 + F2c1d6f84f1e82f0bf7f191e4473622b41220a6f40e3a81e678f12f0dab37f494 took 20.5 ms (launch warm-up) - compiled
+hud: FragCoord twin of F2c1d6f84f1e82f0bf7f191e4473622b41220a6f: made - 2 loads x the draw's push-constant factor (0.0 ms; 1 so far)
+perf: pipeline F0b3a2e612e12428bce206b2ad849d377be1a4556c4b73a7791b5923190079ddd + F4a12ef947b564620360b76e8c98a88637d6ec0d36887d9c87fd0c789ecb39c1c took 19.0 ms (launch warm-up) - compiled
+perf: pipeline Ffa6aae5b5b5f237a6ca07af5561fa07d6c46276738bf5ab6a011f8ba9be83100 + F2c1d6f84f1e82f0bf7f191e4473622b41220a6f40e3a81e678f12f0dab37f494 took 13.9 ms (launch warm-up) - compiled
+perf: pipeline F0a6bac72e6e4d9fa72f5e75f4a9c2c261650ef11b842c41c49af748cabeb0952 + F9afd65a7cb7a365bed67097a64388630acc32e3d28c9de0e2e51eb7bc3b3fd70 took 21.5 ms (launch warm-up) - compiled
+hud: FragCoord twin of F9afd65a7cb7a365bed67097a64388630acc32e3: made - 2 loads x the draw's push-constant factor (0.0 ms; 2 so far)
+perf: pipeline F0b3a2e612e12428bce206b2ad849d377be1a4556c4b73a7791b5923190079ddd + Fa08f2fdaa1042e9191877efa378a86955ff587f25b8985916b0c35e6717d1e97 took 34.3 ms (launch warm-up) - compiled
+perf: pipeline F0a6bac72e6e4d9fa72f5e75f4a9c2c261650ef11b842c41c49af748cabeb0952 + F9afd65a7cb7a365bed67097a64388630acc32e3d28c9de0e2e51eb7bc3b3fd70 took 24.7 ms (launch warm-up) - compiled
+perf: pipeline Fd4af31e387b643268ddf3933000178279a351df8fb65c9198d0a1bcf5c5d08b1 + Ff716fb82120655570d97f16d9e8298a9a6d562fd12a8ccace9a4ce29968f2cae took 8.5 ms (launch warm-up) - compiled
+hud: FragCoord twin of Ff716fb82120655570d97f16d9e8298a9a6d562f: made - 2 loads x the draw's push-constant factor (0.0 ms; 3 so far)
+perf: pipeline Fd4af31e387b643268ddf3933000178279a351df8fb65c9198d0a1bcf5c5d08b1 + Ff716fb82120655570d97f16d9e8298a9a6d562fd12a8ccace9a4ce29968f2cae took 14.8 ms (launch warm-up) - compiled
+perf: pipeline Fc01e493b171f73360acee01f0be88e06c6426e2709069840de06805c72f3d71e + F3e8a88799d32dd477865c40e8a2ec9da2df0266e988bbf84b881bc8c262ad8b9 took 18.5 ms (launch warm-up) - compiled
+perf: pipeline F1ab21a9a76e3bbe998d00e4c661d9397ab91a98061dbdff0f78521845556b017 + F37ba7634904405fd5ff58219010b9d42055f3a9e5498f1015663f96f4da7e9c4 took 8.8 ms (launch warm-up) - compiled
+perf: pipeline F9e3b605dbfc6bd5e1f61b28ded668de0f964b8d606b0cadcdb20fbcdd054227b + Fcac0307470a297faadb98b73e883e3b0adc296fe8067cc720b05e3627fa63d16 took 51.9 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fcac0307470a297faadb98b73e883e3b0adc296f: made - 2 loads x the draw's push-constant factor (0.1 ms; 4 so far)
+perf: pipeline F78bd2fec9c5feca1a420a812962b3aa0fbab1c3652d264cbe924713b73d20ca1 + F986e7ba3747ab156d6c634de6fcbb33f67001dac3bef2632dfbdddb64d9054b9 took 14.0 ms (launch warm-up) - compiled
+hud: FragCoord twin of F986e7ba3747ab156d6c634de6fcbb33f67001da: made - 2 loads x the draw's push-constant factor (0.0 ms; 5 so far)
+perf: pipeline F78bd2fec9c5feca1a420a812962b3aa0fbab1c3652d264cbe924713b73d20ca1 + F986e7ba3747ab156d6c634de6fcbb33f67001dac3bef2632dfbdddb64d9054b9 took 16.6 ms (launch warm-up) - compiled
+perf: pipeline F9e3b605dbfc6bd5e1f61b28ded668de0f964b8d606b0cadcdb20fbcdd054227b + Fcac0307470a297faadb98b73e883e3b0adc296fe8067cc720b05e3627fa63d16 took 39.7 ms (launch warm-up) - compiled
+perf: pipeline F1ab21a9a76e3bbe998d00e4c661d9397ab91a98061dbdff0f78521845556b017 + F78bf779d08a81c7d3f3d5c847835ac2aa02cc505aaa514094e97a7d6c335fa58 took 9.4 ms (launch warm-up) - compiled
+perf: pipeline F859ad70f52cbed41f3332537095742f7157c97550ef8ed67ac1d57c26fe7bc17 + Fa518fa1784a9bc906e34ec4d3c8067404333292a9162f6ab0a06ffdad42da128 took 8.0 ms (launch warm-up) - compiled
+perf: pipeline Fc66aba7e8dccfd3f466dcc9490be005fbdadf00fef1ee30d8e8100cdb0f056ce + F3448b0f9ab947f92217e97ef1eec08abfa47adcf13697f44b5cb05b9544b1dd3 took 16.5 ms (launch warm-up) - compiled
+hud: FragCoord twin of F3448b0f9ab947f92217e97ef1eec08abfa47adc: made - 2 loads x the draw's push-constant factor (0.0 ms; 6 so far)
+perf: pipeline Fc66aba7e8dccfd3f466dcc9490be005fbdadf00fef1ee30d8e8100cdb0f056ce + F3448b0f9ab947f92217e97ef1eec08abfa47adcf13697f44b5cb05b9544b1dd3 took 23.8 ms (launch warm-up) - compiled
+perf: pipeline F5e5955f2ccd0686554a2e5d5fd6c2a5d9d7286282558891d548efaff2a84babe + Fe533e2c53a7ab202f5735910adde5a0364ff6f94c96f569bb24ef77348cc0f5c took 28.0 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fe533e2c53a7ab202f5735910adde5a0364ff6f9: made - 2 loads x the draw's push-constant factor (0.0 ms; 7 so far)
+perf: pipeline F5e5955f2ccd0686554a2e5d5fd6c2a5d9d7286282558891d548efaff2a84babe + Fe533e2c53a7ab202f5735910adde5a0364ff6f94c96f569bb24ef77348cc0f5c took 17.8 ms (launch warm-up) - compiled
+perf: pipeline Fc5630f0295b9e6224e10e7d72e74e489ddde717099eba6911300fd6aa650ce69 + F0a29047e7a4272440a7dde2ef978eadd66257c4e9c4e07e71b159f3b34134fe6 took 14.8 ms (launch warm-up) - compiled
+hud: FragCoord twin of F0a29047e7a4272440a7dde2ef978eadd66257c4: made - 2 loads x the draw's push-constant factor (0.0 ms; 8 so far)
+perf: pipeline Fc5630f0295b9e6224e10e7d72e74e489ddde717099eba6911300fd6aa650ce69 + F0a29047e7a4272440a7dde2ef978eadd66257c4e9c4e07e71b159f3b34134fe6 took 18.7 ms (launch warm-up) - compiled
+perf: pipeline F1ab21a9a76e3bbe998d00e4c661d9397ab91a98061dbdff0f78521845556b017 + Fff0c6fa8376c607eae69f23f1634d263b05e27d198f6bd1886a242949ebf4685 took 12.1 ms (launch warm-up) - compiled
+perf: pipeline Ffa0afbcff209b5f4c9fcca107db0d29f580e050f19f317ce8d5ec4dcd718f9be + F513293f27dc2762979ded4a4ee74cc8046ca5641321f1b485aeabf75a43bfae0 took 30.3 ms (launch warm-up) - compiled
+perf: pipeline F60df29c741b5260529b51cb8c2970accfca0a4b1237307ac9eb5da6c32e3126c + F362c9b06e0a5244ddc63a67799aeafd0be9167693c89f1cab1b09c0b66f37c62 took 12.4 ms (launch warm-up) - compiled
+hud: FragCoord twin of F362c9b06e0a5244ddc63a67799aeafd0be91676: made - 2 loads x the draw's push-constant factor (0.0 ms; 9 so far)
+perf: pipeline F60df29c741b5260529b51cb8c2970accfca0a4b1237307ac9eb5da6c32e3126c + F379a1db2a1d36fae19fac41b43840f7d2074049cd462b2e673cff0d26a55b564 took 85.1 ms (launch warm-up) - compiled
+hud: FragCoord twin of F379a1db2a1d36fae19fac41b43840f7d2074049: made - 2 loads x the draw's push-constant factor (0.1 ms; 10 so far)
+perf: pipeline F23fe2a999eb7ddcf5c3467790954d604cb48069d2e54474757ab6aabebbfab5e + F2fb58da6550a04f607d65cfa3f902f170ec22236fcbd3aef7ebb285f37389f66 took 11.9 ms (launch warm-up) - compiled
+metal: "uiopt" (the default): the UI programs with 32-bit indices and readonly blocks - F10d48e3bba02e5b3da8b6bf321f43a338ccf80e24d6e8b38a23e5b543c4c7ba5 from the overlay (1 of its 32 in use)
+perf: pipeline F60df29c741b5260529b51cb8c2970accfca0a4b1237307ac9eb5da6c32e3126c + F379a1db2a1d36fae19fac41b43840f7d2074049cd462b2e673cff0d26a55b564 took 72.4 ms (launch warm-up) - compiled
+perf: pipeline F78519fb422c2b29603dc3c57412ad6fccffc47f3d5cd267c8f7ec05915c3f388 + F10d48e3bba02e5b3da8b6bf321f43a338ccf80e24d6e8b38a23e5b543c4c7ba5 took 24.0 ms (launch warm-up) - compiled
+perf: pipeline F665e328e10319f1ca8272604473043d4538b47b37fbcd879017548a782adc88c + F4027611e3c66956ad14b1253c4446726b2e6499881e7d67284c28b8a998c1acf took 11.7 ms (launch warm-up) - compiled
+perf: pipeline F8064e8df3e112f84fc6d05479058c83960009e6a4ea225056a5c475a490d36d3 + Fb480418f7a0c0e7b350b57d0528b814ed12977d10ec371de2316f73653ddcd19 took 14.6 ms (launch warm-up) - compiled
+perf: pipeline Ffc40ddf9a40109f652334deb17154887c43124b94aac09766c4788022b80fae7 + F37ba7634904405fd5ff58219010b9d42055f3a9e5498f1015663f96f4da7e9c4 took 9.3 ms (launch warm-up) - compiled
+perf: pipeline F8064e8df3e112f84fc6d05479058c83960009e6a4ea225056a5c475a490d36d3 + Fb480418f7a0c0e7b350b57d0528b814ed12977d10ec371de2316f73653ddcd19 took 14.2 ms (launch warm-up) - compiled
+metal: ROBX - 256 modules, 2730 descriptor indices kept in their arrays, 0 of no known int32 type left as they were
+metal: "uiopt" (the default): the UI programs with 32-bit indices and readonly blocks - Fe4f8cb0de4854796c5754b8cb36526b6e4579ca745a168a412beb717050c97a0 from the overlay (2 of its 32 in use)
+perf: pipeline F35965b489e7f1f6feb8d7fb668d47af34652f898724a161fc617aa4cd180ca84 + - took 23.4 ms (launch warm-up) - compiled
+metal: "uiopt" (the default): the UI programs with 32-bit indices and readonly blocks - Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 from the overlay (3 of its 32 in use)
+perf: pipeline F8a00e4ba57ea9778a0486812ceb555e06efd9e18f4ab067d0cc4197a67ed03c0 + Fe4f8cb0de4854796c5754b8cb36526b6e4579ca745a168a412beb717050c97a0 took 40.1 ms (launch warm-up) - compiled
+perf: pipeline F8f88d6a1e9fae253f241c612c298492b58ca7da88fb90a7ae33626462dd3ecf3 + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 58.4 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fad2043d1ed929ebb2c6035c78c636a7e330f394: made - 2 loads x the draw's push-constant factor (0.1 ms; 11 so far)
+perf: pipeline F8f88d6a1e9fae253f241c612c298492b58ca7da88fb90a7ae33626462dd3ecf3 + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 60.3 ms (launch warm-up) - compiled
+perf: pipeline F49db1c855a52c1a04bdfcb1e8db269e9ebc353aa593d1231ba141e8fc500f88b + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 86.5 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fad2043d1ed929ebb2c6035c78c636a7e330f394: made - 2 loads x the draw's push-constant factor (0.1 ms; 12 so far)
+perf: pipeline F49db1c855a52c1a04bdfcb1e8db269e9ebc353aa593d1231ba141e8fc500f88b + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 62.4 ms (launch warm-up) - compiled
+perf: pipeline F8f88d6a1e9fae253f241c612c298492b58ca7da88fb90a7ae33626462dd3ecf3 + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 88.3 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fad2043d1ed929ebb2c6035c78c636a7e330f394: made - 2 loads x the draw's push-constant factor (0.1 ms; 13 so far)
+perf: pipeline F1ab21a9a76e3bbe998d00e4c661d9397ab91a98061dbdff0f78521845556b017 + Fdb480b393a5d1019cdb34386c6014a8437bee49f905c85653cb03ba36078c8c5 took 14.5 ms (launch warm-up) - compiled
+perf: pipeline F8f88d6a1e9fae253f241c612c298492b58ca7da88fb90a7ae33626462dd3ecf3 + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 61.5 ms (launch warm-up) - compiled
+metal: shader pack: 256 programs' blobs decompressed into the cache this run (4.2 MB, 63.4 ms in all), 61 found there, 0 in memory
+perf: pipeline Fe173fb89d0d900a1ae02f4e43f1ef77d49ac468de811bdbffef9c1126d7b1d56 + Faf1cae32eecf473a66d3325dca96abf402aad069da421902156cc6288a36da31 took 8.4 ms (launch warm-up) - compiled
+perf: pipeline F1ab21a9a76e3bbe998d00e4c661d9397ab91a98061dbdff0f78521845556b017 + F37ba7634904405fd5ff58219010b9d42055f3a9e5498f1015663f96f4da7e9c4 took 12.8 ms (launch warm-up) - compiled
+perf: pipeline F97347749c773f127ff9a02d4fce41b180c21860bf918426de37cb1db0f308f29 + Faf1df4a2089264340fae166927c06ae7f8fd9266778b5d30fffcfa4f4aed10da took 45.6 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fea46786ff398caee2348cc78d51c2b5ea50e7d0f96e330ec836ab4a117d43c63 took 369.3 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Ffd450f3b4b03f560a4b8c6f3bb850fc4b44991eec1a1307821c96489034a376c took 339.2 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fff333f4aa7ed84127077e206731b603d3aa212e195574ccefa9685d34cc9c0e0 took 338.4 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F76e90ac24a9552e251dba0201208f2ae8e1129bf4c199041e4b25424dcf79860 took 365.4 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F644d8ce3d95e738232333f30bdc207d1c87f802b3f0493f03323b147098c472a took 351.8 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F038b025a98a47d2b3ef932fd98ba99576d224baad10d1516566c3e1ca5b1ee7f took 430.6 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fa08a530f7700c1b9cd5fd41651d21c34038c4f7aeca5819e82ef311dcea2a412 took 268.9 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F324a33230384e6e4b6bbeb76e969b3e6a7e828dc76e0e46f5b742226dbc808c6 took 271.2 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fe81d134cbdbb84b09487f7068a6acf5978e6f3700074837c54a71105cd4acbca took 304.0 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F3462b61a2ff4f983083c191081a0a2ce21521a41e88f1cb18ab67c5caf4734b3 took 298.0 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fbd365f2aa5567df5c8eae34bbc4536620ab2161180fb11f2c8ff2511d6318483 took 326.9 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F70c4d33f4e48d6e58dcb9c206b22294ceed520fd846ca8967966880051e58f6f took 330.3 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F698636f2e11c99e46e8b906af709666d8233a8ec5b5a479f644a769c603f9523 took 401.0 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fb31d0f10a1c8c8e7ed631dc74d61fcdf37bfdd9105c092a35756d7174398eb98 took 454.3 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Ff1a71099968e9397b750e65b9ca311b72d07e535cbaf9850070018b76bcb277a took 349.7 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F30f523998a467304629e74309a9dbf990b14e0fd372407f0bcb2ea56689892e7 took 370.8 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fbf93d5879ff650021d49e30bb636c1572d8ae2cb1ca6d45480b622d444499fc6 took 404.9 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F61e29f9ed310bd0054d29bc018a352b764cc1ac79549d98058003e63f86fa2d9 took 433.8 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F59f9c079588915076ac381a1bff38753f1df08a8028dde0c3ba48a312fb451da took 434.0 ms (launch warm-up) - compiled
+perf: pipeline F3af5e6731e521e3b42fc6da442b991a89392e17b07ec83a6c68860e90bc53fad + Fbc1faec34adbbd70249ca0570585604c9ed70452e8782fb9dfa23f881839d816 took 58.9 ms (launch warm-up) - compiled
+metal: "uiopt" (the default): the UI programs with 32-bit indices and readonly blocks - F2a0c2bcd822648c336c598c70f3c074c9d2f30856dd95165023cce87f73b9a99 from the overlay (4 of its 32 in use)
+perf: pipeline Fb4935d538e90525f2bad7ef4609ea5eb9274b93e42c5db7a5792888d42ac3b17 + F2a0c2bcd822648c336c598c70f3c074c9d2f30856dd95165023cce87f73b9a99 took 29.0 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F6c1cb3a48de08067647a05d01e1b9d0bd28aa5582a5210c1dce119b5e67d084c took 432.7 ms (launch warm-up) - compiled
+perf: pipeline Fa2609a9a16393a690307de11b5cba0024e638c5fe725c3ef6982c9b003650e10 + F6f4973611bc79e22d92262cdf8740c4b9b5bf087e86d0a26b64e343da9e5be94 took 427.4 ms (launch warm-up) - compiled
+perf: pipeline F617e8370082b2da5a32b9b0a49f4ebcb68827c6b8d7ead11672c9a3f6cbebe77 + F81a1ac22ebfe9bdddfeb19b89ed5ccb9f7b68b5070b94dc5a516695df7e31b4b took 432.6 ms (launch warm-up) - compiled
+perf: pipeline F8df05c7fc9d4a9b5344529cda93dd78149e7eba655be505666edb10c98eeb2dd + F5ec3d58a174289848341863e254cc45693e3d76df8fcdfae16524e9f5e8fcbc9 took 97.0 ms (launch warm-up) - compiled
+perf: pipeline F3c07b43f4bac4625affd1b7f8f6537e1fef94aeae11fe6cdff35a3c2bca9817e + F6f4973611bc79e22d92262cdf8740c4b9b5bf087e86d0a26b64e343da9e5be94 took 347.2 ms (launch warm-up) - compiled
+perf: pipeline Fa366fa7d7a8daf7e29ff9257cb06ff3247060fd686e668aa5a2cc6b8470f4647 + F981a7838a1848f596af0217a00e4c9713557f89e95d3da7df63043596a150fa9 took 121.5 ms (launch warm-up) - compiled
+perf: pipeline F2e2fb7ea3eaf69c83533ad536f0a6d66c37fa26ed391ae8e0b9907a20a4dc144 + Fc837998d40bd3f04f4cc82cb73d199b93722410519262337086497839b7b8873 took 14.0 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fc837998d40bd3f04f4cc82cb73d199b93722410: made - 2 loads x the draw's push-constant factor (0.0 ms; 14 so far)
+perf: pipeline F2e2fb7ea3eaf69c83533ad536f0a6d66c37fa26ed391ae8e0b9907a20a4dc144 + Fc837998d40bd3f04f4cc82cb73d199b93722410519262337086497839b7b8873 took 14.9 ms (launch warm-up) - compiled
+perf: pipeline Ff995a297b53c56aa3918050e91ed3d1f08a65217fac33e12d8b9e0f9811273d0 + F317ca400205aed6bb048f3b2e4729159bdf333c61e18b5947ba019553bb5e9e0 took 91.4 ms (launch warm-up) - compiled
+perf: pipeline Fdba584b2bdf3f33754620f3bb81643473385719ca512b64d5db53c0cae8c002c + F317ca400205aed6bb048f3b2e4729159bdf333c61e18b5947ba019553bb5e9e0 took 54.8 ms (launch warm-up) - compiled
+perf: pipeline Fafcd3c4b032edc8166830ddacfe8b0144c6d7b5070a9ce4a54e658189c8d9adb + Fe78aa3befb4d9b48f9c27195dc0e5ee3fdb51ce12708434adb405a9b0be5ff93 took 73.2 ms (launch warm-up) - compiled
+perf: pipeline Fe574cf9ecee7a0ad010127cfc185cd6671cdba303a6d14e72a98b42f69ef8deb + F935c6f826e231dad3ec4e54e3492ab4ab18dae26c327a06740f320ee4fc75ce8 took 80.4 ms (launch warm-up) - compiled
+perf: pipeline F37bc5843e2985478a7fdde46daf1d8ebdcc6e534c19ac55a6833ff98b5fa4b82 + Fe78aa3befb4d9b48f9c27195dc0e5ee3fdb51ce12708434adb405a9b0be5ff93 took 68.2 ms (launch warm-up) - compiled
+perf: pipeline F639ae5d44cbe5f6a8b07e47b422c36fdfd342d006db306cbf4511c4743e6522c + F0c27f6e21103f995a26b9a1e7439f07bd1fa8dd5fbe09836fff4cdc88e6b87f1 took 52.1 ms (launch warm-up) - compiled
+perf: pipeline F6a8c24c0a072190753bad1146050490470c8014b4e7803d21daba87b88b1fefe + F9dc6eb9df2ce9b3bb68c383ceecce5aa918a860b3541b6ace0dc6e4056274bc8 took 625.5 ms (launch warm-up) - compiled
+perf: pipeline F8a00e4ba57ea9778a0486812ceb555e06efd9e18f4ab067d0cc4197a67ed03c0 + Fe4f8cb0de4854796c5754b8cb36526b6e4579ca745a168a412beb717050c97a0 took 40.7 ms (launch warm-up) - compiled
+perf: pipeline F49db1c855a52c1a04bdfcb1e8db269e9ebc353aa593d1231ba141e8fc500f88b + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 91.4 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fad2043d1ed929ebb2c6035c78c636a7e330f394: made - 2 loads x the draw's push-constant factor (0.1 ms; 15 so far)
+perf: pipeline F49db1c855a52c1a04bdfcb1e8db269e9ebc353aa593d1231ba141e8fc500f88b + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 89.6 ms (launch warm-up) - compiled
+perf: pipeline F9d6692ea36b04bf8743612081aa82911ab55292d099c6371060877ab92df0ed0 + F38929458e1ff2f2edafff5dd322ce97230af801e35f6c602bca3bcb8250a1a79 took 539.2 ms (launch warm-up) - compiled
+perf: pipeline F0de4c036d6019dfca3fae124b7552edd0240d49eb38d61136ee21e04b4e3eaac + Fdb1ae70a4c2c625d61c17c6230933e799c84b9aefdb5bad6b9c3ebed98b94a33 took 41.4 ms (launch warm-up) - compiled
+perf: pipeline F7a004542fe0657bcee3a0792ba455dd9d17a5ef571e83dbfb49c93644b827453 + Fe4f8cb0de4854796c5754b8cb36526b6e4579ca745a168a412beb717050c97a0 took 23.1 ms (launch warm-up) - compiled
+perf: pipeline F665e328e10319f1ca8272604473043d4538b47b37fbcd879017548a782adc88c + F4027611e3c66956ad14b1253c4446726b2e6499881e7d67284c28b8a998c1acf took 8.9 ms (launch warm-up) - compiled
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 115.8 ms (launch warm-up) - compiled
+hud: FragCoord twin of F9bdcb7b8aafa13e0b39782c76bfcf40a163761c: made - 2 loads x the draw's push-constant factor (0.1 ms; 16 so far)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 200.1 ms (launch warm-up) - compiled
+hud: FragCoord twin of F9bdcb7b8aafa13e0b39782c76bfcf40a163761c: made - 2 loads x the draw's push-constant factor (0.1 ms; 17 so far)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 138.5 ms (launch warm-up) - compiled
+pso: thermal status 0 (headroom 0.95), 1766 MB free, the helper 173 MB - one thread (pace 100 ms)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 182.4 ms (launch warm-up) - compiled
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 120.2 ms (launch warm-up) - compiled
+hud: FragCoord twin of F9bdcb7b8aafa13e0b39782c76bfcf40a163761c: made - 2 loads x the draw's push-constant factor (0.1 ms; 18 so far)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 99.2 ms (launch warm-up) - compiled
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 100.6 ms (launch warm-up) - compiled
+hud: FragCoord twin of F9bdcb7b8aafa13e0b39782c76bfcf40a163761c: made - 2 loads x the draw's push-constant factor (0.1 ms; 19 so far)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 97.9 ms (launch warm-up) - compiled
+perf: pipeline F665e328e10319f1ca8272604473043d4538b47b37fbcd879017548a782adc88c + F4027611e3c66956ad14b1253c4446726b2e6499881e7d67284c28b8a998c1acf took 11.4 ms (launch warm-up) - compiled
+perf: pipeline Fa3515cb5018ba6ecb44b44aea8117c343f4d78a866718300a644318d775a6a87 + F2d8c6fd64bb3f2df432ba63d284890a69dae9aac411aa3beb363188359b512cb took 1118.1 ms (launch warm-up) - compiled
+hud: FragCoord twin of F2d8c6fd64bb3f2df432ba63d284890a69dae9aa: made - 2 loads x the draw's push-constant factor (0.5 ms; 20 so far)
+perf: pipeline Fa3515cb5018ba6ecb44b44aea8117c343f4d78a866718300a644318d775a6a87 + F2d8c6fd64bb3f2df432ba63d284890a69dae9aac411aa3beb363188359b512cb took 1147.2 ms (launch warm-up) - compiled
+perf: pipeline F7d1bba49265d698318c5fef9d11bc9f686939eb96806ba4d1efa9cafc8b172ca + Fe02de089db72e135931af34cbd36e6536f68e9a9394ad26c297964cb4bb4b887 took 13.2 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fe02de089db72e135931af34cbd36e6536f68e9a: made - 2 loads x the draw's push-constant factor (0.4 ms; 21 so far)
+perf: pipeline F7d1bba49265d698318c5fef9d11bc9f686939eb96806ba4d1efa9cafc8b172ca + Fe02de089db72e135931af34cbd36e6536f68e9a9394ad26c297964cb4bb4b887 took 17.9 ms (launch warm-up) - compiled
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 98.2 ms (launch warm-up) - compiled
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + F9bdcb7b8aafa13e0b39782c76bfcf40a163761ce58daa40a707c8aad84b2b1c1 took 91.3 ms (launch warm-up) - compiled
+perf: pipeline F49db1c855a52c1a04bdfcb1e8db269e9ebc353aa593d1231ba141e8fc500f88b + Fad2043d1ed929ebb2c6035c78c636a7e330f394bd5ca50716cf7a225cddd9e08 took 59.9 ms (launch warm-up) - compiled
+pso: thermal status 0 (headroom 0.95), 1777 MB free, the helper 163 MB - half the threads (pace 25 ms)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + Feb76b9494568117467f4419edf02c76dc53e9092a4977cd99cdedfea9bd90ad9 took 87.6 ms (launch warm-up) - compiled
+hud: FragCoord twin of Feb76b9494568117467f4419edf02c76dc53e909: made - 2 loads x the draw's push-constant factor (0.1 ms; 22 so far)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + Feb76b9494568117467f4419edf02c76dc53e9092a4977cd99cdedfea9bd90ad9 took 91.8 ms (launch warm-up) - compiled
+perf: pipeline F724a5fb7fccd2d40295bd5e51e7dae7917ad305dfeb94d893f90d9a9083f1e76 + Fe1de6db149e88366eb6c49fc727577ebfffc607c832dcd9265ef766111c471e6 took 136.4 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fe1de6db149e88366eb6c49fc727577ebfffc607: made - 2 loads x the draw's push-constant factor (0.1 ms; 23 so far)
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + Feb76b9494568117467f4419edf02c76dc53e9092a4977cd99cdedfea9bd90ad9 took 85.0 ms (launch warm-up) - compiled
+hud: FragCoord twin of Feb76b9494568117467f4419edf02c76dc53e909: made - 2 loads x the draw's push-constant factor (0.1 ms; 24 so far)
+perf: pipeline F724a5fb7fccd2d40295bd5e51e7dae7917ad305dfeb94d893f90d9a9083f1e76 + Fe1de6db149e88366eb6c49fc727577ebfffc607c832dcd9265ef766111c471e6 took 125.3 ms (launch warm-up) - compiled
+perf: pipeline F385f421600fc3d5989422a071cc2a3ba241d99357ea8b2b2c7ec7a8b191d9afa + Feb76b9494568117467f4419edf02c76dc53e9092a4977cd99cdedfea9bd90ad9 took 89.9 ms (launch warm-up) - compiled
+perf: pipeline F7453687942b497c94dab4e781f17184ea37f2815c95e91f4d60a0486f8fed305 + F87da1b00958d6a9f9661b636395d7261440619efceb0da22f40859c851754c96 took 17.6 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fcee0e8f702eba4b1c52553f2e899d21e527adf352d441faec1cdb772c54e0f22 took 324.7 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F7b9ba8ca619306c86b038b00ba146348b4a43d540e03a3994f03186ad1ac82ac took 329.1 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F718b73e13505c1f23f648e1925572b9181b107343096acae76c070e71ad5e1c5 took 110.1 ms (launch warm-up) - compiled
+hud: FragCoord twin of F718b73e13505c1f23f648e1925572b9181b1073: made - 2 loads x the draw's push-constant factor (0.1 ms; 25 so far)
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F718b73e13505c1f23f648e1925572b9181b107343096acae76c070e71ad5e1c5 took 104.7 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F8813e6f295be6bbd6bc435ae5b8a38cc9e7a374774d8d72c68724e7b147e8ae2 took 378.1 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F0489ba842fdb1aaa196aa9a07b80019d0651c648b2ddbd15a6e8775ac34876cf took 308.0 ms (launch warm-up) - compiled
+hud: FragCoord twin of F0489ba842fdb1aaa196aa9a07b80019d0651c64: made - 2 loads x the draw's push-constant factor (0.3 ms; 26 so far)
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F5f2e6d8501c23f1330b452d497c49270689cdc62ac85f78b847c0daf7dbb7d74 took 101.6 ms (launch warm-up) - compiled
+hud: FragCoord twin of F5f2e6d8501c23f1330b452d497c49270689cdc6: made - 2 loads x the draw's push-constant factor (0.2 ms; 27 so far)
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F5f2e6d8501c23f1330b452d497c49270689cdc62ac85f78b847c0daf7dbb7d74 took 96.2 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F899aa6f4c9cb05b0632f327e9ac0e23b71b8fa14f737b6cc9996050741062790 took 85.4 ms (launch warm-up) - compiled
+hud: FragCoord twin of F899aa6f4c9cb05b0632f327e9ac0e23b71b8fa1: made - 2 loads x the draw's push-constant factor (0.1 ms; 28 so far)
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F0489ba842fdb1aaa196aa9a07b80019d0651c648b2ddbd15a6e8775ac34876cf took 289.3 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F899aa6f4c9cb05b0632f327e9ac0e23b71b8fa14f737b6cc9996050741062790 took 76.5 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fc9b194748695b30d502fc2ff76a5aede8ce60ab32ddd47800784eb52b9c12f8c took 280.4 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fc9b194748695b30d502fc2ff76a5aede8ce60ab: made - 2 loads x the draw's push-constant factor (0.3 ms; 29 so far)
+pso: thermal status 0 (headroom 0.95), 1745 MB free, the helper 181 MB - one thread (pace 100 ms)
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fbb957d1663c6b4e5ba3108cd52bcbb6842ea7387f3cee5fe446a16261ef34db0 took 386.9 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fc9b194748695b30d502fc2ff76a5aede8ce60ab32ddd47800784eb52b9c12f8c took 264.0 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fac593a307fe694e9afac1017c830a01888269169faf821c193dfa4966afe8d8c took 105.4 ms (launch warm-up) - compiled
+hud: FragCoord twin of Fac593a307fe694e9afac1017c830a0188826916: made - 2 loads x the draw's push-constant factor (0.1 ms; 30 so far)
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fac593a307fe694e9afac1017c830a01888269169faf821c193dfa4966afe8d8c took 94.1 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F5c6244801c7690886469278acb4b0ba542fa10fb039370298e8ef941560bfb2d took 368.9 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fdb214dee663ed2d6342d89c4b2240b24fe8f04c8d29dd0ac53d303baf2d7f72f took 412.7 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F4cc7d19367fcb52ea646a40e8246da5c7f8219eb000fa379565ee66671cd91c7 took 273.3 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F0cd0e4d60746d5b9640d22f3458b59096b327611cb46c99958a5fd4fab33b732 took 304.0 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F30231c22a457604a5b527c5bc7acbcc0848cd4003e4844010ad0cd2d704a0f70 took 303.8 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F95c5957aa723e85fe23ed5f83d831d1ff0943344e1f6bf9881cdabb27ee3314d took 371.9 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fcdef22978732f38495fd7fdace16293a802142726447bed340e6e59438458ebb took 404.5 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F693d1e8b162df195384ac92929fddb1beb0f50430f4023ad33cd7052e3b07764 took 359.8 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fb68044d87730cb9e1ebcb6fc8689734a8d2bb584e71a475bc8a9ff9e62599ce6 took 446.9 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F3c960956a0d149556e2df6decc5b5ccb8cc3a781e72989329839c1b687e9c154 took 438.5 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F5a6b6861cd85576ecbc952ead442d6ae785fe9e8caa96317511cb4248ee47db7 took 315.4 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F7d3fa839a578f9cfb589d0d0af1953887ff7b8b866274ee527ab645917a76885 took 398.3 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F7977a71bc2b7191c5d048b5b923559f8ee488ee552640b19a5895fcf8203d0db took 374.2 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + Fe12100c9d6e74bf4999a33e49a98ee33ccd30cdbdf1eeb3315f59d69c8f5cfcb took 402.1 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F689e7b1ee5f16908dc6094c2db789f52a71d9842895d74e3e8bf36298ce0543e took 517.2 ms (launch warm-up) - compiled
+perf: pipeline Fd1b777724b527ba9eb6c0a0d91d75f6fdb870af9471e2014c3fb3ca26b449514 + F455643e3262abb586a79a355bf1e25eb337818f8e3ca39cc2320ae05c4d5cb15 took 585.4 ms (launch warm-up) - compiled
+perf: pipeline F465dad3bde0d1dcfd564a23f95bfda85a41780057dc9c26cffd3b61fbb312450 + - took 19.4 ms (launch warm-up) - compiled
+perf: pipeline F3af5e6731e521e3b42fc6da442b991a89392e17b07ec83a6c68860e90bc53fad + F141ce79fc17bab0660d3525464a8947e762052cfad9870a04a5447a451254d92 took 16.1 ms (launch warm-up) - compiled
+perf: pipeline Fa81cc02cf4932b95e5fc5fa0376a292feb4a86d54d238a5240b7f2fa516f6dae + F00fedc2c049ef937494aee7046d0e01e8e7d9ce8f68079fdad640301f5254d47 took 35.5 ms (launch warm-up) - compiled
+perf: pipeline Fb00fa316de8be3b90273fdea76a649e593addbc9e650ddd536c5d485a901d95a + F1c427095b13a5d5f1a078bc1f3f7cff2fd53f64d990ffd41d8f8fcabeb276c3d took 68.5 ms (launch warm-up) - compiled
+perf: pipeline Faf193b41939ebb6cd8bdd5dd66c2be11023b2700a759ee00e87fe7e1550e59db + F73093cfb1fe3f8015dbbaab316f2e5c4b0eb4a0b123cdcb84ff47bb60ec27664 took 43.6 ms (launch warm-up) - compiled
+perf: pipeline Fbe4ea52d8111fa031aa70c62055754461c5be191e6506da6f0827f53bfd82de1 + Fdbfd231263fc566be39342945b49337e55908dbfabe3469ee8568b4215b3c140 took 111.9 ms (launch warm-up) - compiled
+perf: pipeline F6203169bb4ad7003583355766ed0b3f31779c716645b99cf94810d487314afec + F73093cfb1fe3f8015dbbaab316f2e5c4b0eb4a0b123cdcb84ff47bb60ec27664 took 95.7 ms (launch warm-up) - compiled
+perf: pipeline F10f7cc6b46263af319ff243df0136fbb9aa0e4468bc4a8f131ede71d6d68155d + F8fdda527d075b84522c97ef4b83daeb6109df31988935889f42a26330d170380 took 63.9 ms (launch warm-up) - compiled
+perf: pipeline F84f4abd798c32f9b5b6f5d560500ac4670b7bb7fb37320ff588839d0f72e5c32 + F8fdda527d075b84522c97ef4b83daeb6109df31988935889f42a26330d170380 took 72.0 ms (launch warm-up) - compiled
+perf: pipeline F817b0cf788b72b810befc2eed889c0cdb51baf1e0e0073704035e6c30cd6dc2e + Fd1f932e2fc36f6cef289ae4511027e12431c698b98a0af4ae1537b7f64b0bb46 took 507.7 ms (launch warm-up) - compiled
+perf: pipeline Fe92be19f509b28908784028ebd67f067a9e9d9b0a4800965a3ee2971671e76e4 + - took 15.0 ms (launch warm-up) - compiled
+vsab: F01fc4e9309ea2ad96512c023fdca424b377d556da6a714e63c20d43f346dc77c - its pack variants drawable in its place: mask 0xfe
+perf: pipeline F01fc4e9309ea2ad96512c023fdca424b377d556da6a714e63c20d43f346dc77c + F62703b1b16a661c22d8bd2f136e8267029de0d4390ea386574d3eda26283ffba took 60.5 ms (launch warm-up) - compiled
+perf: pipeline F01fc4e9309ea2ad96512c023fdca424b377d556da6a714e63c20d43f346dc77c + F62703b1b16a661c22d8bd2f136e8267029de0d4390ea386574d3eda26283ffba took 28.2 ms (launch warm-up) - compiled
+perf: pipeline Fbe94e7dd4777cac8db85055c667dc9cbcd4ab87155ca89b623e02ab3b5ca4713 + Fd7575bb5c91edc9e276e34bc330aa16af9bc46809dca0d5b29be2f7759d8c5c5 took 15.5 ms (launch warm-up) - compiled
+perf: pipeline F17ae12a73e242cc9319da4e7f97c1cb7dadd58b398d4809081575437731cb1e0 + Fb03eb1a6b0f5c0516b18c8c1d346e40b08e0fadfac497ee9853e33b79238ab7a took 20.3 ms (launch warm-up) - compiled

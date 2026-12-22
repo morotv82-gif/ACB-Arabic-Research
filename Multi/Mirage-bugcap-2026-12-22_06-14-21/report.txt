@@ -1,0 +1,13 @@
+App: AC Mirage Port 0.1 (code 1)
+Time: 2026-12-22 06:14:21 +0300
+Device: Xiaomi 2311DRK48G (duchamp / mt6897)
+SoC: Mediatek MT6897
+Android: 16 (API 36, POCO/duchamp_global/duchamp:16/BP2A.250605.031.A3/OS3.0.10.0.WNLMIXM:user/release-keys)
+RAM: 11323 MB total, 1544 MB avail, lowMem=false
+Display: 2712x1220 @ 480 dpi
+Driver pref: system
+Imported driver: (none)
+BugCapture file: bugcap-2026-12-22_06-14-04.txt (241 KB)
+
+--- Player Note ---
+In-game 10s Bug Capture
