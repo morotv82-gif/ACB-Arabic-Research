@@ -1,0 +1,922 @@
+[    0.098] [info] [t73c0] sessao: log /storage/emulated/0/Android/data/com.shadow.castlevanialospc/files/pc32_007.log, pid 4015
+[    0.098] [info] [t73c0] sessao: PC32_APP_VERSION=(nao definido)
+[    0.098] [info] [t73c0] sessao: PC32_DEVICE_INFO=(nao definido)
+[    0.098] [info] [t73c0] sessao: PC32_SESSION_ID=(nao definido)
+[    0.098] [info] [t73c0] sessao: PC32_W=534
+[    0.098] [info] [t73c0] sessao: PC32_H=240
+[    0.098] [info] [t73c0] sessao: DXVK_FRAME_RATE=0
+[    0.098] [info] [t73c0] sessao: STORM4_GPU_DRIVER_LIBRARY=(nao definido)
+[    0.098] [info] [t73c0] sessao: PC32_ESPERAS=(nao definido)
+[    0.098] [info] [t73c0] sessao: PC32_IO_LOG=(nao definido)
+[    0.098] [info] [t73c0] sessao: PC32_CS_LOG=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_FG=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_FG_INTERP=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_FG_ESCALA=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_FG_FLUXO=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_FG_NIVEIS=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_FG_FLUXO_PCT=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_FG_MOTOR=(nao definido)
+[    0.098] [info] [t73c0] sessao: PES_GSFG_FLUXO=(nao definido)
+[    0.098] [info] [t73c0] sessao: STORM4_TELA_HZ=(nao definido)
+[    0.098] [info] [t73c0] sessao: PC32_BASE_FPS=(nao definido)
+[    0.143] [info] [t73c0] platform: saida 534x240 (tela 534x240)
+[    0.150] [info] [t73c0] desempenho: ADPF disponivel, com tempo de GPU
+
+[    0.150] [info] [t73c0] driver da GPU: o do sistema
+[    0.150] [info] [t73c0] gerar quadros: build sem gerar quadros
+[    0.150] [info] [t73c0] pc32: jogo /storage/emulated/0/Download/CastlevaniaLoS, exe bin/CastlevaniaLoSUE.exe, dados /storage/emulated/0/Android/data/com.shadow.castlevanialospc/files
+[    0.151] [info] [t73c0] memory: guest space at 0x100000000
+[    0.156] [info] [t53c0] desempenho: nucleo(s) mais rapido(s) 7 so para a thread principal do jogo
+
+[    0.156] [info] [t53c0] desempenho: trabalhadores do jogo nos nucleos 4 5 6
+
+[    0.214] [info] [t73c0] loader: TLS estatico 00F18000..00F18212 (+0 zerados), indice em 00F11CD0, 0 callbacks
+[    0.218] [info] [t73c0] loader: modulo physxloader.dll em 60100000..60120000 (preferia 10000000), entry 60101400, 10 exports, 73 imports, recompilado
+[    0.222] [info] [t73c0] loader: modulo physxcooking.dll em 60000000..60070000 (preferia 10000000), entry 60006E17, 14 exports, 89 imports, recompilado
+[    0.229] [info] [t73c0] loader: modulo fmodex.dll em 61000000..61180000 (preferia 10000000), entry 610CFDBA, 700 exports, 161 imports, recompilado
+[    0.230] [info] [t73c0] loader: bin\CastlevaniaLoSUE.exe at 00400000..00FC5000, entry 00994F34, 383 imports (0 without a host function)
+[    0.247] [info] [t73c0] dispatch: 95742 functions over 00401000..00C41466
+[    0.247] [info] [t73c0] dispatch: modulo binkw32, 435 funcoes em 60701000..607216F2
+[    0.247] [info] [t73c0] dispatch: modulo cudart32_30_9, 2409 funcoes em 60601000..6062D7FE
+[    0.249] [info] [t73c0] dispatch: modulo fmodex, 3958 funcoes em 61001000..610E1E9A
+[    0.249] [info] [t73c0] dispatch: modulo physxcooking, 1489 funcoes em 60001000..6004DCFA
+[    0.254] [info] [t73c0] dispatch: modulo physxcore, 10560 funcoes em 60201000..60480D40
+[    0.254] [info] [t73c0] dispatch: modulo physxloader, 302 funcoes em 60101000..6010A622
+[    0.255] [info] [t13c0] thread 10 starts at FD000000 (FD000000, 00000000)
+[    0.255] [info] [t13c0] loader: host module kernel32.dll at 70000000, 327 exports
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, FlsAlloc) -> null
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, FlsGetValue) -> null
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, FlsSetValue) -> null
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, FlsFree) -> null
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.255] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] loader: DllMain(physxloader.dll) -> 1
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsAlloc) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsGetValue) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsSetValue) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsFree) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, IsProcessorFeaturePresent) -> host
+[    0.256] [info] [t13c0] loader: DllMain(physxcooking.dll) -> 1
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsAlloc) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsGetValue) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsSetValue) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsFree) -> null
+[    0.256] [info] [t13c0] loader: DllMain(fmodex.dll) -> 1
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsAlloc) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsGetValue) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsSetValue) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, FlsFree) -> null
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    0.256] [info] [t13c0] GetProcAddress(kernel32.dll, IsProcessorFeaturePresent) -> host
+[    0.268] [info] [t13c0] LoadLibraryA(dxgi.dll) -> ausente (D3D10+)
+[    0.269] [dxvk] info:  Game: app_process64
+[    0.269] [dxvk] info:  DXVK: v1.9.2
+[    0.269] [dxvk] info:  Found config file: /storage/emulated/0/Android/data/com.shadow.castlevanialospc/files/dxvk.conf
+[    0.269] [dxvk] info:  Effective configuration:
+[    0.269] [dxvk] info:    d3d9.evictManagedOnUnlock = True
+[    0.269] [dxvk] info:    d3d9.lenientClear = True
+[    0.269] [dxvk] info:  Built-in extension providers:
+[    0.269] [dxvk] info:    Android WSI
+[    0.270] [dxvk] info:  Enabled instance extensions:
+[    0.270] [dxvk] info:    VK_KHR_android_surface
+[    0.270] [dxvk] info:    VK_KHR_get_surface_capabilities2
+[    0.270] [dxvk] info:    VK_KHR_surface
+[    0.271] [dxvk] info:  D3D9: VK_FORMAT_D16_UNORM_S8_UINT -> VK_FORMAT_D24_UNORM_S8_UINT
+[    0.271] [dxvk] info:  Mali-G615 MC6:
+[    0.271] [dxvk] info:    Driver: 44.1.0
+[    0.271] [dxvk] info:    Vulkan: 1.3.247
+[    0.271] [dxvk] info:    Memory Heap[0]: 
+[    0.271] [dxvk] info:      Size: 11271 MiB
+[    0.271] [dxvk] info:      Flags: 0x1
+[    0.271] [dxvk] info:      Memory Type[0]: Property Flags = 0x7
+[    0.271] [dxvk] info:      Memory Type[1]: Property Flags = 0xb
+[    0.271] [dxvk] info:      Memory Type[2]: Property Flags = 0x11
+[    0.271] [info] [t13c0] Direct3DCreate9(32) -> 0x7d83589590
+[    0.271] [info] [t13c0] d3d9: present 800x600 fmt 23 count 1 ms 0 swap 1 windowed depth 0/0 flags 0 interval 1
+[    0.271] [dxvk] info:  Device properties:
+[    0.271] [dxvk] info:    Device name:     : Mali-G615 MC6
+[    0.271] [dxvk] info:    Driver version   : 44.1.0
+[    0.271] [dxvk] info:  Enabled device extensions:
+[    0.271] [dxvk] info:    VK_EXT_4444_formats
+[    0.271] [dxvk] info:    VK_EXT_conservative_rasterization
+[    0.271] [dxvk] info:    VK_EXT_custom_border_color
+[    0.271] [dxvk] info:    VK_EXT_extended_dynamic_state
+[    0.271] [dxvk] info:    VK_EXT_host_query_reset
+[    0.271] [dxvk] info:    VK_EXT_load_store_op_none
+[    0.271] [dxvk] info:    VK_EXT_shader_demote_to_helper_invocation
+[    0.271] [dxvk] info:    VK_EXT_transform_feedback
+[    0.271] [dxvk] info:    VK_KHR_create_renderpass2
+[    0.271] [dxvk] info:    VK_KHR_depth_stencil_resolve
+[    0.271] [dxvk] info:    VK_KHR_draw_indirect_count
+[    0.271] [dxvk] info:    VK_KHR_driver_properties
+[    0.271] [dxvk] info:    VK_KHR_image_format_list
+[    0.271] [dxvk] info:    VK_KHR_sampler_mirror_clamp_to_edge
+[    0.271] [dxvk] info:    VK_KHR_shader_float_controls
+[    0.271] [dxvk] info:    VK_KHR_swapchain
+[    0.271] [dxvk] info:  Device features:
+[    0.271] [dxvk] info:    robustBufferAccess                     : 1
+[    0.271] [dxvk] info:    fullDrawIndexUint32                    : 1
+[    0.271] [dxvk] info:    imageCubeArray                         : 1
+[    0.271] [dxvk] info:    independentBlend                       : 1
+[    0.271] [dxvk] info:    geometryShader                         : 1
+[    0.271] [dxvk] info:    tessellationShader                     : 0
+[    0.271] [dxvk] info:    sampleRateShading                      : 1
+[    0.271] [dxvk] info:    dualSrcBlend                           : 0
+[    0.271] [dxvk] info:    logicOp                                : 0
+[    0.271] [dxvk] info:    multiDrawIndirect                      : 0
+[    0.271] [dxvk] info:    drawIndirectFirstInstance              : 0
+[    0.271] [dxvk] info:    depthClamp                             : 1
+[    0.271] [dxvk] info:    depthBiasClamp                         : 1
+[    0.271] [dxvk] info:    fillModeNonSolid                       : 1
+[    0.271] [dxvk] info:    depthBounds                            : 0
+[    0.271] [dxvk] info:    multiViewport                          : 1
+[    0.271] [dxvk] info:    samplerAnisotropy                      : 1
+[    0.271] [dxvk] info:    textureCompressionBC                   : 1
+[    0.271] [dxvk] info:    occlusionQueryPrecise                  : 1
+[    0.271] [dxvk] info:    pipelineStatisticsQuery                : 0
+[    0.271] [dxvk] info:    vertexPipelineStoresAndAtomics         : 0
+[    0.271] [dxvk] info:    fragmentStoresAndAtomics               : 0
+[    0.271] [dxvk] info:    shaderImageGatherExtended              : 0
+[    0.271] [dxvk] info:    shaderStorageImageExtendedFormats      : 0
+[    0.271] [dxvk] info:    shaderStorageImageReadWithoutFormat    : 0
+[    0.271] [dxvk] info:    shaderStorageImageWriteWithoutFormat   : 1
+[    0.271] [dxvk] info:    shaderClipDistance                     : 1
+[    0.271] [dxvk] info:    shaderCullDistance                     : 1
+[    0.271] [dxvk] info:    shaderFloat64                          : 0
+[    0.271] [dxvk] info:    shaderInt64                            : 0
+[    0.271] [dxvk] info:    variableMultisampleRate                : 0
+[    0.271] [dxvk] info:  VK_EXT_4444_formats
+[    0.271] [dxvk] info:    formatA4R4G4B4                         : 1
+[    0.271] [dxvk] info:    formatA4B4G4R4                         : 1
+[    0.271] [dxvk] info:  VK_EXT_custom_border_color
+[    0.271] [dxvk] info:    customBorderColors                     : 1
+[    0.271] [dxvk] info:    customBorderColorWithoutFormat         : 1
+[    0.271] [dxvk] info:  VK_EXT_depth_clip_enable
+[    0.271] [dxvk] info:    depthClipEnable                        : 0
+[    0.271] [dxvk] info:  VK_EXT_extended_dynamic_state
+[    0.271] [dxvk] info:    extendedDynamicState                   : 1
+[    0.271] [dxvk] info:  VK_EXT_host_query_reset
+[    0.271] [dxvk] info:    hostQueryReset                         : 1
+[    0.271] [dxvk] info:  VK_EXT_memory_priority
+[    0.271] [dxvk] info:    memoryPriority                         : 0
+[    0.271] [dxvk] info:  VK_EXT_robustness2
+[    0.271] [dxvk] info:    robustBufferAccess2                    : 0
+[    0.271] [dxvk] info:    robustImageAccess2                     : 0
+[    0.271] [dxvk] info:    nullDescriptor                         : 0
+[    0.271] [dxvk] info:  VK_EXT_shader_demote_to_helper_invocation
+[    0.271] [dxvk] info:    shaderDemoteToHelperInvocation         : 1
+[    0.271] [dxvk] info:  VK_EXT_transform_feedback
+[    0.271] [dxvk] info:    transformFeedback                      : 0
+[    0.271] [dxvk] info:    geometryStreams                        : 0
+[    0.271] [dxvk] info:  VK_EXT_vertex_attribute_divisor
+[    0.271] [dxvk] info:    vertexAttributeInstanceRateDivisor     : 0
+[    0.271] [dxvk] info:    vertexAttributeInstanceRateZeroDivisor : 0
+[    0.271] [dxvk] info:  VK_KHR_buffer_device_address
+[    0.271] [dxvk] info:    bufferDeviceAddress                    : 0
+[    0.271] [dxvk] info:  Queue families:
+[    0.271] [dxvk] info:    Graphics : 0
+[    0.271] [dxvk] info:    Transfer : 0
+[    0.272] [dxvk] info:  pc32: MSAA no ladrilho (VK_EXT_multisampled_render_to_single_sampled): ligado
+[    0.276] [dxvk] info:  storm4: blocos de memoria de 32 MB
+[    0.283] [dxvk] warn:  DXVK: cache do driver lido: 3074465 bytes
+[    0.287] [dxvk] info:  DXVK: Read 848 valid state cache entries
+[    0.288] [dxvk] info:  DXVK: Using 5 compiler threads
+[    0.288] [dxvk] info:  DXVK: pipelines assincronos (2 threads)
+[    0.301] [dxvk] info:  D3D9DeviceEx::ResetSwapChain:
+[    0.301] [dxvk] info:    Requested Presentation Parameters
+[    0.301] [dxvk] info:      - Width:              800
+[    0.301] [dxvk] info:      - Height:             600
+[    0.301] [dxvk] info:      - Format:             D3D9Format::R5G6B5
+[    0.301] [dxvk] info:      - Auto Depth Stencil: false
+[    0.301] [dxvk] info:                  ^ Format: D3D9Format::Unknown
+[    0.301] [dxvk] info:      - Windowed:           true
+[    0.305] [dxvk] info:  Presenter: Actual swap chain properties:
+[    0.305] [dxvk] info:    Format:       VK_FORMAT_R5G6B5_UNORM_PACK16
+[    0.305] [dxvk] info:    Present mode: VK_PRESENT_MODE_MAILBOX_KHR
+[    0.305] [dxvk] info:    Buffer size:  240x534
+[    0.305] [dxvk] info:    Image count:  5
+[    0.305] [dxvk] info:    Rotation:     90
+[    0.305] [dxvk] info:    Exclusive FS: 0
+[    0.325] [info] [t13c0] d3d9: CreateDevice(adapter 0, type 1, flags 22) -> 00000000
+[    0.325] [dxvk] info:  mkke: GetAvailableTextureMem = 4093 MB
+[    0.325] [info] [t13c0] d3d9: GetAvailableTextureMem -> 4093 MB
+[    0.344] [info] [t13c0] d3d9: placa 13B5:B8A31030 'Mali-G615 MC6' mostrada como AMD Radeon HD 7850
+[    0.345] [info] [t13c0] steam_api: SteamAPI_Init -> true (interfaces falsas, offline)
+[    0.345] [info] [t13c0] steam: SteamUser016 falso em 0005AEF0
+[    0.345] [info] [t13c0] steam: SteamUser016::GetSteamID, retorno 00816F72
+[    0.345] [info] [t13c0] steam: SteamUtils005 falso em 0005AF10
+[    0.345] [info] [t13c0] steam: SteamUtils005::GetAppID, retorno 00816F9C
+[    0.345] [info] [t13c0] steam: SteamUser016::GetAuthSessionTicket, retorno 00816FC0
+[    0.345] [info] [t13c0] steam: SteamUser016::BeginAuthSession, retorno 00816FFB
+[    0.345] [info] [t13c0] steam: SteamUser016::UserHasLicenseForApp, retorno 00817060
+[    0.345] [info] [t13c0] steam: SteamUtils005::GetAppID, retorno 00816961
+[    0.345] [info] [t13c0] steam: SteamUserStats011 falso em 0005B530
+[    0.345] [info] [t13c0] steam: SteamUser016::BLoggedOn, retorno 008169A0
+[    0.345] [info] [t13c0] steam: SteamApps005 falso em 0005B750
+[    0.345] [info] [t13c0] steam: SteamApps005::GetCurrentGameLanguage, retorno 00432AE4
+[    0.345] [info] [t13c0] SetCurrentDirectoryA(C:\GAME)
+[    0.346] [info] [t13c0] kernel32: 4 CPUs para o jogo
+[    0.346] [info] [t13c0] SHGetFolderPathA(801C) -> C:\USER
+[    0.346] [info] [t13c0] steam: SteamRemoteStorage010 falso em 0005B990
+[    0.346] [info] [t13c0] steam: SteamRemoteStorage010::FileExists, retorno 008154D5
+[    0.348] [info] [t13c0] RegisterClassExA(MercuryGameClass) wndproc 0040AF56
+[    0.348] [info] [t13c0] CreateWindowExA(MercuryGameClass, "Castlevania: Lords of Shadow - Ultimate Edition", style 80CF0000, 534x240) -> 00010010 param 00000000 [00000000]
+[    0.348] [info] [t13c0] user32: WM_NCCREATE para 00010010 lp D011FE60 [00000000] [[00000000]] esp D011FE60
+[    0.348] [info] [t13c0] user32: WM_CREATE para 00010010 lp D011FE60 [00000000] [[00000000]] esp D011FE60
+[    0.349] [info] [t13c0] CreateThread(00844E90, 013E52EC) -> 14
+[    0.349] [info] [t13c0] thread 14: nome "FileAlignThread"
+[    0.349] [info] [t43c0] thread 14 starts at 00844E90 (00844E90, 013E52EC)
+[    0.350] [debug] [t13c0] CreateFileA(Data00.dat, 80000000, 3) ok
+[    0.357] [info] [t13c0] CreateThread(00844E90, 0153422C) -> 18
+[    0.357] [info] [t13c0] thread 18: nome "FileAlignThread"
+[    0.357] [info] [t83c0] thread 18 starts at 00844E90 (00844E90, 0153422C)
+[    0.357] [debug] [t13c0] CreateFileA(Data01.dat, 80000000, 3) ok
+[    0.361] [info] [t13c0] CreateThread(00844E90, 015F403C) -> 1C
+[    0.361] [info] [t13c0] thread 1C: nome "FileAlignThread"
+[    0.361] [info] [tc3c0] thread 1C starts at 00844E90 (00844E90, 015F403C)
+[    0.361] [debug] [t13c0] CreateFileA(Data02.dat, 80000000, 3) ok
+[    0.365] [info] [t13c0] CreateThread(00844E90, 016A652C) -> 20
+[    0.365] [info] [t13c0] thread 20: nome "FileAlignThread"
+[    0.365] [info] [ta3c0] thread 20 starts at 00844E90 (00844E90, 016A652C)
+[    0.365] [debug] [t13c0] CreateFileA(Data03.dat, 80000000, 3) ok
+[    0.367] [info] [t13c0] CreateThread(00844E90, 017054FC) -> 24
+[    0.367] [info] [t13c0] thread 24: nome "FileAlignThread"
+[    0.367] [info] [te3c0] thread 24 starts at 00844E90 (00844E90, 017054FC)
+[    0.367] [debug] [t13c0] CreateFileA(Data04.dat, 80000000, 3) ok
+[    0.379] [info] [t13c0] CreateThread(00844E90, 0173956C) -> 28
+[    0.379] [info] [t13c0] thread 28: nome "FileAlignThread"
+[    0.379] [info] [t23c0] thread 28 starts at 00844E90 (00844E90, 0173956C)
+[    0.380] [debug] [t13c0] CreateFileA(Data05.dat, 80000000, 3) ok
+[    0.389] [info] [t13c0] CreateThread(00844E90, 019719DC) -> 2C
+[    0.390] [info] [t13c0] thread 2C: nome "FileAlignThread"
+[    0.390] [info] [t63c0] thread 2C starts at 00844E90 (00844E90, 019719DC)
+[    0.390] [debug] [t13c0] CreateFileA(Data06.dat, 80000000, 3) ok
+[    0.400] [info] [t13c0] CreateThread(00844E90, 01AF6C6C) -> 30
+[    0.400] [info] [t13c0] thread 30: nome "FileAlignThread"
+[    0.400] [info] [ta3c0] thread 30 starts at 00844E90 (00844E90, 01AF6C6C)
+[    0.401] [debug] [t13c0] CreateFileA(Data07.dat, 80000000, 3) ok
+[    0.403] [info] [t13c0] CreateThread(00844E90, 01D3805C) -> 34
+[    0.403] [info] [t13c0] thread 34: nome "FileAlignThread"
+[    0.404] [info] [te3c0] thread 34 starts at 00844E90 (00844E90, 01D3805C)
+[    0.404] [debug] [t13c0] CreateFileA(Data08.dat, 80000000, 3) ok
+[    0.406] [info] [t13c0] CreateThread(00844E90, 01DAB7EC) -> 38
+[    0.406] [info] [t13c0] thread 38: nome "FileAlignThread"
+[    0.406] [info] [t23c0] thread 38 starts at 00844E90 (00844E90, 01DAB7EC)
+[    0.407] [debug] [t13c0] CreateFileA(Data09.dat, 80000000, 3) ok
+[    0.411] [info] [t13c0] CreateThread(00844E90, 01E49C3C) -> 3C
+[    0.412] [info] [t13c0] thread 3C: nome "FileAlignThread"
+[    0.412] [info] [t63c0] thread 3C starts at 00844E90 (00844E90, 01E49C3C)
+[    0.415] [debug] [t13c0] CreateFileA(Data10.dat, 80000000, 3) ok
+[    0.419] [info] [t13c0] CreateThread(00844E90, 01EFCD0C) -> 40
+[    0.419] [info] [t13c0] thread 40: nome "FileAlignThread"
+[    0.420] [info] [ta3c0] thread 40 starts at 00844E90 (00844E90, 01EFCD0C)
+[    0.420] [debug] [t13c0] CreateFileA(Data11.dat, 80000000, 3) ok
+[    0.422] [info] [t13c0] CreateThread(00844E90, 01F5F84C) -> 44
+[    0.423] [info] [t13c0] thread 44: nome "FileAlignThread"
+[    0.423] [info] [te3c0] thread 44 starts at 00844E90 (00844E90, 01F5F84C)
+[    0.423] [debug] [t13c0] CreateFileA(Data12.dat, 80000000, 3) ok
+[    0.427] [info] [t13c0] CreateThread(00844E90, 0201FFAC) -> 48
+[    0.427] [info] [t13c0] thread 48: nome "FileAlignThread"
+[    0.427] [info] [t23c0] thread 48 starts at 00844E90 (00844E90, 0201FFAC)
+[    0.428] [debug] [t13c0] CreateFileA(Data13.dat, 80000000, 3) ok
+[    0.433] [info] [t13c0] CreateThread(00844E90, 020DDC5C) -> 4C
+[    0.433] [info] [t13c0] thread 4C: nome "FileAlignThread"
+[    0.433] [info] [t63c0] thread 4C starts at 00844E90 (00844E90, 020DDC5C)
+[    0.433] [debug] [t13c0] CreateFileA(Data14.dat, 80000000, 3) ok
+[    0.438] [info] [t13c0] CreateThread(00844E90, 02151DAC) -> 50
+[    0.438] [info] [t13c0] thread 50: nome "FileAlignThread"
+[    0.438] [info] [ta3c0] thread 50 starts at 00844E90 (00844E90, 02151DAC)
+[    0.439] [debug] [t13c0] CreateFileA(Data15.dat, 80000000, 3) ok
+[    0.442] [info] [t13c0] CreateThread(00844E90, 021DB4FC) -> 54
+[    0.442] [info] [t13c0] thread 54: nome "FileAlignThread"
+[    0.442] [info] [te3c0] thread 54 starts at 00844E90 (00844E90, 021DB4FC)
+[    0.443] [debug] [t13c0] CreateFileA(Data16.dat, 80000000, 3) ok
+[    0.446] [info] [t13c0] CreateThread(00844E90, 0226A8DC) -> 58
+[    0.446] [info] [t13c0] thread 58: nome "FileAlignThread"
+[    0.446] [info] [t23c0] thread 58 starts at 00844E90 (00844E90, 0226A8DC)
+[    0.447] [debug] [t13c0] CreateFileA(Data17.dat, 80000000, 3) ok
+[    0.454] [debug] [t13c0] FindFirstFileA(mods\*): nothing
+[    0.454] [debug] [t13c0] FindFirstFileA(mods\*): nothing
+[    0.560] [info] [t13c0] DirectInput8Create(version 800)
+[    0.562] [info] [t13c0] loader: host module dsound.dll at 71000000, 0 exports
+[    0.562] [info] [t13c0] LoadLibraryA(dsound.dll) -> 71000000 (host functions only)
+[    0.562] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCreate8) -> host
+[    0.562] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundEnumerateW) -> host
+[    0.562] [info] [t13c0] files: C:\WINDOWS\system32\d3d9.dll is outside C:\GAME and C:\USER
+[    0.562] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCaptureCreate8) -> host
+[    0.562] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCaptureCreate) -> host
+[    0.562] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCaptureEnumerateW) -> null
+[    0.562] [info] [t13c0] DirectSoundEnumerateW: 2 dispositivos (callback -> 1)
+[    0.614] [info] [t13c0] platform: audio 48000 Hz
+[    0.614] [info] [t13c0] DirectSoundCreate: mixer em software, 48000 Hz
+[    0.614] [info] [t13c0] registry: open hkcu\software\personalaudio\myears -> 00A00010
+[    0.614] [info] [t13c0] registry: hkcu\software\personalaudio\myears|enabled not found
+[    0.614] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCreate8) -> host
+[    0.614] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundEnumerateW) -> host
+[    0.614] [info] [t13c0] files: C:\WINDOWS\system32\d3d9.dll is outside C:\GAME and C:\USER
+[    0.614] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCaptureCreate8) -> host
+[    0.614] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCaptureCreate) -> host
+[    0.614] [info] [t13c0] GetProcAddress(dsound.dll, DirectSoundCaptureEnumerateW) -> null
+[    0.614] [info] [t13c0] DirectSoundEnumerateW: 2 dispositivos (callback -> 1)
+[    0.614] [info] [t13c0] DirectSoundCreate: mixer em software, 48000 Hz
+[    0.614] [info] [t13c0] dsound: buffer primario 4096 bytes, 22050 Hz 2 ch 16 bits, flags 11
+[    0.614] [info] [t13c0] dsound: buffer secundario 98304 bytes, 48000 Hz 2 ch 16 bits, flags 18080
+[    0.616] [info] [t13c0] CreateThread(610CF466, 000FD270) -> 5C
+[    0.617] [info] [t63c0] thread 5C starts at 610CF466 (610CF466, 000FD270)
+[    0.617] [info] [t13c0] dsound: Play 000A3610 2 ch 48000 Hz 98304 bytes em laco
+[    0.617] [info] [t13c0] CreateThread(610CF466, 00105B90) -> 60
+[    0.618] [info] [ta3c0] thread 60 starts at 610CF466 (610CF466, 00105B90)
+[    0.622] [info] [t13c0] loader: host module d3d9.dll at 71010000, 4 exports
+[    0.622] [info] [t13c0] LoadLibraryA(d3d9.dll) -> 71010000 (host functions only)
+[    0.622] [info] [t13c0] GetProcAddress(d3d9.dll, Direct3DCreate9Ex) -> null (como no XP)
+[    0.622] [dxvk] info:  Game: app_process64
+[    0.622] [dxvk] info:  DXVK: v1.9.2
+[    0.623] [dxvk] info:  Found config file: /storage/emulated/0/Android/data/com.shadow.castlevanialospc/files/dxvk.conf
+[    0.623] [dxvk] info:  Effective configuration:
+[    0.623] [dxvk] info:    d3d9.evictManagedOnUnlock = True
+[    0.623] [dxvk] info:    d3d9.lenientClear = True
+[    0.623] [dxvk] info:  Built-in extension providers:
+[    0.623] [dxvk] info:    Android WSI
+[    0.623] [dxvk] info:  Enabled instance extensions:
+[    0.623] [dxvk] info:    VK_KHR_android_surface
+[    0.623] [dxvk] info:    VK_KHR_get_surface_capabilities2
+[    0.623] [dxvk] info:    VK_KHR_surface
+[    0.625] [dxvk] info:  D3D9: VK_FORMAT_D16_UNORM_S8_UINT -> VK_FORMAT_D24_UNORM_S8_UINT
+[    0.625] [dxvk] info:  Mali-G615 MC6:
+[    0.625] [dxvk] info:    Driver: 44.1.0
+[    0.625] [dxvk] info:    Vulkan: 1.3.247
+[    0.625] [dxvk] info:    Memory Heap[0]: 
+[    0.625] [dxvk] info:      Size: 11271 MiB
+[    0.625] [dxvk] info:      Flags: 0x1
+[    0.625] [dxvk] info:      Memory Type[0]: Property Flags = 0x7
+[    0.625] [dxvk] info:      Memory Type[1]: Property Flags = 0xb
+[    0.625] [dxvk] info:      Memory Type[2]: Property Flags = 0x11
+[    0.625] [info] [t13c0] Direct3DCreate9(32) -> 0x7d83588db0
+[    0.625] [info] [t13c0] d3d9: placa 13B5:B8A31030 'Mali-G615 MC6' mostrada como AMD Radeon HD 7850
+[    0.625] [info] [t13c0] d3d9: modo do adaptador 534x240 (PC32_W/PC32_H)
+[    0.625] [info] [t13c0] d3d9: caps 01000000000000000000020000000260A00300000F00008001000000F0BE1B00F2CF3F009121730FFF000000FFFF0000FFFF0000FF00000008420800C5EC01000007030700070307000703073F0000003F0000003F000000004000000040000000200000002000000020000010000000F9021550000000C7000000C7000000470000004700000000FF01000008001000FFFFFF0308000000080000007B010000080000000600000004000000080000000000804355555500FFFFFF0010000000FC0100000003FEFF000100000003FFFFFFFF7F7F510000000000000000000000000000000000000001000000FF0300000400000000030003010000001800000020000000040000001F0000001800000020000000040000000002000000030003FFFFFFFFFFFFFFFF0080000000800000
+[    0.625] [info] [t13c0] d3d9: CheckDeviceFormat(adaptador fmt 22, uso 2, tipo 1, fmt 75 '') -> 00000000
+[    0.625] [info] [t13c0] d3d9: caps 02000000000000000000020000000260A00300000F00008001000000F0BE1B00F2CF3F009121730FFF000000FFFF0000FFFF0000FF00000008420800C5EC01000007030700070307000703073F0000003F0000003F000000004000000040000000200000002000000020000010000000F9021550000000C7000000C7000000470000004700000000FF01000008001000FFFFFF0308000000080000007B010000080000000600000004000000080000000000804355555500FFFFFF0010000000FC0100000003FEFF000100000003FFFFFFFF7F7F510000000000000000000000000000000000000001000000FF0300000400000000030003010000001800000020000000040000001F0000001800000020000000040000000002000000030003FFFFFFFFFFFFFFFF0080000000800000
+[    0.625] [info] [t13c0] d3d9: CheckDeviceFormat(adaptador fmt 22, uso 2, tipo 1, fmt 75 '') -> 00000000
+[    0.627] [info] [t13c0] CreateThread(00844E90, 00E86120) -> 64
+[    0.627] [info] [t13c0] thread 64: nome "PS_Thread"
+[    0.627] [info] [t13c0] user32: SetWindowPos(00010010, FFFFFFFF, 0, 0, 534, 240, 0)
+[    0.627] [info] [t13c0] d3d9: present 534x240 fmt 22 count 2 ms 0 swap 1 fullscreen->window depth 1/75 flags 0 interval 1
+[    0.627] [info] [te3c0] thread 64 starts at 00844E90 (00844E90, 00E86120)
+[    0.627] [dxvk] info:  Device properties:
+[    0.627] [dxvk] info:    Device name:     : Mali-G615 MC6
+[    0.627] [dxvk] info:    Driver version   : 44.1.0
+[    0.627] [dxvk] info:  Enabled device extensions:
+[    0.627] [dxvk] info:    VK_EXT_4444_formats
+[    0.627] [dxvk] info:    VK_EXT_conservative_rasterization
+[    0.627] [dxvk] info:    VK_EXT_custom_border_color
+[    0.627] [dxvk] info:    VK_EXT_extended_dynamic_state
+[    0.627] [dxvk] info:    VK_EXT_host_query_reset
+[    0.627] [dxvk] info:    VK_EXT_load_store_op_none
+[    0.627] [dxvk] info:    VK_EXT_shader_demote_to_helper_invocation
+[    0.627] [dxvk] info:    VK_EXT_transform_feedback
+[    0.627] [dxvk] info:    VK_KHR_create_renderpass2
+[    0.627] [dxvk] info:    VK_KHR_depth_stencil_resolve
+[    0.627] [dxvk] info:    VK_KHR_draw_indirect_count
+[    0.627] [dxvk] info:    VK_KHR_driver_properties
+[    0.627] [dxvk] info:    VK_KHR_image_format_list
+[    0.627] [dxvk] info:    VK_KHR_sampler_mirror_clamp_to_edge
+[    0.627] [dxvk] info:    VK_KHR_shader_float_controls
+[    0.627] [dxvk] info:    VK_KHR_swapchain
+[    0.627] [dxvk] info:  Device features:
+[    0.627] [dxvk] info:    robustBufferAccess                     : 1
+[    0.627] [dxvk] info:    fullDrawIndexUint32                    : 1
+[    0.627] [dxvk] info:    imageCubeArray                         : 1
+[    0.627] [dxvk] info:    independentBlend                       : 1
+[    0.627] [dxvk] info:    geometryShader                         : 1
+[    0.627] [dxvk] info:    tessellationShader                     : 0
+[    0.627] [dxvk] info:    sampleRateShading                      : 1
+[    0.627] [dxvk] info:    dualSrcBlend                           : 0
+[    0.627] [dxvk] info:    logicOp                                : 0
+[    0.627] [dxvk] info:    multiDrawIndirect                      : 0
+[    0.627] [dxvk] info:    drawIndirectFirstInstance              : 0
+[    0.627] [dxvk] info:    depthClamp                             : 1
+[    0.627] [dxvk] info:    depthBiasClamp                         : 1
+[    0.627] [dxvk] info:    fillModeNonSolid                       : 1
+[    0.627] [dxvk] info:    depthBounds                            : 0
+[    0.627] [dxvk] info:    multiViewport                          : 1
+[    0.627] [dxvk] info:    samplerAnisotropy                      : 1
+[    0.627] [dxvk] info:    textureCompressionBC                   : 1
+[    0.627] [dxvk] info:    occlusionQueryPrecise                  : 1
+[    0.627] [dxvk] info:    pipelineStatisticsQuery                : 0
+[    0.627] [dxvk] info:    vertexPipelineStoresAndAtomics         : 0
+[    0.627] [dxvk] info:    fragmentStoresAndAtomics               : 0
+[    0.627] [dxvk] info:    shaderImageGatherExtended              : 0
+[    0.627] [dxvk] info:    shaderStorageImageExtendedFormats      : 0
+[    0.628] [dxvk] info:    shaderStorageImageReadWithoutFormat    : 0
+[    0.628] [dxvk] info:    shaderStorageImageWriteWithoutFormat   : 1
+[    0.628] [dxvk] info:    shaderClipDistance                     : 1
+[    0.628] [dxvk] info:    shaderCullDistance                     : 1
+[    0.628] [dxvk] info:    shaderFloat64                          : 0
+[    0.628] [dxvk] info:    shaderInt64                            : 0
+[    0.628] [dxvk] info:    variableMultisampleRate                : 0
+[    0.628] [dxvk] info:  VK_EXT_4444_formats
+[    0.628] [dxvk] info:    formatA4R4G4B4                         : 1
+[    0.628] [dxvk] info:    formatA4B4G4R4                         : 1
+[    0.628] [dxvk] info:  VK_EXT_custom_border_color
+[    0.628] [dxvk] info:    customBorderColors                     : 1
+[    0.628] [dxvk] info:    customBorderColorWithoutFormat         : 1
+[    0.628] [dxvk] info:  VK_EXT_depth_clip_enable
+[    0.628] [dxvk] info:    depthClipEnable                        : 0
+[    0.628] [dxvk] info:  VK_EXT_extended_dynamic_state
+[    0.628] [dxvk] info:    extendedDynamicState                   : 1
+[    0.628] [dxvk] info:  VK_EXT_host_query_reset
+[    0.628] [dxvk] info:    hostQueryReset                         : 1
+[    0.628] [dxvk] info:  VK_EXT_memory_priority
+[    0.628] [dxvk] info:    memoryPriority                         : 0
+[    0.628] [dxvk] info:  VK_EXT_robustness2
+[    0.628] [dxvk] info:    robustBufferAccess2                    : 0
+[    0.628] [dxvk] info:    robustImageAccess2                     : 0
+[    0.628] [dxvk] info:    nullDescriptor                         : 0
+[    0.628] [dxvk] info:  VK_EXT_shader_demote_to_helper_invocation
+[    0.628] [dxvk] info:    shaderDemoteToHelperInvocation         : 1
+[    0.628] [dxvk] info:  VK_EXT_transform_feedback
+[    0.628] [dxvk] info:    transformFeedback                      : 0
+[    0.628] [dxvk] info:    geometryStreams                        : 0
+[    0.628] [dxvk] info:  VK_EXT_vertex_attribute_divisor
+[    0.628] [dxvk] info:    vertexAttributeInstanceRateDivisor     : 0
+[    0.628] [dxvk] info:    vertexAttributeInstanceRateZeroDivisor : 0
+[    0.628] [dxvk] info:  VK_KHR_buffer_device_address
+[    0.628] [dxvk] info:    bufferDeviceAddress                    : 0
+[    0.628] [dxvk] info:  Queue families:
+[    0.628] [dxvk] info:    Graphics : 0
+[    0.628] [dxvk] info:    Transfer : 0
+[    0.628] [dxvk] info:  pc32: MSAA no ladrilho (VK_EXT_multisampled_render_to_single_sampled): ligado
+[    0.633] [dxvk] warn:  DXVK: cache do driver lido: 3074465 bytes
+[    0.637] [dxvk] info:  DXVK: Read 848 valid state cache entries
+[    0.637] [dxvk] info:  DXVK: Using 5 compiler threads
+[    0.638] [dxvk] info:  DXVK: pipelines assincronos (2 threads)
+[    0.650] [dxvk] info:  D3D9DeviceEx::ResetSwapChain:
+[    0.650] [dxvk] info:    Requested Presentation Parameters
+[    0.650] [dxvk] info:      - Width:              534
+[    0.650] [dxvk] info:      - Height:             240
+[    0.650] [dxvk] info:      - Format:             D3D9Format::X8R8G8B8
+[    0.650] [dxvk] info:      - Auto Depth Stencil: true
+[    0.650] [dxvk] info:                  ^ Format: D3D9Format::D24S8
+[    0.650] [dxvk] info:      - Windowed:           true
+[    0.654] [dxvk] info:  Presenter: Actual swap chain properties:
+[    0.654] [dxvk] info:    Format:       VK_FORMAT_R8G8B8A8_UNORM
+[    0.654] [dxvk] info:    Present mode: VK_PRESENT_MODE_MAILBOX_KHR
+[    0.654] [dxvk] info:    Buffer size:  240x534
+[    0.654] [dxvk] info:    Image count:  6
+[    0.654] [dxvk] info:    Rotation:     90
+[    0.654] [dxvk] info:    Exclusive FS: 0
+[    0.669] [info] [t13c0] d3d9: CreateDevice(adapter 0, type 1, flags 42) -> 00000000
+[    0.669] [info] [t13c0] user32: janela 00010010 ativada
+[    0.670] [info] [t13c0] user32: mensagem 1C (1, 0) para 00010010 -> 0
+[    0.670] [info] [t13c0] user32: mensagem 6 (1, 0) para 00010010 -> 0
+[    0.670] [info] [t13c0] user32: mensagem 7 (0, 0) para 00010010 -> 0
+[    0.670] [info] [t13c0] d3d9: limite de 45 FPS
+[    0.674] [info] [t13c0] desempenho: FRAME_RATE_PERIOD da libgui ausente
+
+[    0.674] [dxvk] info:  diagnostico: pipelines graficos 0 compute 0 compilador ativo 0 desenhos 0 submits 6 presents 0
+[    0.674] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 128 MB usado 3 MB
+[    0.674] [dxvk] info:  mkke: memoria: alvos 1 MB (3) profundidade 0 MB (1) texturas comprimidas 0 MB (0) outras texturas 0 MB (0) texturas SYSTEMMEM 0 MB (0) copias de textura 0 MB (0) buffers 0 MB (0) copias de buffer 0 MB (0) | total 2 MB
+[    0.675] [dxvk] info:  Presenter: Actual swap chain properties:
+[    0.675] [dxvk] info:    Format:       VK_FORMAT_R8G8B8A8_UNORM
+[    0.675] [dxvk] info:    Present mode: VK_PRESENT_MODE_FIFO_KHR
+[    0.675] [dxvk] info:    Buffer size:  240x534
+[    0.675] [dxvk] info:    Image count:  6
+[    0.675] [dxvk] info:    Rotation:     90
+[    0.675] [dxvk] info:    Exclusive FS: 0
+[    0.683] [dxvk] info:  DxvkDevice: framebuffers: 0 reusados, 1 criados, 0 guardados
+[    0.684] [dxvk] info:  DxvkDevice: framebuffers: 0 reusados, 2 criados, 1 guardados
+[    0.715] [dxvk] info:  DxvkDevice: framebuffers: 2 reusados, 4 criados, 3 guardados
+[    0.762] [dxvk] warn:  D3D9DeviceEx::SetRenderState: Unhandled render state 161
+[    0.770] [info] [t13c0] d3d9: texturas DXT emuladas em ETC2 (convertidas no Unlock)
+[    0.774] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 128 fmt 31545844 niveis 8
+[    0.776] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 64x64 fmt 00000015 niveis 7 (arquivo 7) uso 0 pool 1
+[    0.776] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 32x32 fmt 00000015 niveis 6 (arquivo 6) uso 0 pool 1
+[    0.777] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 32x32 fmt 00000015 niveis 6 (arquivo 6) uso 0 pool 1
+[    0.785] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 512x512 fmt 31545844 niveis 10 (arquivo 10) uso 0 pool 1
+[    1.579] [info] [t13c0] d3d9: CreateDepthStencilSurface 783x783 fmt 75 msaa 0 q 0
+[    1.580] [info] [t13c0] d3d9: CreateDepthStencilSurface 783x2349 fmt 75 msaa 0 q 0
+[    1.657] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 128x128 fmt 31545844 niveis 8 (arquivo 8) uso 0 pool 1
+[    1.658] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 128x128 fmt 31545844 niveis 8 (arquivo 8) uso 0 pool 1
+[    1.660] [info] [t13c0] D3DXCreateVolumeTextureFromFileInMemoryEx: 32x32x32 fmt 00000015
+[    1.666] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 256x256 fmt 35545844 niveis 1 (arquivo 1) uso 0 pool 1
+[    1.668] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 128x128 fmt 33545844 niveis 1 (arquivo 1) uso 0 pool 1
+[    1.679] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 1024x512 fmt 35545844 niveis 1 (arquivo 1) uso 0 pool 1
+[    1.680] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 512x128 fmt 33545844 niveis 1 (arquivo 1) uso 0 pool 1
+[    1.685] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 512x512 fmt 35545844 niveis 1 (arquivo 1) uso 0 pool 1
+[    1.732] [info] [t13c0] LoadLibraryA(PhysXUpdateLoader.dll) -> ausente (D3D10+)
+[    1.732] [info] [t13c0] registry: open hklm\software\nvidia corporation\physx\runtimes -> 00A00014
+[    1.732] [info] [t13c0] registry: hklm\software\nvidia corporation\physx\runtimes|physxcore path not found
+[    1.732] [info] [t13c0] registry: open hklm\software\ageia technologies -> 00A00018
+[    1.732] [info] [t13c0] registry: hklm\software\ageia technologies|physxcore path not found
+[    1.751] [info] [t13c0] loader: modulo physxcore.dll em 60200000..60580000 (preferia 10000000), entry 6023FEBE, 13 exports, 142 imports, recompilado
+[    1.757] [info] [t13c0] loader: modulo cudart32_30_9.dll em 60600000..60650000 (preferia 10000000), entry 606214AD, 143 exports, 65 imports, recompilado
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, FlsAlloc) -> null
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, FlsGetValue) -> null
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, FlsSetValue) -> null
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, FlsFree) -> null
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.757] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, IsProcessorFeaturePresent) -> host
+[    1.758] [info] [t13c0] loader: DllMain(cudart32_30_9.dll) -> 1
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, FlsAlloc) -> null
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, FlsGetValue) -> null
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, FlsSetValue) -> null
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, FlsFree) -> null
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[    1.758] [info] [t13c0] GetProcAddress(kernel32.dll, IsProcessorFeaturePresent) -> host
+[    1.758] [info] [t13c0] loader: DllMain(physxcore.dll) -> 1
+[    1.758] [info] [t13c0] LoadLibraryA(PhysXCore.dll) -> 60200000 (modulo)
+[    1.758] [info] [t13c0] GetProcAddress(C:\GAME\bin\physxcore.dll, NpCreatePhysicsSDK) -> 60314B50
+[    1.758] [info] [t13c0] loader: host module ntdll.dll at 71020000, 0 exports
+[    1.758] [info] [t13c0] LoadLibraryA(NTDLL.DLL) -> 71020000 (host functions only)
+[    1.758] [info] [t13c0] GetProcAddress(ntdll.dll, NtQueryInformationThread) -> null
+[    1.758] [info] [t13c0] LoadLibraryA(AgPerfMon_x86.dll) -> ausente (D3D10+)
+[    1.759] [info] [t13c0] CreateThread(602982F0, 02673E20) -> 68
+[    1.759] [info] [ta3c0] thread 68 starts at 602982F0 (602982F0, 02673E20)
+[    1.850] [info] [t13c0] user32: PeekMessage(hwnd 00000000, 0..0, 1) na thread 10, retorno 00433A39
+[    1.852] [info] [t13c0] user32: PeekMessage(hwnd 00000000, 0..0, 1) na thread 10, retorno 00433A39
+[    1.873] [info] [t13c0] user32: PeekMessage(hwnd 00000000, 0..0, 1) na thread 10, retorno 00433A39
+[    1.895] [info] [t13c0] user32: PeekMessage(hwnd 00000000, 0..0, 1) na thread 10, retorno 00433A39
+[    1.923] [info] [t13c0] bink: bik/840AF5545E1B3717.bik 1280x720 150 quadros a 30/1, hevc, faixas de som: nenhuma
+[    2.005] [info] [t13c0] clos: buffer de vertices de tela separado por quadro (DISCARD)
+[    2.005] [dxvk] info:  DxvkDevice: framebuffers: 12 reusados, 8 criados, 7 guardados
+[    2.054] [info] [ta098] amostra: FPS 6.0 CPU 14.6% CPUclock 3200 MHz GPU 1.7% frame 167.1 ms; jogo 6.0 apresentacao 6.0 FG 1x
+[    2.061] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 128 fmt 31545844 niveis 8
+[    2.677] [info] [t13c0] d3d9: 18.5 FPS (37 quadros) GPU 0% 0.00 ms/quadro
+[    3.056] [info] [ta098] amostra: FPS 43.0 CPU 7.9% CPUclock 1900 MHz GPU 8.5% frame 23.3 ms; jogo 43.0 apresentacao 43.0 FG 1x
+[    3.822] [info] [t13c0] D3DXCreateTextureFromFileInMemoryEx: 256x64 fmt 33545844 niveis 1 (arquivo 1) uso 0 pool 1
+[    4.057] [info] [ta098] amostra: FPS 38.9 CPU 11.5% CPUclock 1900 MHz GPU 6.7% frame 25.7 ms; jogo 38.9 apresentacao 38.9 FG 1x
+[    4.172] [info] [t53c0] desempenho: sessao ADPF criada (1 threads)
+
+[    4.711] [info] [t13c0] d3d9: 34.4 FPS (70 quadros) GPU 7% 1.93 ms/quadro
+[    5.059] [info] [ta098] amostra: FPS 21.0 CPU 17.5% CPUclock 1900 MHz GPU 5.2% frame 47.7 ms; jogo 21.0 apresentacao 21.0 FG 1x
+[    5.695] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 378 submits 310 presents 129
+[    5.695] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 192 MB usado 92 MB
+[    5.695] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 21 MB (141) outras texturas 9 MB (30) texturas SYSTEMMEM 0 MB (0) copias de textura 8 MB (767) buffers 6 MB (40) copias de buffer 0 MB (34) | total 82 MB
+[    6.061] [info] [ta098] amostra: FPS 30.9 CPU 13.7% CPUclock 1900 MHz GPU 6.7% frame 32.3 ms; jogo 30.9 apresentacao 30.9 FG 1x
+[    6.177] [info] [t53c0] desempenho: sessao ADPF com 3 threads
+
+[    6.731] [info] [t13c0] d3d9: 27.2 FPS (55 quadros) GPU 6% 2.28 ms/quadro
+[    6.964] [info] [t13c0] bink: bik/D26AAFE1AA7385A4.bik 1920x1080 60 quadros a 30/1, hevc, faixas de som: nenhuma
+[    7.062] [info] [ta098] amostra: FPS 23.0 CPU 15.0% CPUclock 1900 MHz GPU 5.8% frame 43.6 ms; jogo 23.0 apresentacao 23.0 FG 1x
+[    7.116] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 128 fmt 31545844 niveis 8
+[    7.335] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 128 fmt 31545844 niveis 1
+[    8.063] [info] [ta098] amostra: FPS 22.0 CPU 18.4% CPUclock 1900 MHz GPU 5.6% frame 45.5 ms; jogo 22.0 apresentacao 22.0 FG 1x
+[    8.141] [info] [t13c0] x87: 1 voltas da pilha (topo 0, esperado 7)
+[    8.142] [info] [t13c0] x87: 1000 voltas da pilha (topo 7, esperado 0)
+[    8.765] [info] [t13c0] d3d9: 22.6 FPS (46 quadros) GPU 5% 2.35 ms/quadro
+[    9.002] [info] [t13c0] bink: bik/5D92185F11FF78C6.bik 1280x720 390 quadros a 30/1, hevc, faixas de som: 103
+[    9.002] [info] [t13c0] bink: volume da faixa 103 = 18350
+[    9.064] [info] [ta098] amostra: FPS 30.0 CPU 17.2% CPUclock 1900 MHz GPU 5.3% frame 33.4 ms; jogo 30.0 apresentacao 30.0 FG 1x
+[   10.066] [info] [ta098] amostra: FPS 26.0 CPU 22.7% CPUclock 1900 MHz GPU 5.6% frame 38.5 ms; jogo 26.0 apresentacao 26.0 FG 1x
+[   10.357] [info] [ta3c0] thread 68 exits with 00000000
+[   10.360] [info] [t13c0] CreateThread(602982F0, 04913E00) -> 6C
+[   10.360] [info] [t63c0] thread 6C starts at 602982F0 (602982F0, 04913E00)
+[   10.378] [info] [t13c0] steam: SteamApps005::BIsSubscribedApp, retorno 00815386
+[   10.702] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 781 submits 634 presents 264
+[   10.702] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 256 MB usado 143 MB
+[   10.702] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 58 MB (293) outras texturas 10 MB (36) texturas SYSTEMMEM 0 MB (0) copias de textura 11 MB (2001) buffers 9 MB (220) copias de buffer 3 MB (214) | total 129 MB
+[   10.845] [info] [t13c0] d3d9: 28.4 FPS (59 quadros) GPU 6% 2.06 ms/quadro
+[   11.066] [info] [ta098] amostra: FPS 24.0 CPU 18.7% CPUclock 1900 MHz GPU 5.7% frame 41.7 ms; jogo 24.0 apresentacao 24.0 FG 1x
+[   12.068] [info] [ta098] amostra: FPS 39.9 CPU 13.6% CPUclock 1900 MHz GPU 6.5% frame 25.0 ms; jogo 39.9 apresentacao 39.9 FG 1x
+[   12.197] [info] [t53c0] desempenho: sessao ADPF com 6 threads
+
+[   12.242] [info] [t13c0] xinput: controle 1 (toque + controle) conectado
+[   12.251] [info] [t13c0] bink: bik/0F3E1581650A393C.bik 1920x1080 373 quadros a 30/1, hevc, faixas de som: 103
+[   12.251] [info] [t13c0] bink: volume da faixa 103 = 18350
+[   12.862] [info] [t13c0] d3d9: 39.2 FPS (79 quadros) GPU 6% 1.58 ms/quadro
+[   12.957] [info] [t13c0] steam: SteamApps005::BIsSubscribedApp, retorno 00815386
+[   12.984] [info] [t13c0] CreateThread(610CF466, 1860F9F0) -> 70
+[   12.984] [info] [tf3c0] thread 70 starts at 610CF466 (610CF466, 1860F9F0)
+[   12.989] [debug] [tf3c0] CreateFileA(Data03.dat, 80000000, 3) ok
+[   12.999] [info] [tf3c0] CreateThread(610CF466, 16F0F8D0) -> 74
+[   13.000] [info] [t33c0] thread 74 starts at 610CF466 (610CF466, 16F0F8D0)
+[   13.024] [info] [t13c0] steam: SteamApps005::BIsSubscribedApp, retorno 00815386
+[   13.026] [info] [t13c0] d3d9: event query respondida na hora
+[   13.042] [dxvk] info:  DxvkDevice: framebuffers: 1032 reusados, 16 criados, 15 guardados
+[   13.069] [info] [ta098] amostra: FPS 41.9 CPU 10.5% CPUclock 1900 MHz GPU 6.8% frame 23.8 ms; jogo 41.9 apresentacao 41.9 FG 1x
+[   13.383] [info] [t13c0] SHGetFolderPathA(801C) -> C:\USER
+[   13.383] [info] [t13c0] CreateThread(00844E90, 00E54D84) -> 78
+[   13.384] [info] [t13c0] thread 78: nome "SaveDataThread"
+[   13.384] [info] [t73c0] thread 78 starts at 00844E90 (00844E90, 00E54D84)
+[   13.385] [info] [t73c0] steam: SteamRemoteStorage010::FileExists, retorno 008153DA
+[   13.386] [info] [t73c0] steam: SteamRemoteStorage010::GetFileSize, retorno 008153EC
+[   13.386] [info] [t73c0] steam: SteamRemoteStorage010::FileRead, retorno 00815410
+[   13.391] [info] [t73c0] steam cloud: le Castlevania.profile (294932 bytes)
+[   13.403] [info] [t73c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[   13.403] [info] [t73c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[   13.403] [info] [t73c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[   13.403] [info] [t73c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[   14.072] [info] [ta098] amostra: FPS 45.9 CPU 9.1% CPUclock 1900 MHz GPU 13.8% frame 21.8 ms; jogo 45.9 apresentacao 45.9 FG 1x
+[   14.206] [info] [t53c0] desempenho: sessao ADPF com 5 threads
+
+[   14.871] [info] [t13c0] d3d9: 43.8 FPS (88 quadros) GPU 14% 3.22 ms/quadro
+[   15.074] [info] [ta098] amostra: FPS 44.9 CPU 7.5% CPUclock 1900 MHz GPU 15.7% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   15.716] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 17274 submits 1200 presents 471
+[   15.716] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 256 MB usado 158 MB
+[   15.716] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 70 MB (303) outras texturas 10 MB (36) texturas SYSTEMMEM 0 MB (0) copias de textura 12 MB (2073) buffers 9 MB (220) copias de buffer 3 MB (214) | total 142 MB
+[   16.077] [info] [ta098] amostra: FPS 44.9 CPU 7.5% CPUclock 1900 MHz GPU 16.2% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   16.889] [info] [t13c0] d3d9: 43.1 FPS (87 quadros) GPU 16% 3.74 ms/quadro
+[   17.081] [info] [ta098] amostra: FPS 40.9 CPU 7.8% CPUclock 1900 MHz GPU 16.6% frame 24.5 ms; jogo 40.9 apresentacao 40.9 FG 1x
+[   17.197] [info] [t63c0] thread 6C exits with 00000000
+[   17.205] [info] [t13c0] CreateThread(602982F0, 0493CA60) -> 7C
+[   17.206] [info] [t03c0] thread 7C starts at 602982F0 (602982F0, 0493CA60)
+[   17.209] [info] [tf3c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[   17.210] [info] [tf3c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[   17.210] [info] [tf3c0] GetProcAddress(kernel32.dll, EncodePointer) -> host
+[   17.210] [info] [tf3c0] GetProcAddress(kernel32.dll, DecodePointer) -> host
+[   18.083] [info] [ta098] amostra: FPS 15.0 CPU 18.5% CPUclock 1900 MHz GPU 5.4% frame 66.8 ms; jogo 15.0 apresentacao 15.0 FG 1x
+[   18.222] [info] [t53c0] desempenho: sessao ADPF com 4 threads
+
+[   18.406] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 128 fmt 31545844 niveis 8
+[   18.929] [info] [t13c0] d3d9: 16.2 FPS (33 quadros) GPU 6% 3.88 ms/quadro
+[   19.014] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 128 fmt 31545844 niveis 8
+[   19.084] [info] [ta098] amostra: FPS 11.0 CPU 18.3% CPUclock 1900 MHz GPU 4.6% frame 91.0 ms; jogo 11.0 apresentacao 11.0 FG 1x
+[   20.086] [info] [ta098] amostra: FPS 4.0 CPU 18.0% CPUclock 1900 MHz GPU 1.7% frame 250.5 ms; jogo 4.0 apresentacao 4.0 FG 1x
+[   20.787] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 28463 submits 1509 presents 562
+[   20.787] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 320 MB usado 212 MB
+[   20.787] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 116 MB (330) outras texturas 10 MB (36) texturas SYSTEMMEM 0 MB (0) copias de textura 15 MB (2384) buffers 8 MB (190) copias de buffer 2 MB (184) | total 188 MB
+[   21.020] [info] [t13c0] d3d9: 5.7 FPS (12 quadros) GPU 2% 4.25 ms/quadro
+[   21.089] [info] [ta098] amostra: FPS 7.0 CPU 17.6% CPUclock 1900 MHz GPU 3.0% frame 143.2 ms; jogo 7.0 apresentacao 7.0 FG 1x
+[   21.986] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 32 fmt 00000015 niveis 6
+[   22.090] [info] [ta098] amostra: FPS 13.0 CPU 19.2% CPUclock 1900 MHz GPU 5.1% frame 77.1 ms; jogo 13.0 apresentacao 13.0 FG 1x
+[   22.138] [info] [t13c0] D3DXCreateCubeTextureFromFileInMemoryEx: 256 fmt 31545844 niveis 9
+[   22.235] [info] [t53c0] desempenho: sessao ADPF com 2 threads
+
+[   22.360] [warn] [t13c0] clos: GetEntity("BidimensionalSound") nao achou
+[   22.360] [warn] [t13c0] clos: GetEntity("BidimensionalSound") nao achou
+[   23.092] [info] [ta098] amostra: FPS 9.0 CPU 18.8% CPUclock 2000 MHz GPU 4.2% frame 111.3 ms; jogo 9.0 apresentacao 9.0 FG 1x
+[   23.175] [info] [t13c0] d3d9: 10.7 FPS (23 quadros) GPU 4% 4.21 ms/quadro
+[   24.095] [info] [ta098] amostra: FPS 6.0 CPU 19.3% CPUclock 2000 MHz GPU 2.7% frame 167.1 ms; jogo 6.0 apresentacao 6.0 FG 1x
+[   24.244] [info] [t53c0] desempenho: sessao ADPF com 3 threads
+
+[   25.096] [info] [ta098] amostra: FPS 10.0 CPU 19.6% CPUclock 2100 MHz GPU 4.3% frame 100.2 ms; jogo 10.0 apresentacao 10.0 FG 1x
+[   25.215] [warn] [t13c0] clos: GetEntity("IceElementalFreeCam") nao achou
+[   25.224] [info] [t13c0] d3d9: 8.3 FPS (17 quadros) GPU 4% 4.32 ms/quadro
+[   25.878] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 31173 submits 1718 presents 616
+[   25.878] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 416 MB usado 336 MB
+[   25.878] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 211 MB (420) outras texturas 10 MB (39) texturas SYSTEMMEM 0 MB (0) copias de textura 23 MB (3267) buffers 20 MB (1184) copias de buffer 14 MB (1178) | total 316 MB
+[   26.098] [info] [ta098] amostra: FPS 16.0 CPU 21.2% CPUclock 2100 MHz GPU 5.9% frame 62.6 ms; jogo 16.0 apresentacao 16.0 FG 1x
+[   26.262] [info] [t53c0] desempenho: sessao ADPF com 4 threads
+
+[   26.623] [warn] [t13c0] clos: GetEntity("sound1") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound2") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound5") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound7") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound9") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound11") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound3") nao achou
+[   26.623] [warn] [t13c0] clos: GetEntity("sound4") nao achou
+[   26.625] [warn] [t13c0] clos: GetEntity("FreeCam") nao achou
+[   26.638] [warn] [t13c0] clos: GetEntity("o6_Item") nao achou
+[   26.648] [warn] [t13c0] clos: GetEntity("MainCam") nao achou
+[   26.648] [warn] [t13c0] clos: SetCam(0, "MainCam")
+[   26.648] [warn] [t13c0] clos: SetCam interno(0, "MainCam") slot0 "" <- 0070F399
+[   27.099] [info] [ta098] amostra: FPS 19.0 CPU 23.6% CPUclock 2100 MHz GPU 6.8% frame 52.7 ms; jogo 19.0 apresentacao 19.0 FG 1x
+[   27.225] [info] [t13c0] d3d9: 17.5 FPS (35 quadros) GPU 6% 3.66 ms/quadro
+[   28.101] [info] [ta098] amostra: FPS 17.0 CPU 21.3% CPUclock 2100 MHz GPU 7.4% frame 58.9 ms; jogo 17.0 apresentacao 17.0 FG 1x
+[   28.266] [info] [t53c0] desempenho: sessao ADPF com 6 threads
+
+[   29.103] [info] [ta098] amostra: FPS 13.0 CPU 20.8% CPUclock 2100 MHz GPU 5.2% frame 77.1 ms; jogo 13.0 apresentacao 13.0 FG 1x
+[   29.286] [info] [t13c0] d3d9: 14.6 FPS (30 quadros) GPU 6% 4.23 ms/quadro
+[   30.107] [info] [ta098] amostra: FPS 6.0 CPU 19.7% CPUclock 2100 MHz GPU 2.9% frame 167.2 ms; jogo 6.0 apresentacao 6.0 FG 1x
+[   30.945] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 34958 submits 1969 presents 680
+[   30.945] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 576 MB usado 475 MB
+[   30.945] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 326 MB (553) outras texturas 10 MB (39) texturas SYSTEMMEM 0 MB (0) copias de textura 30 MB (4455) buffers 25 MB (1730) copias de buffer 19 MB (1724) | total 450 MB
+[   31.109] [info] [ta098] amostra: FPS 6.0 CPU 19.0% CPUclock 2100 MHz GPU 2.9% frame 167.1 ms; jogo 6.0 apresentacao 6.0 FG 1x
+[   31.298] [info] [t13c0] d3d9: 6.0 FPS (12 quadros) GPU 3% 4.64 ms/quadro
+[   32.111] [info] [ta098] amostra: FPS 6.0 CPU 20.0% CPUclock 2100 MHz GPU 2.6% frame 167.1 ms; jogo 6.0 apresentacao 6.0 FG 1x
+[   32.281] [info] [t53c0] desempenho: sessao ADPF com 5 threads
+
+[   33.113] [info] [ta098] amostra: FPS 4.0 CPU 18.2% CPUclock 2100 MHz GPU 1.9% frame 250.4 ms; jogo 4.0 apresentacao 4.0 FG 1x
+[   33.319] [info] [t13c0] d3d9: 5.9 FPS (12 quadros) GPU 3% 4.55 ms/quadro
+[   33.896] [info] [te3c0] ReadFile(Data08.dat): 19345 de 65536 bytes, retorno 00992019
+[   33.953] [warn] [t13c0] clos: GetEntity("") nao achou
+[   33.956] [info] [t13c0] steam: SteamUser016::BLoggedOn, retorno 00815A10
+[   33.957] [debug] [tf3c0] CreateFileA(Data03.dat, 80000000, 3) ok
+[   33.960] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   33.960] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   33.971] [dxvk] info:  DxvkDevice: framebuffers: 8690 reusados, 32 criados, 31 guardados
+[   34.002] [info] [t13c0] d3d9: Surface9::LockRect esperou 36.23 ms: fmt 21 pool 0 uso 1 534x240 flags 10 rect nao <- FFFFFFF0
+[   34.114] [info] [ta098] amostra: FPS 20.0 CPU 22.5% CPUclock 2100 MHz GPU 10.2% frame 50.1 ms; jogo 20.0 apresentacao 20.0 FG 1x
+[   34.290] [info] [t53c0] desempenho: sessao ADPF com 3 threads
+
+[   35.117] [info] [ta098] amostra: FPS 44.9 CPU 10.0% CPUclock 2100 MHz GPU 15.6% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   35.321] [info] [t13c0] d3d9: 35.5 FPS (71 quadros) GPU 14% 3.92 ms/quadro
+[   35.965] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 42925 submits 2368 presents 794
+[   35.965] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 640 MB usado 551 MB
+[   35.965] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 394 MB (589) outras texturas 10 MB (39) texturas SYSTEMMEM 4 MB (1) copias de textura 35 MB (4762) buffers 27 MB (1890) copias de buffer 21 MB (1884) | total 529 MB
+[   36.119] [info] [ta098] amostra: FPS 44.9 CPU 11.0% CPUclock 2100 MHz GPU 16.1% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   36.301] [info] [t53c0] desempenho: sessao ADPF com 6 threads
+
+[   37.121] [info] [ta098] amostra: FPS 44.9 CPU 7.7% CPUclock 2100 MHz GPU 15.7% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   37.343] [info] [t13c0] d3d9: 45.0 FPS (91 quadros) GPU 16% 3.59 ms/quadro
+[   37.478] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   38.122] [info] [ta098] amostra: FPS 45.9 CPU 12.1% CPUclock 2100 MHz GPU 27.7% frame 21.8 ms; jogo 45.9 apresentacao 45.9 FG 1x
+[   38.311] [info] [t53c0] desempenho: sessao ADPF com 8 threads
+
+[   39.124] [info] [ta098] amostra: FPS 44.9 CPU 11.9% CPUclock 2100 MHz GPU 31.8% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   39.365] [info] [t13c0] d3d9: 45.0 FPS (91 quadros) GPU 31% 6.98 ms/quadro
+[   40.127] [info] [ta098] amostra: FPS 44.9 CPU 11.2% CPUclock 2100 MHz GPU 31.8% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   40.324] [info] [t53c0] desempenho: sessao ADPF com 7 threads
+
+[   40.987] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 255365 submits 3402 presents 1020
+[   40.987] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 640 MB usado 564 MB
+[   40.987] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 394 MB (589) outras texturas 10 MB (39) texturas SYSTEMMEM 4 MB (1) copias de textura 35 MB (4762) buffers 27 MB (1890) copias de buffer 21 MB (1884) | total 529 MB
+[   41.130] [info] [ta098] amostra: FPS 44.9 CPU 10.3% CPUclock 2100 MHz GPU 32.4% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   41.387] [info] [t13c0] d3d9: 45.0 FPS (91 quadros) GPU 32% 7.17 ms/quadro
+[   41.833] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   42.131] [info] [ta098] amostra: FPS 44.9 CPU 10.5% CPUclock 2100 MHz GPU 33.5% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   42.330] [info] [t53c0] desempenho: sessao ADPF com 5 threads
+
+[   43.132] [info] [ta098] amostra: FPS 45.0 CPU 13.4% CPUclock 2100 MHz GPU 34.4% frame 22.2 ms; jogo 45.0 apresentacao 45.0 FG 1x
+[   43.387] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 34% 7.54 ms/quadro
+[   44.134] [info] [ta098] amostra: FPS 44.9 CPU 14.7% CPUclock 2100 MHz GPU 33.1% frame 22.2 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   45.135] [info] [ta098] amostra: FPS 44.9 CPU 14.9% CPUclock 2100 MHz GPU 34.8% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   45.388] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 34% 7.60 ms/quadro
+[   45.523] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   45.988] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 593818 submits 4669 presents 1245
+[   45.988] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 640 MB usado 568 MB
+[   45.988] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 394 MB (589) outras texturas 10 MB (39) texturas SYSTEMMEM 4 MB (1) copias de textura 35 MB (4762) buffers 27 MB (1890) copias de buffer 21 MB (1884) | total 529 MB
+[   46.136] [info] [ta098] amostra: FPS 44.9 CPU 15.6% CPUclock 2100 MHz GPU 35.3% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   46.338] [info] [t53c0] desempenho: sessao ADPF com 7 threads
+
+[   46.522] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   47.138] [info] [ta098] amostra: FPS 44.9 CPU 11.6% CPUclock 2100 MHz GPU 33.5% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   47.345] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.345] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.388] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 34% 7.61 ms/quadro
+[   47.544] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   47.545] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.633] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.634] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.677] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.678] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.678] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.900] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.900] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.901] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.990] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.990] [warn] [t13c0] clos: GetEntity("") nao achou
+[   47.990] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.123] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.123] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.140] [info] [ta098] amostra: FPS 44.9 CPU 11.6% CPUclock 2100 MHz GPU 34.7% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   48.345] [info] [t53c0] desempenho: sessao ADPF com 8 threads
+
+[   48.367] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.367] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.522] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.522] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.522] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.634] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.634] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.877] [warn] [t13c0] clos: GetEntity("") nao achou
+[   48.877] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.099] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.100] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.100] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.100] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.100] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.142] [info] [ta098] amostra: FPS 44.9 CPU 10.5% CPUclock 2100 MHz GPU 33.3% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   49.366] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.366] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.409] [info] [t13c0] d3d9: 45.0 FPS (91 quadros) GPU 34% 7.56 ms/quadro
+[   49.634] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   49.967] [warn] [t13c0] clos: GetEntity("") nao achou
+[   50.144] [info] [ta098] amostra: FPS 45.9 CPU 11.2% CPUclock 2100 MHz GPU 33.9% frame 21.8 ms; jogo 45.9 apresentacao 45.9 FG 1x
+[   50.351] [info] [t53c0] desempenho: sessao ADPF com 7 threads
+
+[   51.010] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 929238 submits 5873 presents 1471
+[   51.010] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 640 MB usado 568 MB
+[   51.010] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 394 MB (589) outras texturas 10 MB (39) texturas SYSTEMMEM 4 MB (1) copias de textura 35 MB (4762) buffers 27 MB (1890) copias de buffer 21 MB (1884) | total 529 MB
+[   51.146] [info] [ta098] amostra: FPS 44.9 CPU 12.1% CPUclock 2100 MHz GPU 32.4% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   51.410] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 33% 7.30 ms/quadro
+[   52.148] [info] [ta098] amostra: FPS 44.9 CPU 12.9% CPUclock 2100 MHz GPU 32.3% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   52.356] [info] [t53c0] desempenho: sessao ADPF com 4 threads
+
+[   52.833] [warn] [t13c0] clos: GetEntity("") nao achou
+[   53.056] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   53.056] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   53.150] [info] [ta098] amostra: FPS 44.9 CPU 14.8% CPUclock 2100 MHz GPU 33.8% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   53.432] [info] [t13c0] d3d9: 45.0 FPS (91 quadros) GPU 34% 7.48 ms/quadro
+[   54.152] [info] [ta098] amostra: FPS 44.9 CPU 16.1% CPUclock 2100 MHz GPU 36.3% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   54.362] [info] [t53c0] desempenho: sessao ADPF com 7 threads
+
+[   55.153] [info] [ta098] amostra: FPS 44.9 CPU 12.2% CPUclock 2100 MHz GPU 33.4% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   55.432] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 34% 7.62 ms/quadro
+[   56.010] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 1254559 submits 7137 presents 1696
+[   56.010] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 640 MB usado 568 MB
+[   56.010] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 394 MB (589) outras texturas 10 MB (39) texturas SYSTEMMEM 4 MB (1) copias de textura 35 MB (4762) buffers 27 MB (1890) copias de buffer 21 MB (1884) | total 529 MB
+[   56.154] [info] [ta098] amostra: FPS 44.9 CPU 11.4% CPUclock 2100 MHz GPU 33.4% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   56.370] [info] [t53c0] desempenho: sessao ADPF com 8 threads
+
+[   57.156] [info] [ta098] amostra: FPS 45.0 CPU 10.6% CPUclock 2100 MHz GPU 33.6% frame 22.2 ms; jogo 45.0 apresentacao 45.0 FG 1x
+[   57.432] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 33% 7.38 ms/quadro
+[   58.158] [info] [ta098] amostra: FPS 44.9 CPU 11.2% CPUclock 2100 MHz GPU 33.4% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   58.384] [info] [t53c0] desempenho: sessao ADPF com 7 threads
+
+[   59.160] [info] [ta098] amostra: FPS 44.9 CPU 12.2% CPUclock 2100 MHz GPU 32.6% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   59.454] [info] [t13c0] d3d9: 45.0 FPS (91 quadros) GPU 33% 7.31 ms/quadro
+[   60.162] [info] [ta098] amostra: FPS 44.9 CPU 12.7% CPUclock 2100 MHz GPU 31.1% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   60.391] [info] [t53c0] desempenho: sessao ADPF com 4 threads
+
+[   61.010] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 1591368 submits 8350 presents 1921
+[   61.010] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 640 MB usado 568 MB
+[   61.010] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 394 MB (589) outras texturas 10 MB (39) texturas SYSTEMMEM 4 MB (1) copias de textura 35 MB (4762) buffers 27 MB (1890) copias de buffer 21 MB (1884) | total 529 MB
+[   61.055] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   61.164] [info] [ta098] amostra: FPS 44.9 CPU 14.1% CPUclock 2100 MHz GPU 34.2% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   61.454] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 33% 7.39 ms/quadro
+[   61.922] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   62.165] [info] [ta098] amostra: FPS 44.9 CPU 15.8% CPUclock 2100 MHz GPU 33.9% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   62.398] [info] [t53c0] desempenho: sessao ADPF com 7 threads
+
+[   63.167] [info] [ta098] amostra: FPS 45.9 CPU 12.5% CPUclock 2100 MHz GPU 32.7% frame 21.8 ms; jogo 45.9 apresentacao 45.9 FG 1x
+[   63.321] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   63.454] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 33% 7.34 ms/quadro
+[   63.966] [info] [t13c0] steam: SteamUser016::BLoggedOn, retorno 00815A10
+[   64.169] [info] [ta098] amostra: FPS 44.9 CPU 11.5% CPUclock 2100 MHz GPU 32.7% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   64.403] [info] [t53c0] desempenho: sessao ADPF com 8 threads
+
+[   65.170] [info] [ta098] amostra: FPS 45.0 CPU 10.7% CPUclock 2100 MHz GPU 32.1% frame 22.2 ms; jogo 45.0 apresentacao 45.0 FG 1x
+[   65.455] [info] [t13c0] d3d9: 45.0 FPS (90 quadros) GPU 33% 7.26 ms/quadro
+[   66.032] [dxvk] info:  diagnostico: pipelines graficos 851 compute 0 compilador ativo 0 desenhos 1941530 submits 9631 presents 2147
+[   66.032] [dxvk] info:  mkke: memoria do DXVK: heap 0 alocado 640 MB usado 568 MB
+[   66.032] [dxvk] info:  mkke: memoria: alvos 20 MB (32) profundidade 15 MB (3) texturas comprimidas 394 MB (589) outras texturas 10 MB (39) texturas SYSTEMMEM 4 MB (1) copias de textura 35 MB (4762) buffers 27 MB (1890) copias de buffer 21 MB (1884) | total 529 MB
+[   66.172] [info] [ta098] amostra: FPS 44.9 CPU 11.2% CPUclock 2100 MHz GPU 34.7% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   66.411] [info] [t53c0] desempenho: sessao ADPF com 7 threads
+
+[   66.412] [info] [t13c0] clos: GetCam -> "MainCam" (0536F2E0)
+[   67.033] [warn] [t13c0] clos: erro do Lua 2 protegido (L 053799E0 <- 0097F942): Scripts/FX/Effects.lua:935: bad argument #1 to 'Split' (string expected, got nil)
+[   67.033] [warn] [t13c0] clos: lua #0 funcao C 00712BB0
+[   67.033] [warn] [t13c0] clos: lua #1 @Scripts/FX/Effects.lua:935 (funcao da linha 933, pc 10 de 41)
+[   67.033] [warn] [t13c0] clos: pcall do Lua voltou com erro 2 para 0097DD3E (L 053799E0 ci 05836B30 base_ci 05836B00)
+[   67.174] [info] [ta098] amostra: FPS 44.9 CPU 11.9% CPUclock 2100 MHz GPU 32.5% frame 22.3 ms; jogo 44.9 apresentacao 44.9 FG 1x
+[   67.300] [error] [t13c0] pc32: sinal 11, endereco 0x17008f687, pc 0x7c135268e8 (/data/app/~~kc8MysJ78ekEuOeZBaKscg==/com.shadow.castlevanialospc-aHEW5SJd_DAnoArjN6-_JQ==/lib/arm64/libclospc.so+0x3fa98e8, __imp__sub_00973D00), thread do jogo 10
+[   67.300] [error] [t13c0]   eax 053799E0 ecx 05836B01 edx 00000000 ebx 00000000 esp D011FB30 ebp D011FDFC esi 053799E0 edi 053799E0
+[   67.300] [error] [t13c0]   [esp+000] 00975010
+[   67.300] [error] [t13c0]   [esp+008] 00705EC1
+[   67.300] [error] [t13c0]   [esp+02C] 00A74A21
+[   67.300] [error] [t13c0]   [esp+034] 00705F54
+[   67.300] [error] [t13c0]   [esp+044] 00700B24
